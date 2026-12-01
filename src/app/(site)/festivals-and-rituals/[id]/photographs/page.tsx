@@ -33,7 +33,7 @@ export default async function ObservancePhotosPage({ params }: Props) {
   return (
     <div className="wrap">
       <EditPhotos kind="observances" slug={o.id} label={o.name} />
-      <header className="page-head">
+      <header className="page-head no-rule">
         <BackLink className="crumb" href={`/festivals-and-rituals/${o.id}`}>
           ← {o.name}
         </BackLink>

@@ -98,4 +98,9 @@ export const FILMS_TA = {
   none: "இன்னும் காணொளிகள் இல்லை.",
   temple: "கோயில்",
 };
-export const PHOTOGRAPHS_TA = { title: "புகைப்படங்கள்", back: "களக்குறிப்புகள்" };
+export const PHOTOGRAPHS_TA = {
+  title: "புகைப்படங்கள்",
+  back: "களக்குறிப்புகள்",
+  // "Organized by date and temple where the photographs were taken, labelled with the name of the festival or ritual, usually with a field note linked at the end."
+  intro: "புகைப்படங்கள் எடுத்த நாள், கோயில் வாரியாக அமைந்து, திருவிழா அல்லது சடங்கின் பெயர் குறிக்கப்பட்டு, பெரும்பாலும் இறுதியில் ஒரு களக்குறிப்பின் இணைப்புடன் உள்ளன.",
+};

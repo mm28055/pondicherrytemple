@@ -20,11 +20,15 @@ export async function PhotographsView({ ta = false }: { ta?: boolean }) {
 
   return (
     <div className={ta ? "wrap in-ta" : "wrap"} lang={ta ? "ta" : undefined}>
-      <header className="page-head landing-head">
+      <header className="page-head landing-head no-rule">
         <BackLink className="crumb" href={ta ? "/ta/field-notes" : "/field-notes"}>
           ← {T?.back ?? "Field notes"}
         </BackLink>
         <h1 className="page-title">{T?.title ?? "Photographs"}</h1>
+        <p className="page-lede">
+          {T?.intro ??
+            "Organized by date and temple where the photographs were taken, labelled with the name of the festival or ritual, usually with a field note linked at the end."}
+        </p>
       </header>
       <section className="section">
         <PhotoWall pack={packPhotos(photos)} layout="all" filters={filters} heads={{ temple: true, note: true }} ta={ta} />

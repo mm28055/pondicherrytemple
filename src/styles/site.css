@@ -352,7 +352,9 @@ a:focus-visible, button:focus-visible {
     border-bottom: 2px solid var(--ink);
     padding: 8px var(--gutter) 20px;
   }
-  .nav-links.open li { width: 100%; }
+  /* each a link only as wide as its words: a tap on the open ground to their
+     left closes the menu (components/Nav) rather than going there */
+  .nav-links.open li { width: 100%; display: flex; flex-direction: column; align-items: flex-end; }
   /* the computer's menu style, one size up to be tapped: the pages beneath at the same size;
      each 44px tall, as the guidelines for a finger ask (Apple's, WCAG's enhanced target size) */
   .nav-links.open a { display: block; font-size: 15px; padding: 10px 0; border-bottom: none; }
@@ -4073,3 +4075,105 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
 /* the bar with a longer text open: its styles too, on two lines if need be */
 .edit-bar:has(.edit-bar-styles) { flex-wrap: wrap; justify-content: center; border-radius: 22px; max-width: min(860px, calc(100vw - 32px)); }
 .edit-bar-styles { border-right: 1px solid var(--rule); padding-right: 10px; }
+
+/* The photographs' search, in their bar in place of the dropdowns (components/
+   PhotoSearch): at the right of the line, its underline the bar's, red while
+   typing; the order at the left. Its suggestions hang from its right. */
+.filter-bar-line > .photo-search { flex: 0 1 360px; width: auto; margin: 0 0 -5px auto; padding: 4px 0 8px; }
+.filter-bar-line > .photo-search:focus-within, .filter-bar-line > .photo-search.filled { width: auto; }
+.filter-bar-line.measuring > .photo-search { flex: 0 0 200px; }
+.photo-search .notes-suggest { left: auto; right: 0; }
+/* on a phone, as on the Field Notes page: a magnifying glass at the side,
+   which opens the box across the bar */
+@media (max-width: 640px) {
+  .filter-bar-line > .photo-search:not(.open), .filter-bar-line.measuring > .photo-search:not(.open) { flex: 0 0 auto; padding: 0; margin-bottom: 0; }
+  .filter-bar-line > .photo-search.open, .filter-bar-line.measuring > .photo-search.open { flex: 1 1 auto; margin-left: 0; padding: 4px 0 8px; }
+  .filter-bar-line > .photo-search.open:focus-within { border-bottom-color: var(--ochre); }
+  .photo-search .notes-suggest { width: calc(100vw - 2 * var(--gutter)); }
+}
+
+/* On a phone, the quick scroller at the right edge of a page of photographs
+   (components/PhotoScrubber), as in Google Docs: a handle shown while the page
+   scrolls; drawn, the months beside it, the page dimmed behind them. */
+.photo-scrub, .photo-scrub-dim { display: none; }
+@media (max-width: 640px) {
+  .photo-scrub { display: block; position: fixed; z-index: 36; right: 0; top: calc(var(--nav-h) + 64px); bottom: 24px; width: 60px; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+  .photo-scrub.on { opacity: 1; }
+  .photo-scrub-at { position: absolute; right: 6px; top: calc(var(--f) * (100% - 44px)); }
+  .photo-scrub.dragging .photo-scrub-at { transition: none; }
+  .photo-scrub-thumb { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--chalk); color: var(--ink); border: 1px solid var(--rule); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22); touch-action: none; cursor: grab; }
+  .photo-scrub.on .photo-scrub-thumb { pointer-events: auto; }
+  .photo-scrub.dragging .photo-scrub-thumb { background: var(--ink); color: var(--chalk); border-color: var(--ink); }
+  .photo-scrub-months { position: absolute; right: 56px; top: 22px; width: 0; }
+  .photo-scrub-months span {
+    position: absolute; right: 0; top: 0; margin-top: -15px; white-space: nowrap; padding: 7px 12px; border-radius: 6px;
+    font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); transition: transform 0.18s ease-out, opacity 0.18s; animation: scrub-pop 0.18s ease-out;
+  }
+  .photo-scrub-months span.on { background: var(--chalk); color: var(--ink); text-shadow: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+  .photo-scrub-dim { display: block; position: fixed; inset: 0; z-index: 35; pointer-events: none; opacity: 0; transition: opacity 0.2s; background: linear-gradient(to left, rgba(20, 18, 14, 0.72), rgba(20, 18, 14, 0.35) 70%); }
+  .photo-scrub-dim.on { opacity: 1; }
+}
+@keyframes scrub-pop { from { opacity: 0; } }
+
+/* The home page's search (components/HomeSearch): a magnifying glass in the
+   header, before EN | த on a computer, under the menu button on a phone (on
+   the same upright line as it). Pressed, the box takes the header's line and
+   its suggestions drop over the page, frosted as the menu is. */
+.home-search-glass { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: color 0.15s, opacity 0.2s; }
+.home-search-glass:hover { color: var(--ochre); }
+@media (min-width: 1061px) {
+  .nav-side { display: flex; align-items: center; gap: 18px; }
+  #nav-search-slot { display: contents; }
+  .home-search-glass { width: 26px; height: 26px; }
+  .home-search-glass svg { width: 20px; height: 20px; }
+}
+@media (max-width: 1060px) {
+  .home-search-glass { position: absolute; right: -12px; top: 64px; width: 44px; height: 40px; }
+  /* (once the page moves under the bar, the glass under it would float over the page) */
+  .nav-home.scrolled .home-search-glass { opacity: 0; pointer-events: none; }
+  /* (on a phone or tablet, the header's glass is the home page's only: the other pages keep their own searches) */
+  .nav:not(.nav-home) .nav-side > .home-search-glass { display: none; }
+}
+.home-search { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.home-search::backdrop { background: transparent; }
+.home-search-line { position: absolute; left: 0; right: 0; top: var(--hs-top, 10px); height: var(--hs-h, 60px); display: flex; align-items: flex-end; background: var(--chalk); }
+.home-search-line > .wrap { width: 100%; }
+.home-search .notes-search, .home-search .notes-search.open { flex: 1; width: auto; max-width: none; margin: 0; padding: 0 0 8px; border-bottom: 2px solid var(--ochre); color: var(--ochre); }
+.home-search .notes-search input { font-size: 17px; }
+.home-search .notes-search-go { display: none; }
+.home-search .notes-suggest {
+  top: calc(100% + 2px); left: auto; right: 0; width: 560px;
+  max-height: calc(100vh - var(--hs-top, 10px) - var(--hs-h, 60px) - 24px);
+  padding: 8px 18px 18px; border: 1px solid var(--rule);
+  background: rgba(251, 249, 244, 0.92); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.35);
+}
+.home-search .notes-suggest :is(.notes-suggest-head, .notes-suggest-item, .notes-suggest-part-head, .notes-suggest-none) { padding-left: 0; padding-right: 0; }
+@media (max-width: 1060px) {
+  .home-search .notes-suggest {
+    left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); width: auto;
+    padding: 8px var(--gutter) 18px; border: 0; border-bottom: 2px solid var(--ink); box-shadow: none;
+    background: rgba(245, 244, 240, 0.74);
+  }
+}
+.home-suggest .notes-suggest-item > a { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: inherit; text-decoration: none; }
+.home-suggest .notes-suggest-item > a > span:last-child:not(:first-child) { flex: none; font-size: 14px; color: var(--muted); }
+
+/* Every search box's words while empty (its placeholder): a third smaller than what is typed */
+.notes-search input::placeholder { font-size: 0.65em; }
+/* The photographs' pages: no rule under the header, the search's bar under it instead */
+.page-head.no-rule { border-bottom: 0; }
+.in-ta .home-search .notes-search:not(:focus-within, .filled) { width: auto; } /* (in the header's box, as wide as the line) */
+/* …and close under the header's last line, the first day's line soon after it
+   (user, 1 Dec 2026: the space there made smaller): on a computer the photos'
+   first line ~22px under the words; on a phone the search's line close under
+   them, and the first day's line close under that */
+.page-head.no-rule { padding-bottom: 22px; }
+.page-head.no-rule + .section { padding-top: 0; }
+.page-head.no-rule + .section .photo-rows { padding-top: 0; }
+@media (max-width: 1060px) {
+  .page-head.no-rule { padding-bottom: 10px; }
+  .page-head.no-rule + .section .filter-bar { margin-bottom: 0; }
+  .page-head.no-rule + .section .photo-rows { padding-top: 4px; }
+}

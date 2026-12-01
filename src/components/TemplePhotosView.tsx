@@ -29,7 +29,7 @@ export async function TemplePhotosView({ regionId, templeId, ta = false }: { reg
   return (
     <div className={ta ? "wrap in-ta" : "wrap"} lang={ta ? "ta" : undefined}>
       {!ta && <EditPhotos kind="temples" slug={t.id} label={name} />}
-      <header className="page-head">
+      <header className="page-head no-rule">
         <BackLink className="crumb" href={`${ta ? "/ta" : ""}/${region.id}/${t.id}`}>
           ← {title}
         </BackLink>

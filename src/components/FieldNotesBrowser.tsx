@@ -8,6 +8,7 @@ import { HIDDEN_TA } from "@/content/hiddenTa";
 import { WRITINGS_TA } from "@/content/writingsTa";
 import { NoteRow } from "./Rows";
 import { WritingsTabs } from "./WritingsTabs";
+import { HeaderSearchShell, useHeaderSearch } from "./HeaderSearch";
 import { isUnder, KEYS, useNoteSearch, withSearch, type BrowsedNote, type Key, type NoteFilter, type Suggestion } from "./useNoteSearch";
 
 export type { BrowsedNote, NoteFilter };
@@ -49,6 +50,8 @@ export function FieldNotesBrowser({
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const words = useDeferredValue(query);
+  // on a computer, the search is the header's (components/HeaderSearch)
+  const hs = useHeaderSearch(input);
 
   const fetchTexts = useCallback(() => {
     if (fetched.current) return;
@@ -109,7 +112,8 @@ export function FieldNotesBrowser({
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   useEffect(() => setActive(-1), [query]);
 
-  const pick = (s: Suggestion) => {
+  const pick = (s: Suggestion) => (hs.inHeader ? hs.finish(() => choose(s)) : choose(s));
+  const choose = (s: Suggestion) => {
     setPanel(false);
     if (s.type === "note") return router.push(s.href);
     if (s.type === "words" && s.query) setQuery(s.query);
@@ -148,6 +152,7 @@ export function FieldNotesBrowser({
     setChosen({});
     setPanel(false);
     setLine(false);
+    hs.finish();
   };
   const nameOf = (k: Key) => filters.find((f) => f.key === k)?.options.find((o) => o.id === chosen[k])?.label;
 
@@ -184,97 +189,106 @@ export function FieldNotesBrowser({
   );
   let index = -1;
 
+  const searchBox = (
+        <div className={`notes-search${line ? " open" : ""}${query ? " filled" : ""}`} ref={box}>
+          <button
+            type="button"
+            className="notes-search-go"
+            aria-label={T?.search ?? "Search the field notes"}
+            onClick={() => {
+              flushSync(() => {
+                setLine(true);
+                setPanel(true);
+              });
+              input.current?.focus();
+            }}
+          >
+            {glass}
+          </button>
+          {glass}
+          <input
+            ref={input}
+            type="text"
+            enterKeyHint="search"
+            autoComplete="off"
+            role="combobox"
+            aria-expanded={panel}
+            aria-controls="notes-suggest"
+            aria-activedescendant={active >= 0 ? `notes-suggest-${active}` : undefined}
+            aria-label={T?.search ?? "Search the field notes"}
+            placeholder={T?.search ?? "Search field notes"}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPanel(true);
+            }}
+            onBlur={() => setFocused(false)}
+            onFocus={() => {
+              setFocused(true);
+              fetchTexts();
+              setPanel(true);
+            }}
+            onKeyDown={onKey}
+          />
+          {(query || line) && (
+            <button type="button" className="notes-search-x" aria-label={T?.clearSearch ?? "Clear the search"} onClick={clear}>
+              ×
+            </button>
+          )}
+          {panel && flat.length > 0 && (
+            <ul className="notes-suggest" id="notes-suggest" role="listbox" aria-label={T?.suggestions ?? "Suggestions"}>
+              {groups.map((g, n) => (
+                <li key={g.head ?? n} role="presentation">
+                  {g.head && <div className="notes-suggest-head">{g.head}</div>}
+                  <ul role="presentation" style={{ listStyle: "none" }}>
+                    {g.items.map((s) => {
+                      index += 1;
+                      const at = index;
+                      return (
+                        <li
+                          key={s.type === "note" ? s.href : s.type === "choice" ? `${s.key}${s.id}` : "words"}
+                          id={`notes-suggest-${at}`}
+                          role="option"
+                          aria-selected={active === at}
+                          className={active === at ? "notes-suggest-item on" : "notes-suggest-item"}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => pick(s)}
+                        >
+                          <span>
+                            {s.label}
+                            {s.type === "note" && s.quote && (
+                              <small className="notes-suggest-quote">
+                                {s.quote.before}
+                                <b>{s.quote.word}</b>
+                                {s.quote.after}
+                              </small>
+                            )}
+                          </span>
+                          {s.type === "choice" && <span>{s.count}</span>}
+                          {s.type === "note" && <span>{s.date}</span>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+  );
+
   return (
     <>
+      {hs.inHeader && (
+        <HeaderSearchShell search={hs} label={T?.search ?? "Search the field notes"}>
+          {searchBox}
+        </HeaderSearchShell>
+      )}
       <header className={`page-head landing-head tight-head${away ? " head-searching" : ""}`}>
         <div className="kicker">{T?.kicker ?? "From the temples"}</div>
         <h1 className="page-title">{T?.title ?? "Writings"}</h1>
         <WritingsTabs current="field-notes" searching={line} ta={ta}>
-          <div className={`notes-search${line ? " open" : ""}${query ? " filled" : ""}`} ref={box}>
-            <button
-              type="button"
-              className="notes-search-go"
-              aria-label={T?.search ?? "Search the field notes"}
-              onClick={() => {
-                flushSync(() => {
-                  setLine(true);
-                  setPanel(true);
-                });
-                input.current?.focus();
-              }}
-            >
-              {glass}
-            </button>
-            {glass}
-            <input
-              ref={input}
-              type="text"
-              enterKeyHint="search"
-              autoComplete="off"
-              role="combobox"
-              aria-expanded={panel}
-              aria-controls="notes-suggest"
-              aria-activedescendant={active >= 0 ? `notes-suggest-${active}` : undefined}
-              aria-label={T?.search ?? "Search the field notes"}
-              placeholder={T?.search ?? "Search field notes"}
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPanel(true);
-              }}
-              onBlur={() => setFocused(false)}
-              onFocus={() => {
-                setFocused(true);
-                fetchTexts();
-                setPanel(true);
-              }}
-              onKeyDown={onKey}
-            />
-            {(query || line) && (
-              <button type="button" className="notes-search-x" aria-label={T?.clearSearch ?? "Clear the search"} onClick={clear}>
-                ×
-              </button>
-            )}
-            {panel && flat.length > 0 && (
-              <ul className="notes-suggest" id="notes-suggest" role="listbox" aria-label={T?.suggestions ?? "Suggestions"}>
-                {groups.map((g, n) => (
-                  <li key={g.head ?? n} role="presentation">
-                    {g.head && <div className="notes-suggest-head">{g.head}</div>}
-                    <ul role="presentation" style={{ listStyle: "none" }}>
-                      {g.items.map((s) => {
-                        index += 1;
-                        const at = index;
-                        return (
-                          <li
-                            key={s.type === "note" ? s.href : s.type === "choice" ? `${s.key}${s.id}` : "words"}
-                            id={`notes-suggest-${at}`}
-                            role="option"
-                            aria-selected={active === at}
-                            className={active === at ? "notes-suggest-item on" : "notes-suggest-item"}
-                            onMouseDown={(e) => e.preventDefault()}
-                            onClick={() => pick(s)}
-                          >
-                            <span>
-                              {s.label}
-                              {s.type === "note" && s.quote && (
-                                <small className="notes-suggest-quote">
-                                  {s.quote.before}
-                                  <b>{s.quote.word}</b>
-                                  {s.quote.after}
-                                </small>
-                              )}
-                            </span>
-                            {s.type === "choice" && <span>{s.count}</span>}
-                            {s.type === "note" && <span>{s.date}</span>}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          {!hs.inHeader && searchBox}
         </WritingsTabs>
         <div className={away ? "slide-away gone" : "slide-away"} inert={away || undefined}>
           <div>{intro}</div>

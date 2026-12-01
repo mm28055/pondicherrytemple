@@ -8,6 +8,8 @@ import { KEEP_SCROLL } from "@/lib/keepScroll";
 import { keepPlace, returnToPlace } from "@/lib/langPlace";
 import { AI_TA, NAV_TA } from "@/content/homeTa";
 import { englishOf, isTamil, tamilOf } from "@/lib/tamilPages";
+import { HomeSearch } from "@/components/HomeSearch";
+import { useHeaderClaimed } from "@/components/HeaderSearch";
 
 type Tab = {
   href: string;
@@ -54,6 +56,8 @@ export function Nav() {
   const home = pathname === "/";
   const name = (t: Tab) => (ta ? (NAV_TA[t.href] ?? t.label) : t.label);
   const [open, setOpen] = useState(false);
+  // a page's own search in the header's place (components/HeaderSearch): the site's then not shown
+  const claimed = useHeaderClaimed();
   const bar = useRef<HTMLElement>(null);
   // there, the bar's line comes only once the page has moved under it
   const [scrolled, setScrolled] = useState(false);
@@ -110,7 +114,12 @@ export function Nav() {
           </Link>
         )}
         <nav aria-label={ta ? HIDDEN_TA.main : "Main"} lang={ta ? "ta" : undefined}>
-          <ul className={`nav-links${ta ? " in-ta" : ""}${open ? " open" : ""}`} id="primary-nav">
+          <ul
+            className={`nav-links${ta ? " in-ta" : ""}${open ? " open" : ""}`}
+            id="primary-nav"
+            // a tap in the open menu beside the words, not on them, closes it
+            onClick={open ? (e) => !(e.target as HTMLElement).closest("a") && setOpen(false) : undefined}
+          >
             {TABS.map((t) => {
               const active = t.match(pathname);
               return (
@@ -149,6 +158,10 @@ export function Nav() {
         </nav>
         {/* the languages; on a phone or tablet, the menu button under them */}
         <div className="nav-side">
+        {/* the search: on a computer a magnifying glass on every page, the page's own search
+            there where it has one (components/HeaderSearch); on a phone, the home page's only */}
+        <span id="nav-search-slot" />
+        {!claimed && <HomeSearch ta={ta} />}
         <div className="nav-lang" role="group" aria-label={ta ? HIDDEN_TA.language : "Language"} lang={ta ? "ta" : undefined}>
           {ta && <span className="nav-ai" lang="ta">{AI_TA}</span>}
           {ta ? (

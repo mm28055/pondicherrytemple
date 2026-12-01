@@ -9,6 +9,10 @@ import { formatDate } from "@/lib/calendar";
 import { stripeRows, useStripeFit } from "@/lib/stripes";
 import { takeFromHome } from "@/lib/photoFrom";
 import { FilterBar } from "@/components/FilterBar";
+import { PhotoSearch, photoHay, readPhotoTerms } from "@/components/PhotoSearch";
+import { PhotoScrubber } from "@/components/PhotoScrubber";
+import { useComputer } from "@/components/HeaderSearch";
+import { hasTerm } from "@/lib/searchWords";
 import { dateTa, monthTa } from "@/lib/dateTa";
 import { Zoomable } from "@/components/Zoomable";
 import { eventOf, photoCount, unpackPhotos, type PhotoPack } from "@/lib/photoPack";
@@ -88,6 +92,7 @@ function runs(list: Photo[]): Photo[][] {
 }
 
 const valuesOf = (p: Photo, key: PhotoFilter["key"]) => (key === "years" ? [p.date.slice(0, 4)] : p[key]);
+const NO_TEXTS: Record<string, string> | null = null;
 
 /** Photographs of a temple or festival. Press one and it opens over the page,
     whole and as large as the screen allows, with its caption and where it
@@ -98,7 +103,30 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
   const editing = useSyncExternalStore(editStore.subscribe, () => editStore.get().editing, () => false);
   const photos = useMemo(() => (pack ? unpackPhotos(pack) : (given ?? [])), [pack, given]);
   const [chosen, setChosen] = useState<Partial<Record<PhotoFilter["key"], string>>>({});
-  const [oldestFirst, setOldestFirst] = useState(false);
+  // (the order is newest first: the choice of the other was taken away, 1 Dec 2026)
+  const oldestFirst = false;
+  // on a computer the search is in the header (components/HeaderSearch), and the bar is not needed
+  const computer = useComputer();
+  // "all": the words searched for (Enter in the search box), narrowing to those that have them
+  const [searched, setSearched] = useState("");
+  // the field notes' whole words, fetched once someone goes to search
+  const [texts, setTexts] = useState(NO_TEXTS);
+  const fetched = useRef(false);
+  const fetchTexts = useCallback(() => {
+    if (fetched.current) return;
+    fetched.current = true;
+    fetch(ta ? "/ta/field-notes/text" : "/field-notes/text")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setTexts)
+      .catch(() => (fetched.current = false));
+  }, [ta]);
+  // each day's or event's words, by its key, to search
+  const hays = useMemo(() => {
+    const out = new Map<string, string>();
+    if (layout !== "all") return out;
+    for (const p of photos) if (!out.has(groupOf(p))) out.set(groupOf(p), photoHay(p, texts, ta));
+    return out;
+  }, [photos, texts, ta, layout]);
   const [open, setOpen] = useState<number | null>(null);
   const [limit, setLimit] = useState(PAGE);
   // the days and events opened to all their photos (see SHOWN_ROWS)
@@ -120,12 +148,15 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
   const order = useMemo(() => {
     if (layout === "strip" || layout === "own") return photos;
     if (layout === "lead") return asGiven ? photos : [...photos.filter((p) => p.featured), ...photos.filter((p) => !p.featured)];
-    const shown = photos.filter((p) =>
-      Object.entries(chosen).every(([key, id]) => !id || valuesOf(p, key as PhotoFilter["key"]).includes(id))
+    const read = searched ? readPhotoTerms(searched, [...hays.values()], new Map()) : [];
+    const shown = photos.filter(
+      (p) =>
+        Object.entries(chosen).every(([key, id]) => !id || valuesOf(p, key as PhotoFilter["key"]).includes(id)) &&
+        read.every((r) => r.as.some((a) => hasTerm(hays.get(groupOf(p)) ?? "", a)))
     );
     // oldest first: the days and events turned round, each one's photos still in the order taken
     return oldestFirst ? runs(shown).reverse().flat() : shown;
-  }, [photos, chosen, oldestFirst, layout, asGiven]);
+  }, [photos, chosen, oldestFirst, layout, asGiven, searched, hays]);
 
   // the days and events, each one's photos together
   const groups = useMemo(() => runs(order), [order]);
@@ -142,24 +173,78 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
   }, [groups, ta]);
   // going to one: its day loaded (and those before it), then brought up under the bar
   const [goTo, setGoTo] = useState<string | null>(null);
-  const jumpTo = (id: string) => {
-    const m = months.find((x) => x.id === id);
-    if (!m) return;
-    setLimit((l) => Math.max(l, (m.at + 2) * 3));
-    setGoTo(groups[m.at][0].id);
-  };
+  const goneTo = useRef(0); // (only the last place gone to is set again)
+  // (to the group whose first photo it is: from the search, or the phone's quick scroller)
+  const jumpToGroup = useCallback(
+    (id: string) => {
+      const at = groups.findIndex((g) => g[0].id === id);
+      if (at < 0) return;
+      setLimit((l) => Math.max(l, (at + 2) * 3));
+      setGoTo(id);
+    },
+    [groups]
+  );
   useEffect(() => {
     if (!goTo) return;
     const el = document.getElementById(`photos-${goTo}`);
     if (!el) return;
     el.scrollIntoView();
+    // its line just under the bars kept at the top (the menu, the back link, the
+    // search), set again as the page settles (the back link comes to float, rows are laid out)
+    const mine = ++goneTo.current;
+    // (until the reader moves the page themselves: then it is theirs)
+    const theirs = () => {
+      if (mine === goneTo.current) goneTo.current += 1;
+      for (const k of ["wheel", "touchstart", "keydown"]) window.removeEventListener(k, theirs);
+    };
+    for (const k of ["wheel", "touchstart", "keydown"]) window.addEventListener(k, theirs, { passive: true, once: true });
+    const align = () => {
+      if (mine !== goneTo.current) return;
+      // (under whatever is kept at the top: the menu, the back link floating under it, the search's bar on a phone)
+      const under = Math.max(...[".nav", ".crumb-float", ".filter-bar"].map((sel) => document.querySelector(sel)?.getBoundingClientRect().bottom ?? 0));
+      if (el.isConnected) window.scrollBy(0, el.getBoundingClientRect().top - (under + 4));
+    };
+    align();
+    requestAnimationFrame(align);
+    [120, 350, 800, 1500, 2500].forEach((ms) => setTimeout(align, ms));
     setGoTo(null);
   });
 
+  // come to from the home page's search: ?q= (narrowed to those words), ?go= (a month or day, gone to)
+  const [goDate, setGoDate] = useState<string | null>(null);
+  useEffect(() => {
+    if (layout !== "all") return;
+    const at = new URLSearchParams(window.location.search);
+    if (at.get("q")) setSearched(at.get("q")!);
+    if (at.get("go")) setGoDate(at.get("go"));
+  }, [layout]);
+  useEffect(() => {
+    if (!goDate || !groups.length) return;
+    const g = groups.find((x) => x[0].dated && x[0].date.startsWith(goDate));
+    if (g) jumpToGroup(g[0].id);
+    setGoDate(null);
+  }, [goDate, groups, jumpToGroup]);
   const choose = (key: PhotoFilter["key"], id: string | null) => {
     setChosen((c) => ({ ...c, [key]: id ?? undefined }));
     setLimit(PAGE);
+    toTop();
   };
+  const search = (q: string) => {
+    setSearched(q);
+    setLimit(PAGE);
+    toTop();
+  };
+  // a narrowing shown from its start: if the bar is stuck under the menu, the page goes back to the first photos
+  const toTop = () => {
+    const head = document.querySelector(".page-head");
+    if (!head) return;
+    const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
+    const top = head.getBoundingClientRect().bottom + window.scrollY - navH;
+    if (window.scrollY > top) window.scrollTo({ top });
+  };
+  const searchFilters = filters.filter((f) => f.key === "temples" || f.key === "observances");
+  const nameOf = (key: PhotoFilter["key"]) => filters.find((f) => f.key === key)?.options.find((o) => o.id === chosen[key])?.label;
+  const narrowed = Boolean(searched) || Object.values(chosen).some(Boolean);
 
   /* ----- the open photo, kept in the address as ?photo=… ----- */
 
@@ -408,16 +493,69 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
   return (
     <>
       {layout === "all" && (
-        <FilterBar
-          ta={ta}
-          filters={filters}
-          chosen={chosen}
-          onPick={(key, id) => choose(key as PhotoFilter["key"], id)}
-          oldestFirst={oldestFirst}
-          onOrder={() => setOldestFirst(!oldestFirst)}
-          stripes
-          jump={heads ? { label: ta ? "மாதம்" : "Month", options: months, onJump: jumpTo } : undefined}
-        />
+        <>
+          {computer ? (
+          <PhotoSearch
+            ta={ta}
+            filters={searchFilters}
+            groups={groups}
+            hays={hays}
+            texts={texts}
+            fetchTexts={fetchTexts}
+            searched={searched}
+            onSearch={search}
+            onChoose={(key, id) => choose(key, id)}
+            onJump={jumpToGroup}
+          />
+          ) : (
+            <FilterBar
+              ta={ta}
+              filters={[]}
+              chosen={{}}
+              onPick={() => {}}
+              stripes
+              lead={
+                  <PhotoSearch
+                    ta={ta}
+                    filters={searchFilters}
+                    groups={groups}
+                    hays={hays}
+                    texts={texts}
+                    fetchTexts={fetchTexts}
+                    searched={searched}
+                    onSearch={search}
+                    onChoose={(key, id) => choose(key, id)}
+                    onJump={jumpToGroup}
+                  />
+              }
+            />
+          )}
+          {narrowed && (
+            <p className="notes-count photo-count" aria-live="polite">
+              {ta ? `${order.length.toLocaleString("en-GB")} / ${photos.length.toLocaleString("en-GB")} புகைப்படங்கள்` : `${order.length.toLocaleString("en-GB")} of ${photos.length.toLocaleString("en-GB")} photographs`}
+              {searchFilters.filter((f) => chosen[f.key]).map((f) => (
+                <button key={f.key} type="button" aria-label={ta ? HIDDEN_TA.notOnly(nameOf(f.key)) : `Show all, not only ${nameOf(f.key)}`} onClick={() => choose(f.key, null)}>
+                  {nameOf(f.key)} ×
+                </button>
+              ))}
+              {searched && (
+                <button type="button" onClick={() => search("")}>
+                  “{searched}” ×
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setChosen({});
+                  search("");
+                }}
+              >
+                {ta ? "அனைத்தையும் அழி" : "Clear all"}
+              </button>
+            </p>
+          )}
+          {heads && <PhotoScrubber groups={groups} months={months} onJump={jumpToGroup} />}
+        </>
       )}
 
       {layout === "own" ? (

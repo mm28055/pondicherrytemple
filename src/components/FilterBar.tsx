@@ -1,7 +1,7 @@
 "use client";
 
 import { HIDDEN_TA } from "@/content/hiddenTa";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useStripeFit } from "@/lib/stripes";
 import { useOneLine } from "@/lib/oneLine";
 
@@ -30,15 +30,19 @@ export function FilterBar({
   onOrder,
   stripes = false,
   jump,
+  lead,
   ta = false,
 }: {
+  /** first on the line, before any dropdowns (the photographs' search box) */
+  lead?: ReactNode;
   /** on a Tamil page */
   ta?: boolean;
   filters: BarFilter[];
   chosen: Partial<Record<string, string>>;
   onPick: (key: string, id: string | null) => void;
-  oldestFirst: boolean;
-  onOrder: () => void;
+  oldestFirst?: boolean;
+  /** the order's button (Newest first ⇅); none without it */
+  onOrder?: () => void;
   stripes?: boolean;
   jump?: { label: string; options: { id: string; label: string }[]; onJump: (id: string) => void };
 }) {
@@ -117,6 +121,7 @@ export function FilterBar({
         }
       >
         <div className="filter-bar-line" ref={line}>
+          {lead}
           {filters.map((fl) => (
             <span key={fl.key} className="filter-bar-item">
               <button
@@ -146,9 +151,11 @@ export function FilterBar({
               </button>
             </span>
           )}
+          {onOrder && (
           <button className="filter-bar-btn filter-bar-sort" onClick={onOrder}>
             {ta ? (oldestFirst ? "பழையவை முதலில்" : "புதியவை முதலில்") : oldestFirst ? "Oldest first" : "Newest first"} <i aria-hidden="true">⇅</i>
           </button>
+          )}
         </div>
         {filters
           .filter((fl) => fl.key === menu)

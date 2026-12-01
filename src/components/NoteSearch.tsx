@@ -5,6 +5,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { flushSync } from "react-dom";
 import { searchTerms } from "@/lib/searchWords";
 import { WRITINGS_TA } from "@/content/writingsTa";
+import { HeaderSearchShell, useHeaderSearch } from "./HeaderSearch";
 import { isHit, useNoteSearch, type BrowsedNote, type NoteFilter, type Quote, type Suggestion, type SuggestGroup } from "./useNoteSearch";
 
 const NONE: never[] = [];
@@ -93,6 +94,8 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
   const input = useRef<HTMLInputElement>(null);
   const arrived = useRef(false);
   const words = useDeferredValue(query);
+  // on a computer, the search is the header's (components/HeaderSearch)
+  const hs = useHeaderSearch(input);
   const base = ta ? "/ta/field-notes" : "/field-notes";
 
   const fetchIndex = useCallback(() => {
@@ -204,7 +207,8 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
     m.classList.add("on");
     m.scrollIntoView({ block: "center", behavior: "smooth" });
   };
-  const pick = (s: Suggestion) => {
+  const pick = (s: Suggestion) => (hs.inHeader ? hs.finish(() => choose(s)) : choose(s));
+  const choose = (s: Suggestion) => {
     setPanel(false);
     input.current?.blur();
     if (s.type === "here") return goTo(s.nth);
@@ -224,7 +228,7 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
       if (flat[active]) pick(flat[active]);
       else if (marks.length) {
         setPanel(false);
-        goTo(0);
+        hs.finish(() => goTo(0));
       } else pick({ type: "words", label: "" });
       return;
     }
@@ -243,6 +247,7 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
     setQuery("");
     setPanel(false);
     setOpen(false);
+    hs.finish();
   };
 
   const glass = (
@@ -282,77 +287,87 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
     );
   };
 
+  const searchBox = (
+      <div className={`notes-search${open ? " open" : ""}${query ? " filled" : ""}`} ref={box}>
+        <button
+          type="button"
+          className="notes-search-go"
+          aria-label={T?.search ?? "Search the field notes"}
+          onClick={() => {
+            flushSync(() => {
+              setOpen(true);
+              setPanel(true);
+            });
+            input.current?.focus();
+          }}
+        >
+          {glass}
+        </button>
+        {glass}
+        <input
+          ref={input}
+          type="text"
+          enterKeyHint="search"
+          autoComplete="off"
+          role="combobox"
+          aria-expanded={panel}
+          aria-controls="note-suggest"
+          aria-activedescendant={active >= 0 ? `note-suggest-${active}` : undefined}
+          aria-label={T?.search ?? "Search the field notes"}
+          placeholder={T?.search ?? "Search field notes"}
+          value={query}
+          onChange={(e) => {
+            typed.current = true;
+            setGiven(null);
+            setQuery(e.target.value);
+            setPanel(true);
+          }}
+          onFocus={() => {
+            fetchIndex();
+            if (query) setPanel(true);
+          }}
+          onKeyDown={onKey}
+        />
+        {(query || open) && (
+          <button type="button" className="notes-search-x" aria-label={T?.clearSearch ?? "Clear the search"} onClick={clear}>
+            ×
+          </button>
+        )}
+        {panel && parts.length > 0 && (
+          <ul className="notes-suggest" id="note-suggest" role="listbox" aria-label={T?.suggestions ?? "Suggestions"}>
+            {parts.map((p) => (
+              <li key={p.head} role="presentation" className="notes-suggest-part">
+                <div className="notes-suggest-part-head">{p.head}</div>
+                {p.groups.every((g) => !g.items.length) && (
+                  <div className="notes-suggest-none">{index || p.groups === parts[0].groups ? (ta ? "இல்லை" : "None") : "…"}</div>
+                )}
+                {p.groups.map((g, n) =>
+                  g.items.length ? (
+                    <div key={g.head ?? n} role="presentation">
+                      {g.head && <div className="notes-suggest-head">{g.head}</div>}
+                      <ul role="presentation" style={{ listStyle: "none" }}>
+                        {g.items.map(item)}
+                      </ul>
+                    </div>
+                  ) : null,
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+  );
+  if (hs.inHeader)
+    return (
+      <HeaderSearchShell search={hs} label={T?.search ?? "Search the field notes"}>
+        {searchBox}
+      </HeaderSearchShell>
+    );
+
   return (
     <div className={`note-search-line${open ? " open" : ""}`}>
       <div className="note-search-in">
-        <div className={`notes-search${open ? " open" : ""}${query ? " filled" : ""}`} ref={box}>
-          <button
-            type="button"
-            className="notes-search-go"
-            aria-label={T?.search ?? "Search the field notes"}
-            onClick={() => {
-              flushSync(() => {
-                setOpen(true);
-                setPanel(true);
-              });
-              input.current?.focus();
-            }}
-          >
-            {glass}
-          </button>
-          {glass}
-          <input
-            ref={input}
-            type="text"
-            enterKeyHint="search"
-            autoComplete="off"
-            role="combobox"
-            aria-expanded={panel}
-            aria-controls="note-suggest"
-            aria-activedescendant={active >= 0 ? `note-suggest-${active}` : undefined}
-            aria-label={T?.search ?? "Search the field notes"}
-            placeholder={T?.search ?? "Search field notes"}
-            value={query}
-            onChange={(e) => {
-              typed.current = true;
-              setGiven(null);
-              setQuery(e.target.value);
-              setPanel(true);
-            }}
-            onFocus={() => {
-              fetchIndex();
-              if (query) setPanel(true);
-            }}
-            onKeyDown={onKey}
-          />
-          {(query || open) && (
-            <button type="button" className="notes-search-x" aria-label={T?.clearSearch ?? "Clear the search"} onClick={clear}>
-              ×
-            </button>
-          )}
-          {panel && parts.length > 0 && (
-            <ul className="notes-suggest" id="note-suggest" role="listbox" aria-label={T?.suggestions ?? "Suggestions"}>
-              {parts.map((p) => (
-                <li key={p.head} role="presentation" className="notes-suggest-part">
-                  <div className="notes-suggest-part-head">{p.head}</div>
-                  {p.groups.every((g) => !g.items.length) && (
-                    <div className="notes-suggest-none">{index || p.groups === parts[0].groups ? (ta ? "இல்லை" : "None") : "…"}</div>
-                  )}
-                  {p.groups.map((g, n) =>
-                    g.items.length ? (
-                      <div key={g.head ?? n} role="presentation">
-                        {g.head && <div className="notes-suggest-head">{g.head}</div>}
-                        <ul role="presentation" style={{ listStyle: "none" }}>
-                          {g.items.map(item)}
-                        </ul>
-                      </div>
-                    ) : null,
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        {searchBox}
       </div>
     </div>
   );
