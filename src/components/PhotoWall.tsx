@@ -12,6 +12,7 @@ import { FilterBar } from "@/components/FilterBar";
 import { PhotoSearch, photoHay, readPhotoTerms } from "@/components/PhotoSearch";
 import { PhotoScrubber } from "@/components/PhotoScrubber";
 import { useComputer } from "@/components/HeaderSearch";
+import { setSlug } from "@/lib/photoSetLink";
 import { hasTerm } from "@/lib/searchWords";
 import { dateTa, monthTa } from "@/lib/dateTa";
 import { Zoomable } from "@/components/Zoomable";
@@ -217,13 +218,34 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
     const at = new URLSearchParams(window.location.search);
     if (at.get("q")) setSearched(at.get("q")!);
     if (at.get("go")) setGoDate(at.get("go"));
+    // a set shared by its own address (/photographs/<set>, lib/photoSetLink)
+    if (at.get("set")) setGoDate(`set:${at.get("set")}`);
   }, [layout]);
   useEffect(() => {
     if (!goDate || !groups.length) return;
-    const g = groups.find((x) => x[0].dated && x[0].date.startsWith(goDate));
+    const g = goDate.startsWith("set:")
+      ? groups.find((x) => setSlug(x[0]) === goDate.slice(4))
+      : groups.find((x) => x[0].dated && x[0].date.startsWith(goDate));
     if (g) jumpToGroup(g[0].id);
     setGoDate(null);
   }, [goDate, groups, jumpToGroup]);
+  // a day's or event's photographs shared by their own address: on a phone the
+  // phone's own way of sharing (WhatsApp, Messages…), on a computer the link copied
+  const [copied, setCopied] = useState<string | null>(null);
+  const share = (p: Photo) => {
+    const slug = setSlug(p);
+    if (!slug) return;
+    const url = `${window.location.origin}${ta ? "/ta" : ""}/photographs/${slug}`;
+    const title = [ta ? dateTa(p.date) : formatDate(p.date), p.place, p.occasion].filter(Boolean).join(" · ");
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      navigator.share({ title, url }).catch(() => {});
+      return;
+    }
+    navigator.clipboard?.writeText(url).then(() => {
+      setCopied(slug);
+      setTimeout(() => setCopied((c) => (c === slug ? null : c)), 2200);
+    });
+  };
   const choose = (key: PhotoFilter["key"], id: string | null) => {
     setChosen((c) => ({ ...c, [key]: id ?? undefined }));
     setLimit(PAGE);
@@ -631,6 +653,24 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
                     return (
                       <Fragment key={`head-${p.id}`}>
                         <div id={`photos-${p.id}`} className="photo-group-head">
+                          {setSlug(p) && (
+                            <button
+                              type="button"
+                              className={`photo-share${copied === setSlug(p) ? " done" : ""}`}
+                              onClick={() => share(p)}
+                              aria-label={ta ? "இந்நாளின் புகைப்படங்களைப் பகிர்க" : "Share these photographs"}
+                              title={ta ? "பகிர்க" : "Share these photographs"}
+                            >
+                              {copied === setSlug(p) ? (
+                                <span>{ta ? "இணைப்பு நகலெடுக்கப்பட்டது" : "Link copied"}</span>
+                              ) : (
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <path d="M12 15V3M7 8l5-5 5 5" />
+                                  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+                                </svg>
+                              )}
+                            </button>
+                          )}
                           <span className="date">{p.dated ? (ta ? dateTa(p.date) : formatDate(p.date)) : ta ? "நாள் தெரியவில்லை" : "Day not known"}</span>
                           {p.place && (heads.temple || (heads.here && p.place !== heads.here)) && <span>{p.place}</span>}
                           {p.occasion && <span>{p.occasion}</span>}

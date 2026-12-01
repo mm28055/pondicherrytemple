@@ -4177,3 +4177,10 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
   .page-head.no-rule + .section .filter-bar { margin-bottom: 0; }
   .page-head.no-rule + .section .photo-rows { padding-top: 4px; }
 }
+
+/* Each day's or event's line over its photographs: at its right, a mark to share
+   them by their own address (components/PhotoWall, lib/photoSetLink); "Link
+   copied" in its place for a moment on a computer */
+.photo-share { float: right; display: inline-flex; align-items: center; margin: -3px 0 0 14px; padding: 2px 0 2px 6px; border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; transition: color 0.15s; }
+.photo-share:hover, .photo-share:focus-visible, .photo-share.done { color: var(--ochre); }
+.photo-group-head > .photo-share::before, .photo-group-head > .photo-share + *::before { content: none; }
