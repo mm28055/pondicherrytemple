@@ -1266,7 +1266,7 @@ export interface SpecialTithi {
     | 'shivaratri'
     | 'amavasya';
   /**
-   * For a day kept on its nakshatram, like Thai Pusam (Poosam) or Karthigai Deepam (Karthikai): the circle goes on the day nearest the tithi (up to two days either side) whose evening, from sunset to midnight, this nakshatram holds in. When that is the tithi’s own day, its moon or icon is circled; on another day, the nakshatram’s icon is.
+   * For a day kept on its nakshatram, like Thai Pusam (Poosam) or Karthikai Deepam (Karthikai): the circle goes on the day nearest the tithi (up to two days either side) whose evening, from sunset to midnight, this nakshatram holds in. When that is the tithi’s own day, its moon or icon is circled; on another day, the nakshatram’s icon is.
    */
   nakshatram?:
     | (

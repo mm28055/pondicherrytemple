@@ -99,6 +99,7 @@ import * as migration_20261123_150000_dictionary_approved from './20261123_15000
 import * as migration_20261125_170000_poosai from './20261125_170000_poosai';
 import * as migration_20261125_180000_panduranga_sunday from './20261125_180000_panduranga_sunday';
 import * as migration_20261125_190000_panduranga_tamil from './20261125_190000_panduranga_tamil';
+import * as migration_20261204_120000_database_log_6 from './20261204_120000_database_log_6';
 
 export const migrations = [
   {
@@ -605,5 +606,10 @@ export const migrations = [
     up: migration_20261125_190000_panduranga_tamil.up,
     down: migration_20261125_190000_panduranga_tamil.down,
     name: '20261125_190000_panduranga_tamil',
+  },
+  {
+    up: migration_20261204_120000_database_log_6.up,
+    down: migration_20261204_120000_database_log_6.down,
+    name: '20261204_120000_database_log_6',
   },
 ];

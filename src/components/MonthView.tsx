@@ -267,7 +267,7 @@ function swapIn(slug: string, year: number, rules: Record<string, { nakshatram: 
 /** The days a month's great tithis fall on, in a year: day → what is marked on
     it. A rule with a nakshatram goes to the day, nearest the tithi (up to two
     days either side, within the month), whose evening the nakshatram holds in
-    (sunset to midnight, as Karthigai Deepam is lit): on the tithi's own day
+    (sunset to midnight, as Karthikai Deepam is lit): on the tithi's own day
     its moon or icon is marked; on another, the nakshatram. */
 function greatIn(slug: string, year: number, rules: Record<string, SpecialTithi[]>) {
   const { first, last } = monthDates(slug, year);

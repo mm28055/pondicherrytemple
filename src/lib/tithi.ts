@@ -69,7 +69,7 @@ function hoursOf(iso: string, where: Observer) {
 
 /** Whether a nakshatra (0–26) holds at any time in a day's evening, from
     sunset to midnight, in Pondicherry: the hours a day kept on its nakshatram,
-    like Thai Pusam or Karthigai Deepam, is reckoned by. */
+    like Thai Pusam or Karthikai Deepam, is reckoned by. */
 export function nakshatraInEvening(iso: string, n: number, where: Observer = PONDICHERRY): boolean {
   const { sunset, midnight } = hoursOf(iso, where);
   for (let t = sunset.getTime(); t <= midnight.getTime(); t += 10 * 60_000) if (nakshatraAt(new Date(t)) === n) return true;
