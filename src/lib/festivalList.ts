@@ -1,0 +1,111 @@
+/* The festivals and rituals that have a place of their own on the Festivals &
+   Rituals page (public and admin), from the user's list of 1 Dec 2026
+   ("festivals-and-rituals-list (Dec 1 _ New).docx"): its names in bold, in
+   its three parts. Every other festival or ritual on the site is a part of one
+   of these, to be shown inside its page later; it keeps its own entry, tags
+   and photographs, but is not listed on the page.
+
+   A name here is matched to the site's entry by its name (or its slug),
+   letters only, so "Abhishekam/Thirumanjanam" finds "Abhishekam / Thirumanjanam". */
+export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
+  {
+    title: "Annual (Aggregatory)",
+    names: ["Mahotsavam", "Aandu Vizha", "Navaratri Festival"],
+  },
+  {
+    title: "Annual (Standalone)",
+    names: [
+      "Aadi Masam Observances",
+      "Purattasi Masam Observances",
+      "Karthikai Masam Observances",
+      "Thai Masam Observances",
+    ],
+  },
+  {
+    title: "Major Festivals and Rituals",
+    names: [
+      "Abhishekam/Thirumanjanam",
+      "Alankaram",
+      "Shodasha Upacharam",
+      "Archanai",
+      "Palliyarai Utsavam",
+      "Dhvajarohanam",
+      "Thirukalyanam",
+      "Theerthavari",
+      "Dhvajavarohanam",
+      "Annadanam",
+      "Homam",
+      "Balalayam/Kumbhabhishekam",
+      "Churnotsavam",
+      "Gopuja",
+      "Pattabhishekam",
+      "Purappadu",
+      "Sedal Vizha",
+      "Vilakku Puja",
+      "Nataraja Mahabhishekam",
+      "Karaga Vizha",
+      "Kumbha Padayal",
+      "Chaturthi",
+      "Amavasya",
+      "Pournami",
+      "Pradosham",
+      "Krittikai",
+      "Panca Paruva Utsavam",
+      "Mahalakshmi Puja",
+      "Satyanarayana Puja",
+      "Kubera Yantra Archanai",
+      "Rahu Kaala Durga Puja",
+      "Bhakti Worship",
+      "Agni Nakshatram",
+      "Panduranga Bhaktotsavam",
+      "Annabhishekam",
+      "Varsha Pirappu",
+      "Davanotsavam",
+      "Alvar Utsavams",
+      "Acharya Utsavam",
+      "Jayanti/Thirunakshatram/Nakshatra Naal",
+      "Mangani Thiruvizha",
+      "Avani Moola Utsavam",
+      "Panguni Utthiram",
+      "Pavitrotsavam",
+      "Vasanta Utsavam",
+      "Maha Sankatahara Chaturthi",
+      "Maha Vinayaka Chaturthi",
+      "Chithirai Pournami",
+      "Dhana Akarshana Puja",
+      "Gajendra Moksham",
+      "Guru Peyarchi",
+      "Deepavali",
+      "Rama Navami Utsavam",
+      "Periyandavar Puja",
+      "Rahu Ketu Peyarchi",
+      "Preparatory Pujas",
+      "Vidaiyatri",
+      "Shanti Pujas",
+    ],
+  },
+];
+
+/** A name as letters only, for matching: "Abhishekam / Thirumanjanam" = "abhishekamthirumanjanam". */
+export const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+
+/** The site's entries whose names differ from the list's: the site's name, then the list's. */
+const SAME_AS: Record<string, string> = {
+  Brahmotsavam: "Mahotsavam",
+  Abhishekam: "Abhishekam/Thirumanjanam",
+  Balalayam: "Balalayam/Kumbhabhishekam",
+  "Pancha Paruva Utsavam": "Panca Paruva Utsavam",
+  Bhaktotsavam: "Panduranga Bhaktotsavam",
+  "Nakshatra Naal": "Jayanti/Thirunakshatram/Nakshatra Naal",
+  "Moola Utsavam": "Avani Moola Utsavam",
+  "Periyandavar Utsavam": "Periyandavar Puja",
+};
+
+const LISTED = new Map(FESTIVAL_PARTS.flatMap((p, pi) => p.names.map((n, i) => [nameKey(n), [pi, i] as const])));
+for (const [site, listed] of Object.entries(SAME_AS)) LISTED.set(nameKey(site), LISTED.get(nameKey(listed))!);
+
+/** Where a festival or ritual stands in the list (its part, its place), or
+    undefined if it is not one of those listed. */
+export function listedAt(o: { name: string; id?: string }): readonly [number, number] | undefined {
+  return LISTED.get(nameKey(o.name)) ?? (o.id ? LISTED.get(nameKey(o.id)) : undefined);
+}

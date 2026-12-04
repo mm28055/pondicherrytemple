@@ -100,7 +100,7 @@ export function Nav() {
   }, [open]);
 
   return (
-    <header className={`nav${home ? ` nav-home${scrolled ? " scrolled" : ""}` : ""}${ta ? " nav-ta" : ""}`} ref={bar}>
+    <header className={`nav${home ? ` nav-home${scrolled ? " scrolled" : ""}` : ""}${ta ? " nav-ta" : ""}${open ? " menu-open" : ""}`} ref={bar}>
       <div className="stripes" aria-hidden="true" />
       <div className="wrap nav-inner">
         {!home && (

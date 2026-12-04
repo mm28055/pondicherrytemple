@@ -323,7 +323,6 @@ a:focus-visible, button:focus-visible {
   .in-ta .section-head { flex-wrap: wrap; gap: 2px 16px; }
 }
 .in-ta .note-title { line-height: 1.2; }
-@media (min-width: 901px) { .in-ta .notes-search:not(:focus-within, .filled) { width: 215px; } } /* (its words, whole) */
 .in-ta .home-opening p { line-height: 1.7; }
 .in-ta .voice-line blockquote p { line-height: 1.5; }
 .in-ta .home-strip-all > span { font-size: clamp(10.5px, 9cqi, 21px); line-height: 1.25; }
@@ -3506,17 +3505,6 @@ body { container: page / inline-size; }
 }
 .writings-tabs nav a.active { color: var(--ink); border-bottom-color: var(--ochre); }
 .writings-tabs nav a:hover { color: var(--ochre); }
-/* Searching the field notes: the introduction and the photographs slide up and
-   fade away, and the header's black rule with them, the results coming up
-   under the tabs; back again as the search is cleared */
-.slide-away { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.55s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.4s ease 0.12s; }
-/* (held to the foot of the shrinking box, so that it rises with it in one movement, its top passing under the tabs) */
-.slide-away > div { min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-.slide-away > div > * { flex: none; }
-.slide-away.gone { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.55s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.35s ease; }
-.page-head { transition: border-color 0.4s ease; }
-.page-head.head-searching { border-bottom-color: transparent; }
-@media (prefers-reduced-motion: reduce) { .slide-away, .slide-away > div, .page-head { transition: none; } }
 @keyframes writings-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .writings-tabs ~ *, .page-head:has(.writings-tabs) ~ * { animation: writings-fade 0.2s ease-out; }
@@ -3525,9 +3513,9 @@ body { container: page / inline-size; }
 /* The Field Notes search, at the right of the tab line: its underline the
    tabs' line, red while typing. What is typed brings suggestions down under it.
    On a phone, a magnifying glass there; pressed, the box takes the whole line. */
-.notes-search { position: relative; flex: 0 1 auto; width: 170px; min-width: 0; margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 4px 0 6px; margin-bottom: -1px; color: var(--muted); border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s, width 0.15s; }
+.notes-search { position: relative; flex: 0 1 auto; width: 360px; min-width: 0; margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 4px 0 6px; margin-bottom: -1px; color: var(--muted); border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; }
+/* (the same width pressed or not: pressing it moves nothing, user 4 Dec 2026) */
 .notes-search:focus-within { color: var(--ochre); border-bottom-color: var(--ochre); }
-.notes-search:focus-within, .notes-search.filled { width: 360px; }
 .notes-search svg { display: block; flex: none; }
 .notes-search input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font-family: var(--text); font-size: 16px; line-height: 1.4; color: var(--ink); }
 .notes-search input::placeholder { color: var(--muted); opacity: 1; }
@@ -3535,7 +3523,7 @@ body { container: page / inline-size; }
 .notes-search-go { display: none; width: 44px; height: 38px; margin-right: -13px; color: var(--ink); }
 .notes-search-x { width: 28px; height: 28px; font-size: 20px; line-height: 1; color: var(--muted); }
 .notes-search-x:hover { color: var(--ochre); }
-.notes-suggest { position: absolute; top: calc(100% + 2px); right: 0; z-index: 40; width: min(440px, calc(100vw - 2 * var(--gutter))); max-height: min(60vh, 440px); overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; background: #fbf9f4; border: 1px solid var(--rule); }
+.notes-suggest { position: absolute; top: calc(100% + 2px); left: 0; right: 0; z-index: 40; width: auto; max-height: min(60vh, 440px); overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; background: #fbf9f4; border: 1px solid var(--rule); }
 .notes-suggest-head { padding: 10px 14px 4px; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .notes-suggest-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 14px; font-family: var(--text); font-size: 16px; line-height: 1.35; color: var(--ink-2); cursor: pointer; }
 .notes-suggest-item.on, .notes-suggest-item:hover { color: var(--ochre); }
@@ -3551,8 +3539,7 @@ body { container: page / inline-size; }
 .note-crumb-line + .wrap > .note-head { padding-top: 6px; }
 .note-search-line { flex: none; }
 .note-search-in { display: flex; justify-content: flex-end; align-items: center; }
-.note-search-line .notes-search { width: 220px; }
-.note-search-line .notes-search:focus-within, .note-search-line .notes-search.filled { width: 320px; }
+.note-search-line .notes-search { width: 320px; }
 .notes-suggest-part + .notes-suggest-part { margin-top: 6px; border-top: 1px solid var(--rule); padding-top: 4px; }
 .notes-suggest-part-head { padding: 10px 14px 2px; font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); }
 .notes-suggest-none { padding: 6px 14px; font-family: var(--text); font-size: 15px; color: var(--muted); }
@@ -4080,9 +4067,8 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
    PhotoSearch): at the right of the line, its underline the bar's, red while
    typing; the order at the left. Its suggestions hang from its right. */
 .filter-bar-line > .photo-search { flex: 0 1 360px; width: auto; margin: 0 0 -5px auto; padding: 4px 0 8px; }
-.filter-bar-line > .photo-search:focus-within, .filter-bar-line > .photo-search.filled { width: auto; }
 .filter-bar-line.measuring > .photo-search { flex: 0 0 200px; }
-.photo-search .notes-suggest { left: auto; right: 0; }
+.photo-search .notes-suggest { left: 0; right: 0; width: auto; }
 /* on a phone, as on the Field Notes page: a magnifying glass at the side,
    which opens the box across the bar */
 @media (max-width: 640px) {
@@ -4132,6 +4118,8 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
   .home-search-glass { position: absolute; right: -12px; top: 64px; width: 44px; height: 40px; }
   /* (once the page moves under the bar, the glass under it would float over the page) */
   .nav-home.scrolled .home-search-glass { opacity: 0; pointer-events: none; }
+  /* (nor while the menu is open: it would sit over the menu's words) */
+  .nav.menu-open .home-search-glass { opacity: 0; pointer-events: none; visibility: hidden; }
   /* (on a phone or tablet, the header's glass is the home page's only: the other pages keep their own searches) */
   .nav:not(.nav-home) .nav-side > .home-search-glass { display: none; }
 }
@@ -4143,13 +4131,13 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
 .home-search .notes-search input { font-size: 17px; }
 .home-search .notes-search-go { display: none; }
 .home-search .notes-suggest {
-  top: calc(100% + 2px); left: auto; right: 0; width: 560px;
+  top: calc(100% + 2px); left: 0; right: auto; width: 560px;
   max-height: calc(100vh - var(--hs-top, 10px) - var(--hs-h, 60px) - 24px);
   padding: 8px 18px 18px; border: 1px solid var(--rule);
   background: rgba(251, 249, 244, 0.92); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
   box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.35);
 }
-.home-search .notes-suggest :is(.notes-suggest-head, .notes-suggest-item, .notes-suggest-part-head, .notes-suggest-none) { padding-left: 0; padding-right: 0; }
+.home-search .notes-suggest :is(.notes-suggest-head, .notes-suggest-item, .notes-suggest-part-head, .notes-suggest-none) { padding-left: 7px; padding-right: 0; }
 @media (max-width: 1060px) {
   .home-search .notes-suggest {
     left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); width: auto;
@@ -4160,11 +4148,24 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
 .home-suggest .notes-suggest-item > a { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: inherit; text-decoration: none; }
 .home-suggest .notes-suggest-item > a > span:last-child:not(:first-child) { flex: none; font-size: 14px; color: var(--muted); }
 
-/* Every search box's words while empty (its placeholder): a third smaller than what is typed */
-.notes-search input::placeholder { font-size: 0.65em; }
+/* Every search box's words while empty (its placeholder): 14.5px, halfway between
+   the 0.65em it was and the field notes' text (user, 4 Dec 2026) */
+.notes-search input::placeholder, .gallery-find input::placeholder { font-size: 14.5px; }
+/* A search in the page (the Writings tab line, a note's line, the photographs' bar), beside a
+   phone's width: anchored to the right (user, 4 Dec 2026), its words right-aligned and ending at
+   the glass, which stands at the right end, the × before it; what is typed grows leftwards, so
+   nothing else moves. Its suggestions under it, as wide as it. (The header's box on a computer,
+   the whole line, and a phone's, opened to its line, keep the glass and words at the left.) */
+@media (min-width: 641px) {
+  :is(.writings-tabs, .note-search-line, .filter-bar-line) .notes-search > svg { order: 3; }
+  :is(.writings-tabs, .note-search-line, .filter-bar-line) .notes-search > input { order: 1; text-align: right; }
+  :is(.writings-tabs, .note-search-line, .filter-bar-line) .notes-search > .notes-search-x { order: 2; }
+}
+/* (the Festivals & Rituals gallery's search, at the right of its head, the same) */
+.gallery-find svg { order: 2; }
+.gallery-find input { text-align: right; }
 /* The photographs' pages: no rule under the header, the search's bar under it instead */
 .page-head.no-rule { border-bottom: 0; }
-.in-ta .home-search .notes-search:not(:focus-within, .filled) { width: auto; } /* (in the header's box, as wide as the line) */
 /* …and close under the header's last line, the first day's line soon after it
    (user, 1 Dec 2026: the space there made smaller): on a computer the photos'
    first line ~22px under the words; on a phone the search's line close under

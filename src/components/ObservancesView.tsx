@@ -12,6 +12,7 @@ import { ReservedLede, ReservedSoon } from "@/components/ReservedSoon";
 import { ObservanceGallery } from "@/components/ObservanceGallery";
 import { FESTIVALS_TA, glossTa } from "@/content/festivalsTa";
 import { said } from "@/content/saidTa";
+import { listedAt } from "@/lib/festivalList";
 
 /** The festivals and rituals, led by their photographs. Until their own pages
     are published (lib/festivals), that gallery is for someone signed in to the
@@ -26,7 +27,8 @@ export async function ObservancesView({ ta = false }: { ta?: boolean }) {
   const rowOf = (r: ReturnType<typeof observanceRow>) =>
     ta ? { ...r, gloss: glossTa(r.gloss), tamil: r.tamil ?? (said(r.name) !== r.name ? said(r.name) : undefined) } : r;
   const all = await Promise.all(
-    (await getObservances()).map(async (o) => {
+    // only those with a place of their own in the list (lib/festivalList): the rest are parts of them
+    (await getObservances()).filter((o) => listedAt(o)).map(async (o) => {
       // its photograph: the first put in order by hand in the admin; else one marked featured, if any; else the first
       const { photos, ordered } = await getOrderedPhotosForObservance(o.id);
       const p = (ordered ? undefined : photos.find((x) => x.featured)) ?? photos[0];

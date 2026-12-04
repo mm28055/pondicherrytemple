@@ -143,10 +143,6 @@ export function FieldNotesBrowser({
   };
 
   const searching = Boolean(words.trim()) || KEYS.some((k) => chosen[k]);
-  // the introduction and the photographs make way as soon as the box is pressed,
-  // and come back as it is left, unless a search is showing
-  const [focused, setFocused] = useState(false);
-  const away = focused || searching;
   const clear = () => {
     setQuery("");
     setChosen({});
@@ -222,9 +218,7 @@ export function FieldNotesBrowser({
               setQuery(e.target.value);
               setPanel(true);
             }}
-            onBlur={() => setFocused(false)}
             onFocus={() => {
-              setFocused(true);
               fetchTexts();
               setPanel(true);
             }}
@@ -284,19 +278,16 @@ export function FieldNotesBrowser({
           {searchBox}
         </HeaderSearchShell>
       )}
-      <header className={`page-head landing-head tight-head${away ? " head-searching" : ""}`}>
+      {/* the introduction and the photographs stay where they are while searching (user, 4 Dec 2026: nothing moves) */}
+      <header className="page-head landing-head tight-head">
         <div className="kicker">{T?.kicker ?? "From the temples"}</div>
         <h1 className="page-title">{T?.title ?? "Writings"}</h1>
         <WritingsTabs current="field-notes" searching={line} ta={ta}>
           {!hs.inHeader && searchBox}
         </WritingsTabs>
-        <div className={away ? "slide-away gone" : "slide-away"} inert={away || undefined}>
-          <div>{intro}</div>
-        </div>
+        {intro}
       </header>
-      <div className={away ? "slide-away gone" : "slide-away"} inert={away || undefined}>
-        <div>{strip}</div>
-      </div>
+      {strip}
       <section className="section" style={{ paddingTop: 12 }}>
         {searching && (
           <p className="notes-count" aria-live="polite">

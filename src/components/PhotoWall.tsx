@@ -13,7 +13,7 @@ import { PhotoSearch, photoHay, readPhotoTerms } from "@/components/PhotoSearch"
 import { PhotoScrubber } from "@/components/PhotoScrubber";
 import { useComputer } from "@/components/HeaderSearch";
 import { setSlug } from "@/lib/photoSetLink";
-import { hasTerm } from "@/lib/searchWords";
+import { hasTerm, searchForm } from "@/lib/searchWords";
 import { dateTa, monthTa } from "@/lib/dateTa";
 import { Zoomable } from "@/components/Zoomable";
 import { eventOf, photoCount, unpackPhotos, type PhotoPack } from "@/lib/photoPack";
@@ -122,12 +122,23 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
       .catch(() => (fetched.current = false));
   }, [ta]);
   // each day's or event's words, by its key, to search
+  // (with the names of the festivals and rituals any of its photos is tagged with: so that
+  // "Karthikai Masam Observances", typed and searched, finds the photos tagged with it)
   const hays = useMemo(() => {
     const out = new Map<string, string>();
     if (layout !== "all") return out;
-    for (const p of photos) if (!out.has(groupOf(p))) out.set(groupOf(p), photoHay(p, texts, ta));
+    const named = new Map((filters.find((f) => f.key === "observances")?.options ?? []).map((o) => [o.id, o.label]));
+    const tagged = new Map<string, Set<string>>();
+    for (const p of photos) {
+      const g = groupOf(p);
+      if (!out.has(g)) out.set(g, photoHay(p, texts, ta));
+      const s = tagged.get(g) ?? new Set<string>();
+      for (const id of p.observances) if (named.has(id)) s.add(named.get(id)!);
+      tagged.set(g, s);
+    }
+    for (const [g, s] of tagged) if (s.size) out.set(g, `${out.get(g)}${searchForm([...s].join(" "))} `);
     return out;
-  }, [photos, texts, ta, layout]);
+  }, [photos, texts, ta, layout, filters]);
   const [open, setOpen] = useState<number | null>(null);
   const [limit, setLimit] = useState(PAGE);
   // the days and events opened to all their photos (see SHOWN_ROWS)
