@@ -91,7 +91,6 @@ export const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 /** The site's entries whose names differ from the list's: the site's name, then the list's. */
 const SAME_AS: Record<string, string> = {
-  Brahmotsavam: "Mahotsavam",
   Abhishekam: "Abhishekam/Thirumanjanam",
   Balalayam: "Balalayam/Kumbhabhishekam",
   "Pancha Paruva Utsavam": "Panca Paruva Utsavam",
@@ -109,3 +108,23 @@ for (const [site, listed] of Object.entries(SAME_AS)) LISTED.set(nameKey(site), 
 export function listedAt(o: { name: string; id?: string }): readonly [number, number] | undefined {
   return LISTED.get(nameKey(o.name)) ?? (o.id ? LISTED.get(nameKey(o.id)) : undefined);
 }
+
+/* The Mahotsavam: each temple's great annual festival, under the name that
+   temple gives it (the user's list of 4 Dec 2026), and the site's entry its
+   days and photographs are tagged with. Its page is to be built on these.
+   Temples with no name yet are still to be learnt: Nandhikeswara,
+   Mutthumariamman, Manonmani Mariamman, Kannika Parameswari, Kamakshi Amman,
+   Veerabhadraswamy Chowdambika. The Mahotsavam's own entry carries no tags:
+   it gathers its parts. */
+export const MAHOTSAVAM_AT: { temple: string; name: string; entry: string }[] = [
+  { temple: "vedapuriswara", name: "Brahmotsavam", entry: "Brahmotsavam" },
+  { temple: "varadaraja-perumal", name: "Brahmotsavam", entry: "Brahmotsavam" },
+  { temple: "sundara-vinayakar", name: "Brahmotsavam", entry: "Brahmotsavam" },
+  { temple: "manimutthumariamman", name: "Adi Masa Brahmotsavam", entry: "Brahmotsavam" },
+  { temple: "manakkula-vinayakar", name: "Brahmotsavam", entry: "Brahmotsavam" },
+  { temple: "siva-subramania-lawspet", name: "Kanda Sashti Soorasamhara Peruvizha", entry: "Kanda Sashti" },
+  { temple: "ghousika-balasubramaniar", name: "Kanda Sashti Soorasamhara Thirukalyana Vizha", entry: "Kanda Sashti" },
+  { temple: "draupadi-amman", name: "Agni Vasanta Thiruvizha", entry: "Agni Vasanta Thiruvizha" },
+  { temple: "chetty-koil", name: "Brahmotsavam", entry: "Brahmotsavam" },
+  { temple: "angala-parameswari", name: "Mayanakollai Peruvizha", entry: "Mayana Kollai" },
+];
