@@ -2457,9 +2457,20 @@ dialog button:focus:not(:focus-visible) { outline: none; }
   .note-row.with-picture { grid-template-columns: minmax(0, 1fr); }
   .story-row .story-picture, .note-row.with-picture .row-picture { grid-column: auto; max-width: none; }
   .note-row.no-picture > div:nth-child(2), .story-row.no-picture > div:nth-child(2) { grid-column: auto; }
+  /* one line: the red day, then the month and year · the Tamil date, both in
+     the same small capitals, standing on the day's baseline */
   .date-stamp { display: flex; align-items: baseline; gap: 10px; }
-  .date-stamp .d { font-size: 40px; }
+  .date-stamp .d { font-size: 40px; line-height: 1; }
   .date-stamp .m { margin-top: 0; }
+  .date-stamp .t, .in-ta .date-stamp .t {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+  .date-stamp .t::before { content: "·"; margin-right: 10px; }
   .obs-row, .obs-row.compact { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .temple-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .book-parts li { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; }
