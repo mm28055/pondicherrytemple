@@ -107,6 +107,13 @@ export function placeLine(d: HTMLElement) {
   const bottom = nav?.getBoundingClientRect().bottom ?? 70;
   d.style.setProperty("--hs-top", `${top}px`);
   d.style.setProperty("--hs-h", `${Math.max(56, bottom - top)}px`);
+  // beside a phone's width the box ends at the glass pressed and covers every option of the
+  // header before it (from its first link, else from beside the name), the name left in view
+  const shown = (s: string) => [...(nav?.querySelectorAll<HTMLElement>(s) ?? [])].find((e) => e.offsetWidth)?.getBoundingClientRect();
+  const glass = shown(".home-search-glass");
+  if (glass) d.style.setProperty("--hs-right", `${Math.max(0, document.documentElement.clientWidth - glass.right)}px`);
+  const links = shown(".nav-links"), name = shown(".brand");
+  d.style.setProperty("--hs-left", `${links ? links.left : name ? name.right + 32 : 24}px`);
 }
 
 export const GLASS = (size: number) => (

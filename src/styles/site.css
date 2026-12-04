@@ -4145,6 +4145,24 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
     background: rgba(245, 244, 240, 0.74);
   }
 }
+/* Beside a phone's width (computer and tablet): the box covers every option of the header, from
+   its first link to the glass pressed, the name left in view; on the header's own row, centred on
+   the glass, its underline close under the words, nothing below the header's height; its words
+   right-aligned and ending at the glass, which keeps its place; the suggestions drop under it,
+   lined up with its right end (user, 4 Dec 2026). A phone's takes the whole line. */
+@media (min-width: 641px) {
+  .home-search-line { left: var(--hs-left, var(--gutter)); right: var(--hs-right, var(--gutter)); align-items: center; }
+  .home-search-line > .wrap { position: static; max-width: none; padding: 0; margin: 0; }
+  .home-search .notes-search, .home-search .notes-search.open { padding: 0 0 3px; }
+  .home-search .notes-search input { font-size: 15px; }
+  /* (the suggestions hang from the header's rule, not from the box) */
+  .home-search .notes-search { position: static; }
+  .home-search .notes-suggest { top: calc(100% + 1px); }
+  .home-search .notes-search > svg { order: 3; }
+  .home-search .notes-search input { order: 1; text-align: right; }
+  .home-search .notes-search-x { order: 2; }
+  .home-search .notes-suggest { left: auto; right: 0; width: 560px; max-width: calc(100vw - 2 * var(--gutter)); }
+}
 .home-suggest .notes-suggest-item > a { flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: inherit; text-decoration: none; }
 .home-suggest .notes-suggest-item > a > span:last-child:not(:first-child) { flex: none; font-size: 14px; color: var(--muted); }
 
@@ -4154,8 +4172,8 @@ div.edit-empty, p.edit-empty, h4.edit-empty { display: block; }
 /* A search in the page (the Writings tab line, a note's line, the photographs' bar), beside a
    phone's width: anchored to the right (user, 4 Dec 2026), its words right-aligned and ending at
    the glass, which stands at the right end, the × before it; what is typed grows leftwards, so
-   nothing else moves. Its suggestions under it, as wide as it. (The header's box on a computer,
-   the whole line, and a phone's, opened to its line, keep the glass and words at the left.) */
+   nothing else moves. Its suggestions under it, as wide as it. (The header's box too, on a computer
+   and tablet; a phone's, opened to its line, keeps the glass and words at the left.) */
 @media (min-width: 641px) {
   :is(.writings-tabs, .note-search-line, .filter-bar-line) .notes-search > svg { order: 3; }
   :is(.writings-tabs, .note-search-line, .filter-bar-line) .notes-search > input { order: 1; text-align: right; }
