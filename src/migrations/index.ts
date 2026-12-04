@@ -102,6 +102,7 @@ import * as migration_20261125_190000_panduranga_tamil from './20261125_190000_p
 import * as migration_20261204_120000_database_log_6 from './20261204_120000_database_log_6';
 import * as migration_20261204_200000_arumugam_quote from './20261204_200000_arumugam_quote';
 import * as migration_20261204_210000_photo_tags_match from './20261204_210000_photo_tags_match';
+import * as migration_20261205_100000_nadu_swamigal from "./20261205_100000_nadu_swamigal";
 
 export const migrations = [
   {
@@ -623,5 +624,10 @@ export const migrations = [
     up: migration_20261204_210000_photo_tags_match.up,
     down: migration_20261204_210000_photo_tags_match.down,
     name: '20261204_210000_photo_tags_match',
+  },
+  {
+    up: migration_20261205_100000_nadu_swamigal.up,
+    down: migration_20261205_100000_nadu_swamigal.down,
+    name: "20261205_100000_nadu_swamigal",
   },
 ];
