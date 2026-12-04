@@ -14,8 +14,9 @@ import { NOTES_2026_08 } from "./2026-08";
 import { NOTES_2026_09 } from "./2026-09";
 import { NOTES_2026_10 } from "./2026-10";
 import { NOTES_2026_11 } from "./2026-11";
+import { NOTES_2026_12 } from "./2026-12";
 
-const NOTES: Record<string, string> = { ...NOTES_2026_03, ...NOTES_2026_04, ...NOTES_2026_05, ...NOTES_2026_06, ...NOTES_2026_07, ...NOTES_2026_08, ...NOTES_2026_09, ...NOTES_2026_10, ...NOTES_2026_11 };
+const NOTES: Record<string, string> = { ...NOTES_2026_03, ...NOTES_2026_04, ...NOTES_2026_05, ...NOTES_2026_06, ...NOTES_2026_07, ...NOTES_2026_08, ...NOTES_2026_09, ...NOTES_2026_10, ...NOTES_2026_11, ...NOTES_2026_12 };
 
 /** Whether a note is in Tamil. */
 export const noteInTamil = (id: string) => id in NOTES;

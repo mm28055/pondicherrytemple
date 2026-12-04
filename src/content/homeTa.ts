@@ -78,6 +78,7 @@ const TEMPLES: Record<string, { name: string; formal?: string; short?: string; s
   vedapuriswara: { name: "வேதபுரீஸ்வரர் கோயில்", street: "மகாத்மா காந்தி சாலை" },
   "varadaraja-perumal": { name: "வரதராஜப் பெருமாள் கோயில்", street: "மகாத்மா காந்தி சாலை" },
   "chetty-koil": { name: "செட்டிக் கோயில்", formal: "காளத்தீஸ்வரர் கோயில்", short: "செட்டிக் கோயில்", street: "மிஷன் வீதி" },
+  "arunachaleswarar-thiruvannamalai": { name: "அருணாசலேஸ்வரர் கோயில்", short: "திருவண்ணாமலை", street: "திருவண்ணாமலை" },
   "kamakshi-amman": { name: "காமாட்சி அம்மன் கோயில்", formal: "காமாட்சி அம்மன் ஆலயம்" },
   "sundara-vinayakar": { name: "சுந்தர விநாயகர் கோயில்", street: "எல்லையம்மன் கோயில் அருகே" },
   "angala-parameswari": { name: "அங்காளம்மன் கோயில்", formal: "அங்காள பரமேஸ்வரி கோயில்", short: "அங்காளம்மன், முத்தியால்பேட்டை", street: "அங்காள நகர், முத்தியால்பேட்டை" },
