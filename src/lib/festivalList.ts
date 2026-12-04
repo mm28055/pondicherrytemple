@@ -128,3 +128,14 @@ export const MAHOTSAVAM_AT: { temple: string; name: string; entry: string }[] = 
   { temple: "chetty-koil", name: "Brahmotsavam", entry: "Brahmotsavam" },
   { temple: "angala-parameswari", name: "Mayanakollai Peruvizha", entry: "Mayana Kollai" },
 ];
+
+/** The Mahotsavam as the searches give it (the header's, the Field Notes page's and each
+    note's, the photographs'): when "Brahmotsavam" or "Mahotsavam" is searched, every
+    temple's great festival under its own name, those named Brahmotsavam first; each
+    narrows to its temple and its entry (by the entry's address, its name in letters). */
+export const MAHOTSAVAM_SEARCHED = ["Mahotsavam மகோற்சவம்", "Brahmotsavam பிரம்மோற்சவம்"];
+export const MAHOTSAVAM_HEAD = { en: "Mahotsavam: each temple's great festival", ta: "மகோற்சவம்: ஒவ்வொரு கோயிலின் பெருவிழா" };
+export const MAHOTSAVAM_ORDERED = [
+  ...MAHOTSAVAM_AT.filter((m) => /brahmotsavam/i.test(m.name)),
+  ...MAHOTSAVAM_AT.filter((m) => !/brahmotsavam/i.test(m.name)),
+].map((m) => ({ ...m, entryId: m.entry.toLowerCase().replace(/[^a-z]+/g, "-") }));

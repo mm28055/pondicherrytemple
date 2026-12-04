@@ -3,6 +3,7 @@ import { FESTIVALS_PUBLISHED, festivalPath } from "@/lib/festivals";
 import { templeTa } from "@/content/homeTa";
 import { said } from "@/content/saidTa";
 import { tamilOf } from "@/lib/tamilPages";
+import { MAHOTSAVAM_AT } from "@/lib/festivalList";
 
 /** What the site's search in the header goes by (components/HomeSearch),
     besides the field notes (/field-notes/search-index, /field-notes/text): the
@@ -51,6 +52,25 @@ export async function siteSearchIndex(ta = false) {
         };
       })
       .filter((o) => FESTIVALS_PUBLISHED || o.notes),
+    // the Mahotsavam: each temple's great annual festival under its own name (lib/festivalList),
+    // going to that temple's notes of it; those named Brahmotsavam first
+    mahotsavam: MAHOTSAVAM_AT.map((m, i) => {
+      const o = observances.find((x) => x.name.trim() === m.entry);
+      const t = temples.find((x) => x.id === m.temple);
+      const temple = t ? (ta ? templeTa(t.id, t.knownAs ?? t.name) : (t.knownAs ?? t.name)) : m.temple;
+      const n = o ? notes.filter((x) => x.observances.includes(o.id) && x.temples.includes(m.temple)).length : 0;
+      return {
+        name: ta ? said(m.name) : m.name,
+        also: [m.name, m.entry, o?.tamil].filter(Boolean).join(", "),
+        temple,
+        href: to(`/field-notes?${new URLSearchParams({ festival: o?.id ?? "", temple: m.temple })}`),
+        notes: n,
+        order: (/brahmotsavam/i.test(m.name) ? 0 : 1) * 100 + i,
+      };
+    })
+      .filter((m) => m.notes)
+      .sort((a, b) => a.order - b.order)
+      .map(({ order: _, ...m }) => m),
     months: [...months].map(([id, n]) => ({ id, n })).sort((a, b) => b.id.localeCompare(a.id)),
     days: [...days].map(([id, n]) => ({ id, n })).sort((a, b) => b.id.localeCompare(a.id)),
   };

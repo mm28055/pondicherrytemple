@@ -213,7 +213,7 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
     input.current?.blur();
     if (s.type === "here") return goTo(s.nth);
     if (s.type === "note") return router.push(s.href);
-    if (s.type === "choice") return router.push(`${base}?${new URLSearchParams({ [s.key]: s.id })}`);
+    if (s.type === "choice") return router.push(`${base}?${new URLSearchParams({ [s.key]: s.id, ...s.with } as Record<string, string>)}`);
     if (s.type === "words" && s.query) {
       setGiven(null);
       setQuery(s.query);
@@ -263,7 +263,7 @@ export function NoteSearch({ noteId, ta = false }: { noteId: string; ta?: boolea
     const quote = s.type === "here" || s.type === "note" ? s.quote : undefined;
     return (
       <li
-        key={s.type === "here" ? `here${s.nth}` : s.type === "note" ? s.href : s.type === "choice" ? `${s.key}${s.id}` : `words${s.query ?? ""}`}
+        key={s.type === "here" ? `here${s.nth}` : s.type === "note" ? s.href : s.type === "choice" ? `${s.key}${s.id}${s.with?.temple ?? ""}` : `words${s.query ?? ""}`}
         id={`note-suggest-${at}`}
         role="option"
         aria-selected={active === at}

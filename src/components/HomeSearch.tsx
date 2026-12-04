@@ -10,6 +10,7 @@ import { dateTa, monthTa } from "@/lib/dateTa";
 type SiteIndex = {
   temples: { name: string; also: string; href: string; notes: number; photos: number }[];
   festivals: { name: string; also: string; href: string; notes: number }[];
+  mahotsavam: { name: string; also: string; temple: string; href: string; notes: number }[];
   months: { id: string; n: number }[];
   days: { id: string; n: number }[];
 };
@@ -30,6 +31,7 @@ const WORDS = {
     temples: "Temples",
     photographs: "Photographs",
     festivals: "Festivals & Rituals",
+    mahotsavam: "Mahotsavam: each temple's great festival",
     fieldNotes: "Field notes",
     notes: (x: number) => n(x, "note", "notes"),
     photos: (x: number) => n(x, "photo", "photos"),
@@ -44,6 +46,7 @@ const WORDS = {
     temples: "கோயில்கள்",
     photographs: "புகைப்படங்கள்",
     festivals: "திருவிழாக்கள் & சடங்குகள்",
+    mahotsavam: "மகோற்சவம்: ஒவ்வொரு கோயிலின் பெருவிழா",
     fieldNotes: WRITINGS_TA.notes,
     notes: (x: number) => `${x.toLocaleString("en-GB")} ${x === 1 ? "குறிப்பு" : "குறிப்புகள்"}`,
     photos: (x: number) => `${x.toLocaleString("en-GB")} புகைப்படங்கள்`,
@@ -151,6 +154,11 @@ export function HomeSearch({ ta = false }: { ta?: boolean }) {
     const festivals = site.festivals.filter((f) => fits(f.name, f.also) || fits(f.name));
     if (festivals.length)
       out.push({ head: W.festivals, items: festivals.slice(0, 5).map((f) => ({ href: f.href, label: f.name, right: f.notes ? W.notes(f.notes) : undefined })) });
+    // "Brahmotsavam" or "Mahotsavam" brings every temple's great
+    // festival, those named Brahmotsavam first (lib/siteSearchIndex)
+    const great = site.mahotsavam ?? [];
+    if (great.length && (fits("Mahotsavam மகோற்சவம்") || fits("Brahmotsavam பிரம்மோற்சவம்")))
+      out.push({ head: W.mahotsavam, items: great.map((m) => ({ href: m.href, label: `${m.name} · ${m.temple}`, right: W.notes(m.notes) })) });
 
     // the field notes: by month, by title, and (unless only a date was typed) by their text
     for (const g of noteGroups) {

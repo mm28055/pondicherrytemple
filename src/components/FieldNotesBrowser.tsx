@@ -118,7 +118,7 @@ export function FieldNotesBrowser({
     if (s.type === "note") return router.push(s.href);
     if (s.type === "words" && s.query) setQuery(s.query);
     if (s.type === "choice") {
-      setChosen((c) => ({ ...c, [s.key]: s.id }));
+      setChosen((c) => ({ ...c, [s.key]: s.id, ...s.with }));
       setQuery("");
     }
     input.current?.blur();
@@ -240,7 +240,7 @@ export function FieldNotesBrowser({
                       const at = index;
                       return (
                         <li
-                          key={s.type === "note" ? s.href : s.type === "choice" ? `${s.key}${s.id}` : "words"}
+                          key={s.type === "note" ? s.href : s.type === "choice" ? `${s.key}${s.id}${s.with?.temple ?? ""}` : "words"}
                           id={`notes-suggest-${at}`}
                           role="option"
                           aria-selected={active === at}

@@ -7,6 +7,8 @@ import { dateTa, monthTa } from "@/lib/dateTa";
 import { hasTerm, nearestWords, searchForm, searchTerms, startsWord } from "@/lib/searchWords";
 import { MONTHS, quotesFrom, type Quote } from "./useNoteSearch";
 import { HeaderSearchShell, useHeaderSearch } from "./HeaderSearch";
+import { said } from "@/content/saidTa";
+import { MAHOTSAVAM_HEAD, MAHOTSAVAM_ORDERED, MAHOTSAVAM_SEARCHED } from "@/lib/festivalList";
 
 /** The slug of a photo's field note, from its address (/field-notes/…, /ta/field-notes/…). */
 export const noteSlug = (p: Photo) => p.note?.href.split("/").pop() ?? "";
@@ -34,7 +36,7 @@ export function readPhotoTerms(typed: string, hays: string[], vocab: Map<string,
 
 type Suggestion =
   | { type: "words"; label: string; query?: string }
-  | { type: "choice"; key: PhotoFilter["key"]; id: string; label: string; count: number }
+  | { type: "choice"; key: PhotoFilter["key"]; id: string; label: string; count: number; with?: { key: PhotoFilter["key"]; id: string } }
   | { type: "jump"; id: string; label: string; right?: string; quote?: Quote };
 type Group = { head?: string; items: Suggestion[] };
 
@@ -106,7 +108,9 @@ export function PhotoSearch({
 
   const groupsOut = useMemo(() => {
     const terms = searchTerms(query);
-    const read = readPhotoTerms(query, [...hays.values()], vocab);
+    // "Brahmotsavam" or "Mahotsavam" as typed (no photograph has the second's word: not put right)
+    const great = terms.length > 0 && MAHOTSAVAM_SEARCHED.some((n) => terms.every((w) => startsWord(` ${searchForm(n)} `, w)));
+    const read = great ? terms.map((t) => ({ t, as: [t], fixed: false })) : readPhotoTerms(query, [...hays.values()], vocab);
     const spellings = read.flatMap((r) => r.as);
     const fits = (text: string) => {
       const t = ` ${searchForm(text)} `;
@@ -117,7 +121,7 @@ export function PhotoSearch({
     // the words themselves: to narrow to them (put right, when nothing has them)
     if (terms.length) {
       const items: Suggestion[] = [{ type: "words", label: ta ? `“${query.trim()}” உள்ள புகைப்படங்கள் அனைத்தும்` : `Search all photographs for “${query.trim()}”` }];
-      if (read.some((r) => r.fixed)) {
+      if (!great && read.some((r) => r.fixed)) {
         const meant = read.map((r) => (r.fixed ? r.as[0] : r.t)).join(" ");
         items.unshift({ type: "words", label: ta ? `“${meant}” என்றா?` : `Did you mean “${meant}”?`, query: meant });
       }
@@ -180,6 +184,18 @@ export function PhotoSearch({
       if (items.length) choices.push({ head: f.label, items: terms.length ? items.slice(0, 5) : items });
     }
 
+    // "Brahmotsavam" or "Mahotsavam": every temple's great festival, each narrowing to its temple and festival
+    if (great) {
+      const temples = filters.find((f) => f.key === "temples")?.options ?? [];
+      const items = MAHOTSAVAM_ORDERED.flatMap((m) => {
+        const t = temples.find((o) => o.id === m.temple || o.id.endsWith(`/${m.temple}`));
+        if (!t) return [];
+        const count = groups.reduce((n, g) => n + g.filter((p) => p.observances.includes(m.entryId) && p.temples.includes(t.id)).length, 0);
+        return count ? [{ type: "choice" as const, key: "observances" as const, id: m.entryId, with: { key: "temples" as const, id: t.id }, label: `${ta ? said(m.name) : m.name} · ${t.label}`, count }] : [];
+      });
+      if (items.length) choices.unshift({ head: ta ? MAHOTSAVAM_HEAD.ta : MAHOTSAVAM_HEAD.en, items });
+    }
+
     // with words typed, the dates come first (what is most often looked for); else after the temples and festivals
     if (terms.length) {
       if (dateItems.length) out.push({ head: ta ? "நாட்கள்" : "Dates", items: dateItems });
@@ -231,6 +247,7 @@ export function PhotoSearch({
     }
     if (s.type === "choice") {
       setQuery("");
+      if (s.with) onChoose(s.with.key, s.with.id);
       return onChoose(s.key, s.id);
     }
     setQuery(searched); // (a place gone to narrows nothing: the box as it was)

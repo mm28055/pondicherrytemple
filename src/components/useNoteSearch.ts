@@ -4,6 +4,8 @@ import { useCallback, useMemo } from "react";
 import type { NoteRowData } from "@/lib/view";
 import { hasTerm, nearestWords, searchForm, searchTerms, slips, slipsFor, startsWord, stemOf } from "@/lib/searchWords";
 import { WRITINGS_TA } from "@/content/writingsTa";
+import { said } from "@/content/saidTa";
+import { MAHOTSAVAM_HEAD, MAHOTSAVAM_ORDERED, MAHOTSAVAM_SEARCHED } from "@/lib/festivalList";
 
 /** A note in the list, with what its filters go by. */
 export type BrowsedNote = NoteRowData & {
@@ -40,7 +42,7 @@ export type Quote = { before: string; word: string; after: string };
 
 export type Suggestion =
   | { type: "words"; label: string; query?: string }
-  | { type: "choice"; key: Key; id: string; label: string; count: number; close?: boolean }
+  | { type: "choice"; key: Key; id: string; label: string; count: number; close?: boolean; with?: Partial<Record<Key, string>> }
   | { type: "note"; href: string; label: string; date: string; quote?: Quote }
   /** a place in the note open on the page: the `nth` word found there */
   | { type: "here"; nth: number; label: string; quote: Quote };
@@ -215,6 +217,16 @@ export function useNoteSearch({
       if (key !== "month") items.sort((a, b) => a.label.localeCompare(b.label));
       if (terms.length) items.sort((a, b) => Number(b.close) - Number(a.close)); // the exact before the near
       if (items.length) out.push({ head: f.label, items: terms.length ? items.slice(0, 5) : items });
+    }
+    // "Brahmotsavam" or "Mahotsavam": every temple's great festival, each narrowing to its temple and festival
+    if (terms.length && MAHOTSAVAM_SEARCHED.some(fits)) {
+      const templeOf = (id: string) => filters.find((f) => f.key === "temple")?.options.find((o) => o.id === id)?.label;
+      const items = MAHOTSAVAM_ORDERED.flatMap((m) => {
+        const count = rows.filter((r) => isUnder(r, "festival", m.entryId) && isUnder(r, "temple", m.temple)).length;
+        const temple = templeOf(m.temple);
+        return count && temple ? [{ type: "choice" as const, key: "festival" as const, id: m.entryId, with: { temple: m.temple }, label: `${ta ? said(m.name) : m.name} · ${temple}`, count }] : [];
+      });
+      if (items.length) out.push({ head: ta ? MAHOTSAVAM_HEAD.ta : MAHOTSAVAM_HEAD.en, items });
     }
     if (terms.length) {
       const others = rows.filter((r) => r.id !== except);
