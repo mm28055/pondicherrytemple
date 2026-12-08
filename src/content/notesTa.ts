@@ -32,6 +32,13 @@ const OCCASIONS: Record<string, string> = {
   "PM Sunday Homam": "ஞாயிறு மாலை ஹோமம்",
   "Karthikai Somavaram 2": "கார்த்திகை சோமவாரம் 2",
   "Eve of Karthikai Somavaram": "கார்த்திகை சோமவாரத்தின் முந்தைய நாள்",
+  "Karthikai Somavaram 3": "கார்த்திகை சோமவாரம் 3",
+  "Eve of Karthikai Somavaram 3": "கார்த்திகை சோமவாரம் 3இன் முந்தைய நாள்",
+  "the Evening Before": "முந்தைய மாலை",
+  "Shankhabhishekam": "சங்காபிஷேகம்",
+  "Pancha Linga Puja": "பஞ்ச லிங்க பூசை",
+  "Ayyappa Sangam Shankhabhishekam": "ஐயப்ப சங்கச் சங்காபிஷேகம்",
+  "1008 Sahasranama Archanai for Om Sri Jyotimaya Ayyappa Swami": "ஓம் ஸ்ரீ ஜோதிமய ஐயப்ப சுவாமிக்கு 1008 சஹஸ்ரநாம அர்ச்சனை",
   "Karthikai Deepam": "கார்த்திகை தீபம்",
   "Karthikai Deepam PM": "கார்த்திகை தீபம் மாலை",
   "Karthikai Maha Deepam": "கார்த்திகை மகா தீபம்",
@@ -211,6 +218,11 @@ export function occasionTa(english: string): string {
 
 /* Titles, by the field note's address. */
 const TITLES: Record<string, string> = {
+  "2026-12-07-a-valampuri-shankhabhishekam": "ஒரு வலம்புரிச் சங்காபிஷேகம்",
+  "2026-12-07-calling-siva-in-the-pancha-bhootas": "பஞ்ச பூதங்களில் சிவனை அழைத்தல்",
+  "2026-12-07-nellikaya-lamps-for-the-third-karthikai-somavaram": "மூன்றாம் கார்த்திகை சோமவாரத்திற்கு நெல்லிக்காய் விளக்குகள்",
+  "2026-12-06-preparing-for-the-third-shankhabhishekam": "மூன்றாம் சங்காபிஷேகத்திற்கான ஆயத்தம்",
+  "2026-12-06-1008-sahasranama-archanai-for-om-sri-jyotimaya-ayyappa-swami": "ஓம் ஸ்ரீ ஜோதிமய ஐயப்ப சுவாமிக்கு 1008 சஹஸ்ரநாம அர்ச்சனை",
   "2026-12-01-not-just-any-tuesday-not-just-any-theipirai-ashtami": "சாதாரணச் செவ்வாய் அல்ல, சாதாரணத் தேய்பிறை அஷ்டமி அல்ல",
   "2026-12-01-a-hundred-thousand-flowers-for-the-shiny-new-bhairava": "பளபளக்கும் புதிய பைரவருக்கு ஓர் இலட்சம் மலர்கள்",
   "2026-11-30-karthikai-somavaram-chandrasekara-veethi-purappadu": "கார்த்திகை சோமவாரச் சந்திரசேகரர் வீதிப் புறப்பாடு",

@@ -43,3 +43,31 @@ export const CREDITS_TA: Record<string, string> = {
   "Courtesy Sriram Sharma": "உதவி: ஸ்ரீராம் சர்மா",
   "Photograph: Debbie Wastie": "புகைப்படம்: டெபி வேஸ்டி",
 };
+
+/** The photographs' captions, by the English (a caption added in English needs its Tamil here). */
+export const CAPTIONS_TA: Record<string, string> = {
+  "Neat rows of offerings for Agni": "அக்னிக்கான படையல்களின் ஒழுங்கான வரிசைகள்",
+  "Homam about to start": "தொடங்கவிருக்கும் ஹோமம்",
+  "Dressing up the mudra vadi": "முத்திரை வடியை அலங்கரித்தல்",
+  "Younger devotees joining the group": "குழுவில் சேரும் இளைய பக்தர்கள்",
+  "A young girl is called to light the Kamakshi vilakku": "காமாட்சி விளக்கை ஏற்ற ஒரு சிறுமி அழைக்கப்படுகிறாள்",
+  "Offering to the priest": "அர்ச்சகருக்குக் காணிக்கை",
+  "The Jyotimaya Ayyappan Sangam": "ஜோதிமய ஐயப்பன் சங்கம்",
+  "Shankhaprahati or Pillayar kutthu to invoke Vinayaka": "விநாயகரை அழைக்கச் சங்கப்ரஹதி அல்லது பிள்ளையார் குட்டு",
+  "A movement for atma shuddhi before sankalpam": "சங்கல்பத்திற்கு முன் ஆத்ம சுத்திக்கான ஓர் அசைவு",
+  "Vigneswara puja": "விக்னேஸ்வர பூசை",
+  "The coconut that will go PHAT or be broken prior to the puja commencement": "பூசை தொடங்கும் முன் “படார்” எனப் போகவிருக்கும், அதாவது உடைக்கப்படவிருக்கும், தேங்காய்",
+  "Sankalpam": "சங்கல்பம்",
+  "Another mudra vadi": "மற்றொரு முத்திரை வடி",
+  "The gurukkal prepares himself": "குருக்கள் தம்மைத் தயார்படுத்திக்கொள்கிறார்",
+  "Akshata on the waiting shankhas": "காத்திருக்கும் சங்குகளின் மேல் அட்சதை",
+  "Akhila Bharata Jyoti Seva Sangam": "அகில பாரத ஜோதி சேவா சங்கம்",
+  "Small homa kundam outside the shankha enclosure": "சங்குகளின் அடைப்புக்கு வெளியே ஒரு சிறிய ஹோம குண்டம்",
+  "Vedapuriswara EO Rajesh Kanna as ubhayakarar": "உபயகாரராக வேதபுரீஸ்வரர் கோயில் செயல் அலுவலர் ராஜேஷ் கண்ணா",
+  "Different arrangement of shankha trays each week": "ஒவ்வொரு வாரமும் சங்குத் தட்டுகளின் வெவ்வேறு அமைப்பு",
+  "Four trays right in front": "நேர் முன்னே நான்கு தட்டுகள்",
+  "Venkatesa Gurukkal in full form": "முழு வீச்சில் வெங்கடேச குருக்கள்",
+  "Nellikaya lamps for Karthikai Somavaram": "கார்த்திகை சோமவாரத்திற்கு நெல்லிக்காய் விளக்குகள்",
+  "Small offerings near the bilva maram lingam": "வில்வ மரத்து லிங்கத்தின் அருகே சிறு படையல்கள்",
+  "Drawing the tripundram": "திரிபுண்டரம் இடுதல்",
+};

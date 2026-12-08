@@ -86,6 +86,19 @@ export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
   },
 ];
 
+/** The parts listed under a name in the user's list whose tags lead to that
+    name's page (user, 8 Dec 2026: Archanai). By the site's address (slug) of
+    each; those with no entry yet (Pushparchanai, Archanai thattu) by the
+    address they would have. */
+export const PARTS_OF: Record<string, string[]> = {
+  archanai: ["pushparchanai", "kunkuma-archanai", "kunkumarchanai", "archanai-thattu", "laksharchanai"],
+};
+const PART_OF = new Map(Object.entries(PARTS_OF).flatMap(([whole, parts]) => parts.map((p) => [p, whole] as const)));
+
+/** The page a festival's or ritual's tag leads to: its own, or, for a part
+    listed under another (PARTS_OF), that one's. */
+export const pageOf = (id: string) => PART_OF.get(id) ?? id;
+
 /** A name as letters only, for matching: "Abhishekam / Thirumanjanam" = "abhishekamthirumanjanam". */
 export const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 

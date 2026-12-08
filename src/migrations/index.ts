@@ -104,6 +104,7 @@ import * as migration_20261204_200000_arumugam_quote from './20261204_200000_aru
 import * as migration_20261204_210000_photo_tags_match from './20261204_210000_photo_tags_match';
 import * as migration_20261205_100000_nadu_swamigal from "./20261205_100000_nadu_swamigal";
 import * as migration_20261205_110000_swamigal_name from "./20261205_110000_swamigal_name";
+import * as migration_20261208_120000_database_log_7 from "./20261208_120000_database_log_7";
 
 export const migrations = [
   {
@@ -635,5 +636,10 @@ export const migrations = [
     up: migration_20261205_110000_swamigal_name.up,
     down: migration_20261205_110000_swamigal_name.down,
     name: "20261205_110000_swamigal_name",
+  },
+  {
+    up: migration_20261208_120000_database_log_7.up,
+    down: migration_20261208_120000_database_log_7.down,
+    name: "20261208_120000_database_log_7",
   },
 ];

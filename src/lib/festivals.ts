@@ -1,3 +1,5 @@
+import { pageOf } from "./festivalList";
+
 /* The festivals and rituals pages, held in reserve.
 
    Until they are ready, the public sees only /festivals-and-rituals as a
@@ -11,9 +13,10 @@ export const FESTIVALS_PUBLISHED = false;
 
 /** A festival's or ritual's own page. Whether its name is a link to it is
     decided where the name is shown (components/FestivalLink): for everyone
-    once published; until then, for someone signed in to the admin only. */
+    once published; until then, for someone signed in to the admin only.
+    A part listed under another (lib/festivalList PARTS_OF) leads to that one's. */
 export function festivalPath(id: string): string {
-  return `/festivals-and-rituals/${id}`;
+  return `/festivals-and-rituals/${pageOf(id)}`;
 }
 
 /** Whether an address is a festival's or ritual's own page (not a month's). */

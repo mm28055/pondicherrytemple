@@ -8,7 +8,7 @@ import { filmTextTa } from "@/content/filmsTa";
 import { said } from "@/content/saidTa";
 import { TEMPLE_TA } from "@/content/templeTa";
 import type { FieldNote, Film, Observance, Photo, PhotoFilter, Temple } from "@/content/types";
-import { CREDITS_TA } from "@/content/hiddenTa";
+import { CAPTIONS_TA, CREDITS_TA } from "@/content/hiddenTa";
 import { noteWordsTa } from "@/content/noteBodiesTa";
 import { WRITINGS_TA } from "@/content/writingsTa";
 import { tamilOf } from "./tamilPages";
@@ -71,6 +71,7 @@ export function photosTa(photos: Photo[], temples: Temple[], observances: Observ
     short: p.short && occasion(p.short),
     place: p.place && place(p.place),
     credit: p.credit && (CREDITS_TA[p.credit] ?? p.credit),
+    caption: p.caption && (CAPTIONS_TA[p.caption] ?? p.caption),
     note: p.note && { ...p.note, href: tamilOf(p.note.href) ?? p.note.href, title: titleTa(p.note.href.replace("/field-notes/", ""), p.note.title) },
   }));
 }
