@@ -566,8 +566,27 @@ const occasions = cache(async () => {
 // else its own first, or else the first of its photo sets')
 const fieldNotes = cache(async () => {
   const L = await lookups();
-  const { byNote } = await photoData();
+  const { byNote, noteBegan } = await photoData();
   const raw = (await rawNotes()).filter((n) => n.slug);
+  // A day's notes in the order they happened, as its photographs are: by when
+  // each one's first photograph was taken, morning first. A note with none
+  // keeps its place just after the note entered before it that day (by id),
+  // or first, if none was.
+  const placeInDay = new Map<string, string>();
+  let before = "";
+  let day = "";
+  for (const n of [...raw].sort((a, b) => a.id - b.id)) {
+    if (String(n.date).slice(0, 10) !== day) [day, before] = [String(n.date).slice(0, 10), ""];
+    const t = noteBegan.get(n.slug!);
+    placeInDay.set(n.slug!, t ?? `${before}+${String(n.id).padStart(9, "0")}`);
+    if (t) before = t;
+  }
+  const byCode = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+  raw.sort(
+    (a, b) =>
+      String(b.date).slice(0, 10).localeCompare(String(a.date).slice(0, 10)) ||
+      byCode(placeInDay.get(a.slug!)!, placeInDay.get(b.slug!)!),
+  );
   const rawId = new Map(raw.map((n) => [n.slug!, n.id]));
   const notes = raw.map((n) => toFieldNote(n, L, false));
   return Promise.all(
@@ -670,6 +689,7 @@ async function buildPhotoData() {
   const out: Photo[] = [];
   const byNote = new Map<string, Photo[]>();
   const timeOf = new Map<Photo, string>(); // when the camera says each was taken, for the order within a day
+  const noteBegan = new Map<string, string>(); // each note's first photograph's time: its place in its day (fieldNotes)
   const placeIn = new Map<Photo, number>(); // its place in its set, as arranged in the admin's photo grid
   // the sets of each day at each temple: a photo in no set (a film's still) is
   // shown with the one set of its day at its temple, as part of that event
@@ -731,6 +751,12 @@ async function buildPhotoData() {
     };
     out.push(photo);
     if (m.takenAt) timeOf.set(photo, m.takenAt);
+    // (only those taken on the note's own day, Pondicherry's: a set may hold a few of the evening before)
+    if (m.takenAt) {
+      const onDay = new Date(new Date(m.takenAt).getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+      for (const n of notes)
+        if (String(n.date).slice(0, 10) === onDay && !(noteBegan.get(n.slug!)! <= m.takenAt)) noteBegan.set(n.slug!, m.takenAt);
+    }
     if (typeof m.position === "number") placeIn.set(photo, m.position);
     for (const n of notes) byNote.set(n.slug!, [...(byNote.get(n.slug!) ?? []), photo]);
   }
@@ -743,8 +769,12 @@ async function buildPhotoData() {
   // event, set by set, each as arranged in its photo grid, if it has been
   const began = new Map<string, string>();
   const setBegan = new Map<string, string>();
+  // (when an event began: its first photograph taken on its own day, Pondicherry's; a
+  // set may hold a few of the evening before, which do not move it ahead of the morning)
+  const onOwnDay = (p: Photo, t: string) => new Date(new Date(t).getTime() + 5.5 * 3600 * 1000).toISOString().slice(0, 10) === p.date;
   for (const p of out) {
-    const t = timeOf.get(p) ?? "~";
+    const at = timeOf.get(p);
+    const t = at && onOwnDay(p, at) ? at : "~";
     if (p.set && !(began.get(eventOf(p))! <= t)) began.set(eventOf(p), t);
     if (p.set && !(setBegan.get(p.set)! <= t)) setBegan.set(p.set, t);
   }
@@ -772,7 +802,7 @@ async function buildPhotoData() {
       inSetOrder(a, b)
   );
   for (const [, list] of byNote) list.sort(inSetOrder);
-  return { list, byNote, sets };
+  return { list, byNote, sets, noteBegan };
 }
 
 /* Working the photographs out takes a while (there are thousands), so it is
