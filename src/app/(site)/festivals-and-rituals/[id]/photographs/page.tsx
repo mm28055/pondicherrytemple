@@ -2,7 +2,8 @@ import Link from "next/link";
 import { EditPhotos } from "@/components/edit/EditPhotos";
 import { BackLink } from "@/components/BackLink";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { pageOf } from "@/lib/festivalList";
 import { getObservance, getPhotoFilters, getPhotosForObservance } from "@/lib/data";
 import { PhotoWall } from "@/components/PhotoWall";
 import { packPhotos } from "@/lib/photoPack";
@@ -24,7 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     temple, deity and year. */
 export default async function ObservancePhotosPage({ params }: Props) {
   if (!(await seesFestivalPages())) notFound();
-  const o = await getObservance((await params).id);
+  // a part listed under another (lib/festivalList PARTS_OF) has no page of its own
+  const asked = (await params).id;
+  if (pageOf(asked) !== asked) redirect(`/festivals-and-rituals/${pageOf(asked)}/photographs`);
+  const o = await getObservance(asked);
   if (!o) notFound();
   const photos = await getPhotosForObservance(o.id);
   if (!photos.length) notFound();

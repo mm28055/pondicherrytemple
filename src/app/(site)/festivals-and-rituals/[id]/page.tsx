@@ -4,7 +4,8 @@ import { EditText } from "@/components/edit/Editable";
 import { EditPhotos } from "@/components/edit/EditPhotos";
 import { BackLink } from "@/components/BackLink";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { pageOf } from "@/lib/festivalList";
 import {
   getArticlesForObservance,
   getFieldNotesForObservance,
@@ -48,7 +49,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ObservancePage({ params }: Props) {
   if (!(await seesFestivalPages())) notFound();
-  const o = await getObservance((await params).id);
+  // a part listed under another (lib/festivalList PARTS_OF) has no page of its own
+  const asked = (await params).id;
+  if (pageOf(asked) !== asked) redirect(`/festivals-and-rituals/${pageOf(asked)}`);
+  const o = await getObservance(asked);
   if (!o) notFound();
 
   // Festival pages are not tied to a region; rows are labelled with each

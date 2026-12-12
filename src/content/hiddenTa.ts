@@ -70,4 +70,11 @@ export const CAPTIONS_TA: Record<string, string> = {
   "Nellikaya lamps for Karthikai Somavaram": "கார்த்திகை சோமவாரத்திற்கு நெல்லிக்காய் விளக்குகள்",
   "Small offerings near the bilva maram lingam": "வில்வ மரத்து லிங்கத்தின் அருகே சிறு படையல்கள்",
   "Drawing the tripundram": "திரிபுண்டரம் இடுதல்",
+  "Using a pink arali to apply rakshai on the kalasas": "இளஞ்சிவப்பு அரளியால் கலசங்களுக்கு ரட்சை இடுதல்",
+  "Kamakshi Amman dhvajastambha, south face": "காமாட்சி அம்மன் கொடிமரம், தெற்கு முகம்",
+  "Kamakshi Amman dhvajastambha, west face, simham": "காமாட்சி அம்மன் கொடிமரம், மேற்கு முகம், சிம்மம்",
+  "Kamakshi Amman dhvajastambha, north face": "காமாட்சி அம்மன் கொடிமரம், வடக்கு முகம்",
+  "Kamakshi Amman dhvajastambha, east face": "காமாட்சி அம்மன் கொடிமரம், கிழக்கு முகம்",
+  "Pillayar placed inside as well with banana and coconut": "வாழைப்பழம், தேங்காயுடன் உள்ளே பிள்ளையாரும் வைக்கப்படுகிறார்",
+  "Where the kalasa stood in the Murugan sannadhi": "முருகன் சன்னிதியில் கலசம் இருந்த இடம்",
 };

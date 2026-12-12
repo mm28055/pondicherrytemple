@@ -35,7 +35,7 @@ export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
       "Dhvajavarohanam",
       "Annadanam",
       "Homam",
-      "Balalayam/Kumbhabhishekam",
+      "Kumbhabhishekam",
       "Churnotsavam",
       "Gopuja",
       "Pattabhishekam",
@@ -89,9 +89,13 @@ export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
 /** The parts listed under a name in the user's list whose tags lead to that
     name's page (user, 8 Dec 2026: Archanai). By the site's address (slug) of
     each; those with no entry yet (Pushparchanai, Archanai thattu) by the
-    address they would have. */
+    address they would have. Kumbhabhishekam gathers the steps that lead up to
+    it, Balalayam's page given up for it; the Adhyayana Utsavam its two halves
+    and the Vaikuntha Ekadashi between them (user, 12 Dec 2026). */
 export const PARTS_OF: Record<string, string[]> = {
   archanai: ["pushparchanai", "kunkuma-archanai", "kunkumarchanai", "archanai-thattu", "laksharchanai"],
+  kumbhabhishekam: ["balalayam", "thiruppani", "balasthapanam"],
+  "adhyayana-utsavam": ["pagalpatthu", "raapatthu", "vaikuntha-ekadashi"],
 };
 const PART_OF = new Map(Object.entries(PARTS_OF).flatMap(([whole, parts]) => parts.map((p) => [p, whole] as const)));
 
@@ -99,13 +103,15 @@ const PART_OF = new Map(Object.entries(PARTS_OF).flatMap(([whole, parts]) => par
     listed under another (PARTS_OF), that one's. */
 export const pageOf = (id: string) => PART_OF.get(id) ?? id;
 
+/** A festival or ritual with the parts whose tags lead to its page. */
+export const withParts = (id: string) => [id, ...(PARTS_OF[id] ?? [])];
+
 /** A name as letters only, for matching: "Abhishekam / Thirumanjanam" = "abhishekamthirumanjanam". */
 export const nameKey = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 /** The site's entries whose names differ from the list's: the site's name, then the list's. */
 const SAME_AS: Record<string, string> = {
   Abhishekam: "Abhishekam/Thirumanjanam",
-  Balalayam: "Balalayam/Kumbhabhishekam",
   "Pancha Paruva Utsavam": "Panca Paruva Utsavam",
   Bhaktotsavam: "Panduranga Bhaktotsavam",
   "Nakshatra Naal": "Jayanti/Thirunakshatram/Nakshatra Naal",

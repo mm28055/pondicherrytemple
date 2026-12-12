@@ -50,6 +50,7 @@ import { SECTION_INTROS, type SectionName } from "@/payload/sectionIntros";
 import { seeded } from "./mahotsavam";
 import { monthDates, monthYearOf, TAMIL_MONTHS, tamilMonthOf, type TamilMonth } from "./calendar";
 import { festivalPath } from "./festivals";
+import { withParts } from "./festivalList";
 import { eventOf } from "./photoPack";
 import type { TithiKey } from "./tithiNames";
 import type { SpecialIconKey } from "./specialIcons";
@@ -917,7 +918,9 @@ export async function getOccasionsForTemple(regionId: string, templeId: string):
 
 /** Every occasion involving a festival or ritual, oldest first. */
 export async function getOccasionsForObservance(observanceId: string): Promise<Occasion[]> {
-  return (await occasions()).filter((o) => o.observances.includes(observanceId)).sort(byDateAsc);
+  // with its parts' (lib/festivalList PARTS_OF), whose tags lead to its page
+  const ids = withParts(observanceId);
+  return (await occasions()).filter((o) => o.observances.some((x) => ids.includes(x))).sort(byDateAsc);
 }
 
 /* ---------- The ritual year ---------- */
@@ -1376,7 +1379,8 @@ export async function getFieldNotesForTemple(_regionId: string, templeId: string
 }
 
 export async function getFieldNotesForObservance(observanceId: string): Promise<FieldNote[]> {
-  return (await getFieldNotes()).filter((n) => n.observances.includes(observanceId));
+  const ids = withParts(observanceId);
+  return (await getFieldNotes()).filter((n) => n.observances.some((x) => ids.includes(x)));
 }
 
 /* ---------- Drawings ---------- */
@@ -1619,7 +1623,8 @@ export async function getObservancePhotos(): Promise<Photo[]> {
 }
 
 export async function getPhotosForObservance(observanceId: string): Promise<Photo[]> {
-  return (await photos()).filter((p) => p.observances.includes(observanceId));
+  const ids = withParts(observanceId);
+  return (await photos()).filter((p) => p.observances.some((x) => ids.includes(x)));
 }
 
 /** The ways a page of photographs can be narrowed, each a row of buttons:
