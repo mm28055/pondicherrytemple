@@ -27,8 +27,11 @@ export function slugField(from: string | string[], { withDate = false } = {}): F
     },
     hooks: {
       beforeValidate: [
-        ({ value, data }) => {
+        ({ value, data, originalDoc }) => {
           if (typeof value === 'string' && value.trim()) return slugify(value)
+          // a save that leaves the address out (a script changing only the text) keeps the one it has;
+          // only one emptied on purpose is made again (12 Dec 2026: a note's was remade from its new title)
+          if (value === undefined && typeof originalDoc?.slug === 'string' && originalDoc.slug) return originalDoc.slug
           const title = [from].flat().map((k) => data?.[k]).find((v) => typeof v === 'string' && v.trim())
           if (typeof title !== 'string' || !title.trim()) return value
           const date = withDate && data?.date ? `${String(data.date).slice(0, 10)}-` : ''

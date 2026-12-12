@@ -193,7 +193,8 @@ export async function databaseLog8Data({ payload, req }: Pick<MigrateUpArgs, 'db
   // 5. the slips, in each note as it is now
   let slips = 0
   for (const [slug, from, to] of SLIPS) {
-    const note = await one('field-notes', slug)
+    // the published note (a note with no draft has no "latest" copy to find)
+    const note = (await payload.find({ collection: 'field-notes', where: { slug: { equals: slug } }, limit: 1, ...quiet } as any)).docs[0] as any
     if (!note?.body) continue
     const body = replaced(note.body, from, to)
     if (body === note.body) continue
