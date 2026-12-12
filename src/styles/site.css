@@ -1980,22 +1980,28 @@ dialog button:focus:not(:focus-visible) { outline: none; }
 .film-viewer-step:hover { color: var(--lamp); }
 /* A film across the screen (FilmTop, at the top of the Films page): the
    same viewer, the film as wide as leaves its words a few lines below it,
-   and the words under it, as wide as the film, scrolling on their own */
+   and the words under it, as wide as the film, scrolling on their own. Any
+  landscape film opened from the wall is shown the same way (FilmVideo marks it "wide") */
 @media (min-width: 861px) {
-  .film-viewer-below .film-viewer-inner {
+  .film-viewer-below .film-viewer-inner,
+  .film-viewer-inner:has(> video.wide) {
     --film-w: min(100%, calc((100dvh - 64px - 24px - 170px) * 16 / 9));
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 24px;
   }
-  .film-viewer-below video { width: var(--film-w); height: auto; max-height: none; flex: none; }
-  .film-viewer-below .film-viewer-text { width: var(--film-w); flex: 1 1 auto; min-height: 0; max-height: none; }
+  .film-viewer-below video,
+  .film-viewer video.wide { width: var(--film-w); height: auto; max-height: none; flex: none; }
+  .film-viewer-below .film-viewer-text,
+  .film-viewer-inner:has(> video.wide) .film-viewer-text { width: var(--film-w); flex: 1 1 auto; min-height: 0; max-height: none; }
   /* (its lines no longer than beside a film) */
-  .film-viewer-below .film-viewer-text > * { max-width: 46em; }
+  .film-viewer-below .film-viewer-text > *,
+  .film-viewer-inner:has(> video.wide) .film-viewer-text > * { max-width: 46em; }
 }
 @media (max-width: 860px) {
-  .film-viewer-below video { width: 100%; }
+  .film-viewer-below video,
+  .film-viewer video.wide { width: 100%; }
 }
 
 @media (max-width: 860px) {
@@ -2308,6 +2314,9 @@ dialog button:focus:not(:focus-visible) { outline: none; }
 .film video { max-height: 82vh; max-width: 100%; background: var(--ink); }
 .film-text p { font-size: 19px; line-height: 1.65; margin-bottom: 0.9em; max-width: 34em; }
 .film .arrow-link { display: inline-block; margin-top: 12px; }
+/* a landscape film: full width, its words below (FilmVideo marks it "wide") */
+.film:has(> video.wide) { grid-template-columns: minmax(0, 1fr); }
+.film video.wide { width: 100%; max-height: 82vh; object-fit: contain; }
 @media (max-width: 720px) {
   .film { grid-template-columns: minmax(0, 1fr); }
   .film video { margin-inline: auto; }

@@ -9,6 +9,8 @@ import { useState, type ComponentProps } from "react";
     its own), which says only "Film unavailable". */
 export function FilmVideo({ tile = false, ...props }: ComponentProps<"video"> & { tile?: boolean }) {
   const [failed, setFailed] = useState(false);
+  // a film wider than it is tall is marked "wide" once its size is known, so its page can give it the full width
+  const [wide, setWide] = useState(false);
   if (failed)
     return (
       <span className={tile ? "film-unavailable tile" : "film-unavailable"} role="note">
@@ -18,6 +20,11 @@ export function FilmVideo({ tile = false, ...props }: ComponentProps<"video"> & 
   return (
     <video
       {...props}
+      className={[props.className, wide && "wide"].filter(Boolean).join(" ") || undefined}
+      onLoadedMetadata={(e) => {
+        setWide(e.currentTarget.videoWidth > e.currentTarget.videoHeight);
+        props.onLoadedMetadata?.(e);
+      }}
       onError={(e) => {
         setFailed(true);
         props.onError?.(e);
