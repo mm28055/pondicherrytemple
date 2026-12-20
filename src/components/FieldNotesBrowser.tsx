@@ -299,9 +299,17 @@ export function FieldNotesBrowser({
                 {nameOf(k)} ×
               </button>
             ))}
-            <button type="button" onClick={clear}>
-              {T?.clearAll ?? "Clear all"}
-            </button>
+            {words.trim() && (
+              <button type="button" onClick={() => setQuery("")}>
+                “{words.trim()}” ×
+              </button>
+            )}
+            {/* only with more than one to clear: one filter has its own × */}
+            {KEYS.filter((k) => chosen[k]).length + (words.trim() ? 1 : 0) > 1 && (
+              <button type="button" onClick={clear}>
+                {T?.clearAll ?? "Clear all"}
+              </button>
+            )}
             <button type="button" className="notes-order" onClick={() => setOldestFirst(!oldestFirst)}>
               {oldestFirst ? (T?.oldest ?? "Oldest first") : (T?.newest ?? "Newest first")} ⇅
             </button>

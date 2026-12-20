@@ -576,15 +576,18 @@ export function PhotoWall({ photos: given, pack, total, layout, seeAll, seeAllWo
                   “{searched}” ×
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => {
-                  setChosen({});
-                  search("");
-                }}
-              >
-                {ta ? "அனைத்தையும் அழி" : "Clear all"}
-              </button>
+              {/* only with more than one to clear: one filter has its own × */}
+              {searchFilters.filter((f) => chosen[f.key]).length + (searched ? 1 : 0) > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChosen({});
+                    search("");
+                  }}
+                >
+                  {ta ? "அனைத்தையும் அழி" : "Clear all"}
+                </button>
+              )}
             </p>
           )}
           {heads && <PhotoScrubber groups={groups} months={months} onJump={jumpToGroup} />}

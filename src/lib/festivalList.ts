@@ -18,6 +18,7 @@ export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
       "Aadi Masam Observances",
       "Purattasi Masam Observances",
       "Karthikai Masam Observances",
+      "Margazhi Masam Observances",
       "Thai Masam Observances",
     ],
   },
@@ -63,6 +64,7 @@ export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
       "Davanotsavam",
       "Alvar Utsavams",
       "Acharya Utsavam",
+      "Nalvar Utsavam",
       "Jayanti/Thirunakshatram/Nakshatra Naal",
       "Mangani Thiruvizha",
       "Avani Moola Utsavam",
@@ -91,11 +93,13 @@ export const FESTIVAL_PARTS: { title: string; names: string[] }[] = [
     each; those with no entry yet (Pushparchanai, Archanai thattu) by the
     address they would have. Kumbhabhishekam gathers the steps that lead up to
     it, Balalayam's page given up for it; the Adhyayana Utsavam its two halves
-    and the Vaikuntha Ekadashi between them (user, 12 Dec 2026). */
+    and the Vaikuntha Ekadashi between them (user, 12 Dec 2026); the Nalvar
+    Utsavam those of the four Nayanmars (user, 20 Dec 2026). */
 export const PARTS_OF: Record<string, string[]> = {
   archanai: ["pushparchanai", "kunkuma-archanai", "kunkumarchanai", "archanai-thattu", "laksharchanai"],
   kumbhabhishekam: ["balalayam", "thiruppani", "balasthapanam"],
   "adhyayana-utsavam": ["pagalpatthu", "raapatthu", "vaikuntha-ekadashi"],
+  "nalvar-utsavam": ["manikkavasagar-utsavam", "thirugnanasambandar-utsavam"],
 };
 const PART_OF = new Map(Object.entries(PARTS_OF).flatMap(([whole, parts]) => parts.map((p) => [p, whole] as const)));
 

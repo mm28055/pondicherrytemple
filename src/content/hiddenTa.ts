@@ -39,6 +39,7 @@ export const MOTIFS_TA: Record<string, string> = {
 
 /** The photographs' credits, by the English. */
 export const CREDITS_TA: Record<string, string> = {
+  "Photograph courtesy Kannan": "புகைப்பட உதவி: கண்ணன்",
   "Photograph courtesy Dewan Kandappa": "புகைப்பட உதவி: திவான் கந்தப்பா",
   "Courtesy Sriram Sharma": "உதவி: ஸ்ரீராம் சர்மா",
   "Photograph: Debbie Wastie": "புகைப்படம்: டெபி வேஸ்டி",
@@ -46,6 +47,13 @@ export const CREDITS_TA: Record<string, string> = {
 
 /** The photographs' captions, by the English (a caption added in English needs its Tamil here). */
 export const CAPTIONS_TA: Record<string, string> = {
+  "Arjuna": "அர்ஜுனன்",
+  "Melacheri gifts for Amman": "அம்மனுக்கு மேலச்சேரிச் சீர்வரிசை",
+  "Ubhayakara family": "உபயகாரர் குடும்பம்",
+  "Veera jati": "வீர ஜாதி",
+  "Morning abhishekam": "காலை அபிஷேகம்",
+  "Sitthiratthai": "சித்தரத்தை",
+  "Veda Bharati’s Margazhi veethi bhajanai": "வேத பாரதியின் மார்கழி வீதி பஜனை",
   "Neat rows of offerings for Agni": "அக்னிக்கான படையல்களின் ஒழுங்கான வரிசைகள்",
   "Homam about to start": "தொடங்கவிருக்கும் ஹோமம்",
   "Dressing up the mudra vadi": "முத்திரை வடியை அலங்கரித்தல்",

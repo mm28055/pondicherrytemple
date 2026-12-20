@@ -106,6 +106,8 @@ import * as migration_20261205_100000_nadu_swamigal from "./20261205_100000_nadu
 import * as migration_20261205_110000_swamigal_name from "./20261205_110000_swamigal_name";
 import * as migration_20261208_120000_database_log_7 from "./20261208_120000_database_log_7";
 import * as migration_20261212_120000_database_log_8 from "./20261212_120000_database_log_8";
+import * as migration_20261220_120000_azhagu_vinayakar from "./20261220_120000_azhagu_vinayakar";
+import * as migration_20261220_130000_database_log_9 from "./20261220_130000_database_log_9";
 
 export const migrations = [
   {
@@ -647,5 +649,15 @@ export const migrations = [
     up: migration_20261212_120000_database_log_8.up,
     down: migration_20261212_120000_database_log_8.down,
     name: "20261212_120000_database_log_8",
+  },
+  {
+    up: migration_20261220_120000_azhagu_vinayakar.up,
+    down: migration_20261220_120000_azhagu_vinayakar.down,
+    name: "20261220_120000_azhagu_vinayakar",
+  },
+  {
+    up: migration_20261220_130000_database_log_9.up,
+    down: migration_20261220_130000_database_log_9.down,
+    name: "20261220_130000_database_log_9",
   },
 ];

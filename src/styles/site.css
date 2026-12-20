@@ -34,6 +34,9 @@
   --max: 1240px;
   /* the sticky menu bar: 10px stripes + 60px bar + 1px rule */
   --nav-h: 71px;
+  /* how far a bar that stays under the header goes in behind it: on a phone, whose screen has
+     2.6 or 2.8 dots to a pixel, the two do not always meet, and the page showed through between */
+  --tuck: 2px;
   --stripe: repeating-linear-gradient(90deg, var(--ochre) 0 20px, var(--chalk) 20px 40px);
 }
 
@@ -453,11 +456,11 @@ a:focus-visible, button:focus-visible {
 .crumb:hover { color: var(--ochre); }
 /* the same link, kept in sight under the header once the page is scrolled past it (BackLink) */
 :root { --crumb-h: 36px; }
-.crumb-float { position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 45; height: var(--crumb-h); display: flex; align-items: center; background: var(--chalk); }
+.crumb-float { position: fixed; top: calc(var(--nav-h) - var(--tuck)); left: 0; right: 0; z-index: 45; height: calc(var(--crumb-h) + var(--tuck)); padding-top: var(--tuck); display: flex; align-items: center; background: var(--chalk); }
 .crumb-float .wrap { width: 100%; }
 .crumb-float .crumb { margin: 0; display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* a bar that stays under the header (the photographs' filters) moves below it */
-.crumb-floating .filter-bar { top: calc(var(--nav-h) + var(--crumb-h)); }
+.crumb-floating .filter-bar { top: calc(var(--nav-h) + var(--crumb-h) - var(--tuck)); }
 @media (min-width: 901px) {
   .crumb-floating .side-sticky { top: calc(var(--nav-h) + var(--crumb-h) + 24px); max-height: calc(100vh - var(--nav-h) - var(--crumb-h) - 48px); }
 }
@@ -2073,7 +2076,7 @@ dialog button:focus:not(:focus-visible) { outline: none; }
    one line of dropdowns and the order, which
    stays under the menu as the page scrolls; a dropdown opens over the page */
 .section:has(> .filter-bar) { padding-top: 6px; }
-.filter-bar { position: sticky; top: var(--nav-h); z-index: 30; background: var(--chalk); border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+.filter-bar { position: sticky; top: calc(var(--nav-h) - var(--tuck)); z-index: 30; background: var(--chalk); border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
 /* always one line: on a narrow screen the spacing and then the letters shrink
    to fit (--fb, set by components/FilterBar), and a long choice ends in … */
 .filter-bar-line {
@@ -3553,7 +3556,7 @@ body { container: page / inline-size; }
    and, once that is scrolled past, in the bar under the site's header beside
    the same link (BackLink), so that what was searched stays in sight while
    reading. Its suggestions in two parts: this note, then the others. */
-.note-crumb-line { position: sticky; top: var(--nav-h); z-index: 45; margin-top: calc(clamp(18px, 3vw, 36px) - 10px); background: var(--chalk); }
+.note-crumb-line { position: sticky; top: calc(var(--nav-h) - var(--tuck)); z-index: 45; margin-top: calc(clamp(18px, 3vw, 36px) - 10px); background: var(--chalk); }
 .note-crumb-line > .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 46px; }
 .note-crumb-line .crumb { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-crumb-line + .wrap > .note-head { padding-top: 6px; }
