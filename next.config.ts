@@ -25,6 +25,17 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // The Thirukalyanam article (December 2026), a page of its own in public/, shown only
+  // to those given its address: nothing on the site links to it, and search engines are
+  // told to leave it out.
+  async rewrites() {
+    return [{ source: "/thirukalyanam-cbqtle", destination: "/thirukalyanam-cbqtle/index.html" }];
+  },
+  async headers() {
+    return [{ source: "/thirukalyanam-cbqtle/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      { source: "/thirukalyanam-cbqtle", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }];
+  },
+
   // Payload's source imports use ".js" endings for TypeScript files.
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {

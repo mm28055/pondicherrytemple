@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thirukalyanam</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500&family=Anek+Latin:wght@400;700&family=Anek+Tamil:wght@400;500;700&family=Baloo+2:wght@400;600&family=Special+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Built by build.cjs from the PowerPoint mockup; edit there, not here. */
+:root {
+  /* the page: sthalam's width (--max 1240px), the slides' own margins as its gutters */
+  --ink: #191512;
+  --ink-2: #463E38;
+  --verse: #7C2213;
+  --red: #A8321E;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #fff; }
+body { color: var(--ink); font-family: "Baloo 2", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.page { max-width: 1240px; margin: 0 auto; container-type: inline-size; overflow-x: clip; }
+.canvas { --W: 100cqw; position: relative; width: 100%; height: calc(var(--W) * 16.42308); }
+.tx, .pic { position: absolute; }
+.pic { overflow: hidden; background: #eee8e2; }
+.pic img { position: absolute; max-width: none; display: block; }
+/* a plain white frame where a picture overlaps another (15pt, astride the edge):
+   white ground with the photograph clipped inside it, so no edge of it can show */
+/* the site's fade-up (styles/site.css), on every block */
+.reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal-ready .reveal:not(.visible) { opacity: 0; transform: translateY(16px); }
+/* pictures only fade in, without rising (a trial) */
+.reveal-ready .pic.reveal:not(.visible) { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; }
+  .reveal-ready .reveal:not(.visible) { opacity: 1; transform: none; }
+}
+/* a pull quote: the author's own words set large and centred, a red mark above;
+   layout.js sets each line apart, to rise in turn */
+.pull { font-family: "Baloo 2", sans-serif; font-weight: 400; font-size: calc(var(--W) * 0.027); line-height: 1.28; color: var(--ink); text-align: center; text-wrap: balance; margin: 0; }
+.pull .line { display: block; }
+.pull .mark { font-family: "Special Gothic", sans-serif; font-weight: 700; font-size: 3.2em; line-height: 0.62; height: 0.42em; color: #A8321E; }
+/* a quote set into the pictures: white ground around it */
+.tx.inset { background: #fff; padding: calc(var(--W) * 0.022) calc(var(--W) * 0.028); box-sizing: border-box; }
+.pic.framed { overflow: visible; background: #fff; box-shadow: 0 0 0 var(--fw) #fff; }
+.pic .clip { position: absolute; inset: var(--fw); overflow: hidden; }
+.pic .ph { position: absolute; inset: calc(-1 * var(--fw)); }
+
+.title-main, .title { font-family: "Special Gothic", sans-serif; font-weight: 700; letter-spacing: -0.012em; color: var(--ink); }
+.title-ta { font-family: "Anek Tamil", sans-serif; font-weight: 700; color: var(--red); }
+.body { font-weight: 400; }
+.body b, .trans b { font-weight: 600; }
+.verse-sa { font-family: "Anek Devanagari", sans-serif; font-weight: 400; color: var(--verse); }
+.verse-ta { font-family: "Anek Tamil", sans-serif; font-weight: 400; color: var(--verse); }
+.pada { display: inline-block; }
+.trans { color: var(--ink-2); }
+.cite { font-family: "Anek Latin", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--red); }
+.title-main{font-size:calc(var(--W) * 0.05811);line-height:1}
+.title-ta{font-size:calc(var(--W) * 0.02594);line-height:1.25}
+.title{font-size:calc(var(--W) * 0.03735);line-height:1.06}
+.body{font-size:calc(var(--W) * 0.01453);line-height:1.24}
+.verse-sa{font-size:calc(var(--W) * 0.01868);line-height:1.22}
+.verse-ta{font-size:calc(var(--W) * 0.01505);line-height:1.28}
+.trans{font-size:calc(var(--W) * 0.01453);line-height:1.24}
+.cite{font-size:calc(var(--W) * 0.01209);line-height:1.2}
+
+/* the contents: a twisted jute cord (layout.js draws it from knot to knot, sagging
+   between them), tied in a knot at each section, a mango leaf hanging from each knot
+   behind the section's title in small capitals */
+.thread { position: relative; }
+.thread .cord { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
+.thread ol { position: relative; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); }
+.thread li { position: relative; }
+.thread a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; color: var(--ink-2); text-align: center; }
+.thread .knot { width: 24px; height: 24px; flex: none; } /* the knot's place; the cord draws it */
+.thread .leaf { position: absolute; z-index: 1; left: 50%; top: 11px; width: 34px; height: 92px; margin-left: -17px; opacity: 0.32; transform-origin: 50% 0; pointer-events: none; transition: transform 0.6s ease, opacity 0.3s ease; }
+.thread li:nth-child(odd) .leaf { transform: rotate(7deg); }
+.thread li:nth-child(even) .leaf { transform: rotate(-6deg); }
+.thread .name { position: relative; z-index: 2; font-family: "Anek Latin", sans-serif; font-weight: 700; font-size: 12.5px; line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; max-width: 9.5em; transition: color 0.3s ease; }
+.thread a:hover .leaf, .thread a:focus-visible .leaf { opacity: 0.5; }
+.thread a:hover .name, .thread a:focus-visible .name { color: var(--red); }
+html { scroll-behavior: smooth; }
+.tx-title { scroll-margin-top: 48px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* tablets and phones (layout.js, below 1000px): one column; type at the computer page's
+   size (--W fixed), text at a reading width, pictures in their groups across the column */
+.canvas.flow { --W: 1240px; height: auto !important; padding: 48px 0 112px; }
+.flow > .tx { position: relative !important; left: auto !important; top: auto !important; width: auto !important; min-height: 0 !important; max-width: 680px; margin: 0 auto; padding: 0 40px; text-align: left !important; }
+.flow > .tx.inset { padding: 0 40px; background: none; }
+.flow > .tx .pull { text-align: center; }
+.flow > .cluster { position: relative; container-type: inline-size; margin: 0 40px; }
+.flow .cluster .inner { position: absolute; inset: 0; --W: calc(100cqw / var(--bw)); }
+.flow .cluster .pic { left: var(--cl) !important; top: var(--ct) !important; }
+.flow [data-s="1:1"] > div { zoom: 1 !important; }
+.flow .title-main { font-size: min(104px, 12vw); }
+.flow > [data-gap=norm] { margin-top: 36px; }
+.flow > [data-gap=tight] { margin-top: 14px; }
+.flow > [data-gap=title] { margin-top: 24px; }
+.flow > [data-gap=sec] { margin-top: 104px; }
+.flow > [data-gap=pull] { margin-top: 80px; }
+.flow .band { display: none !important; }
+/* the cord hangs down the page: knots on the left, the titles beside them, each leaf
+   drooping to the right behind its title */
+.flow .thread ol { display: block; }
+.flow .thread li { padding: 0 0 22px; }
+.flow .thread a { flex-direction: row; align-items: center; gap: 18px; text-align: left; }
+.flow .thread .name { max-width: none; }
+.flow .thread .leaf { left: 12px; top: 50%; margin: 0; width: 30px; height: 84px; transform-origin: 50% 0; }
+.flow .thread li:nth-child(odd) .leaf, .flow .thread li:nth-child(even) .leaf { transform: rotate(-62deg); }
+.flow .thread li:nth-child(even) .leaf { transform: rotate(-54deg); }
+@media (max-width: 599px) {
+  .canvas.flow { --W: 1170px; padding-top: 32px; }
+  .flow > .tx, .flow > .tx.inset { padding: 0 22px; }
+  .flow > .cluster { margin: 0; }
+  .flow > [data-gap=norm] { margin-top: 28px; }
+  .flow > [data-gap=sec] { margin-top: 80px; }
+  .flow > [data-gap=pull] { margin-top: 64px; }
+  .flow .pull { font-size: calc(var(--W) * 0.021); }
+}
+
+/* press G: the slides' edges, to compare with the deck */
+.band { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(0,120,255,.5); pointer-events: none; display: none; z-index: 9999; }
+.band span { position: absolute; left: 4px; top: 2px; font: 600 11px/1 system-ui; color: rgba(0,120,255,.8); }
+.show-bands .band { display: block; }
+</style>
+</head>
+<body>
+<div class="page"><main class="canvas">
+<figure class="pic" data-s="1:0" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 0.00000);width:calc(var(--W) * 0.93375);height:calc(var(--W) * 0.62125);z-index:0"><img src="/thirukalyanam-cbqtle/img/image1.jpg" alt="" style="width:108.6957%;height:108.6656%;left:-8.6957%;top:-4.3328%"></figure>
+<div class="tx tx-title" data-s="1:1" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.02687);width:calc(var(--W) * 0.92628);z-index:1"><div style="zoom:1.55"><p class="title-main">Thirukalyanam</p></div></div>
+<div class="tx tx-title" data-s="1:2" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.05638);width:calc(var(--W) * 0.92628);z-index:2"><div style="zoom:1.25"><p class="title-ta">திருக்கல்யாணம்</p></div></div>
+<div class="tx inset" data-s="1:3" style="left:calc(var(--W) * 0.73311);top:calc(var(--W) * 0.11174);width:calc(var(--W) * 0.23376);min-height:calc(var(--W) * 0.50250);z-index:3"><p class="verse-sa"><span class="pada">न वा अरे पत्युः कामाय पतिः प्रियो</span> <span class="pada">भवत्य् आत्मनस् तु कामाय पतिः प्रियो भवति ।</span><br><span class="pada">न वा अरे जायायै कामाय जाया प्रिया</span> <span class="pada">भवत्य् आत्मनस् तु कामाय जाया प्रिया भवति ।</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Not for the sake of the husband, but for the sake of the Self is the husband dear to us. Not for the sake of the wife, but for the sake of the Self is the wife dear to us.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Brihadaranyaka Upanishad 2.4.5</p></div>
+<figure class="pic" data-s="1:4" style="left:calc(var(--W) * 0.42188);top:calc(var(--W) * 0.30763);width:calc(var(--W) * 0.54500);height:calc(var(--W) * 0.44312);z-index:4"><img src="/thirukalyanam-cbqtle/img/image2.jpg" alt="" style="width:122.3751%;height:100.1304%;left:-15.6151%;top:-0.0652%"></figure>
+<div class="tx" data-s="1:5" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.30950);width:calc(var(--W) * 0.39253);z-index:5"><p class="body">Everybody loves a good wedding.</p><p class="body" style="margin-top:calc(var(--W) * 0.01764)">Is it the nostalgia for the vivacities of eternal youth, or the dream of it? Visions of beauty and opulence? The joy that now loses all inhibition, the boundless merriment, so much lavished auspiciousness?</p><p class="body" style="margin-top:calc(var(--W) * 0.01764)">Whatever the draw, the Thirukalyana Utsavam or the Divine Wedding ceremony is among the temple’s more popular ritual sequences. Crowds come quickly and in a crush, particularly women who can be convinced to wait patiently only until it is time to claim some token of this auspicious union for themselves–yellow sacred thread, usually, or glass bangles.</p></div>
+<figure class="pic" data-s="1:6" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 0.30763);width:calc(var(--W) * 0.38125);height:calc(var(--W) * 0.44312);z-index:6"><img src="/thirukalyanam-cbqtle/img/image3.jpg" alt="" style="width:100.0000%;height:100.0352%;left:0.0000%;top:-0.0176%"></figure>
+<div class="tx" data-s="1:9" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.18937);width:calc(var(--W) * 0.61753);z-index:9"><div style="zoom:1.2"><p class="cite">Arunaditya Das and Deepa S. Reddy</p></div></div>
+<figure class="pic" data-s="1:10" style="left:calc(var(--W) * 0.53938);top:calc(var(--W) * 0.00000);width:calc(var(--W) * 0.31250);height:calc(var(--W) * 0.31250);z-index:10"><img src="/thirukalyanam-cbqtle/img/image41.jpg" alt="" style="width:150.0375%;height:100.0000%;left:-25.0188%;top:0.0000%"></figure>
+<div class="tx" data-s="1:11" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 0.00000);width:calc(var(--W) * 0.93375);z-index:11"><nav class="thread" aria-label="Contents"><ol></ol></nav></div>
+<div class="tx" data-s="2:0" style="left:calc(var(--W) * 0.54374);top:calc(var(--W) * 0.90621);width:calc(var(--W) * 0.41940);z-index:100"><p class="body">Thirukalyanam traditions are tied to specific places which become reference points in the hierarchy of legend and lore, but time rules ultimately over place. The stellar coordinates of the divine marriage determine <b>when</b> it must happen, wherever that might be. The day after Sashti in the bright fortnight of Aippasi, or the alignment of the Uttira nakshatram with the full moon in the month of Panguni specify the times of Murugan’s marriages.</p><p class="body" style="margin-top:calc(var(--W) * 0.01764)">Of this momentary magic, Vedanta Desika gives us a brilliant metaphor in his epic on the life of Krishna, the “Yaadavaabhyudaya.” Just as Tarakesha, the Moon who is Lord of the stars obtains the nakshatram Chitra, तां प्राप्य चित्रामिव तारकेशः, he writes—so does the radiant Lord Krishna enter his palace wishing to obtain the auspicious splendor of marriage (to Rukmini). This celestial event, when the moon falls closest to the brilliant, pearl-like Chitra star—who is सुभंससं युवतिं रोचमानाम्, the beautiful-bodied, youthful, shining one in the Taittiriya Brahmana (3.1.1.12)—is what Tamilians mark as Chithirai Pournami, the full moon of Chithirai, the month named after its eponymous naksatram. It is then no coincidence that this is the moment when Meenakshi also weds her Beautiful Lord Sundareswara in Madurai.</p></div>
+<div class="tx" data-s="2:1" style="left:calc(var(--W) * 0.54374);top:calc(var(--W) * 0.63462);width:calc(var(--W) * 0.41940);z-index:101"><p class="body">Each specific Thirukalyanam happens once in a temple’s ritual year, usually during the Brahmotsavam or major annual festival–though the unions of different divine couples are celebrated throughout. Perumal marries his consorts Sridevi and Bhudevi in the afternoon, the poet-saint Andal in a different ceremony the same night, and Thayar at a separate moment in the year. The wedding of Rama to Sita happens during Rama Navami celebrations, and is its own independent event. Siva, seated beside Uma, also weds Lalita Tripurasundari. Murugan marries Indra’s daughter, Deivanai in Thirupparankundram at the end of the Kanda Sashti Vizha; he marries again the Kurava chieftain’s daughter, Valli at Panguni Uttiram in Kumarakoyil, near Kanyakumari.</p></div>
+<figure class="pic" data-s="2:2" style="left:calc(var(--W) * 0.03341);top:calc(var(--W) * 0.85981);width:calc(var(--W) * 0.43750);height:calc(var(--W) * 0.65625);z-index:102"><img src="/thirukalyanam-cbqtle/img/image4.jpg" alt="" style="width:100.0000%;height:100.0202%;left:0.0000%;top:-0.0101%"></figure>
+<figure class="pic" data-s="2:3" style="left:calc(var(--W) * 0.03938);top:calc(var(--W) * 0.60601);width:calc(var(--W) * 0.42500);height:calc(var(--W) * 0.25250);z-index:103"><img src="/thirukalyanam-cbqtle/img/image5.jpg" alt="" style="width:178.5714%;height:199.9206%;left:-28.5714%;top:-23.9706%"></figure>
+<div class="tx" data-s="3:0" style="left:calc(var(--W) * 0.56365);top:calc(var(--W) * 1.54428);width:calc(var(--W) * 0.38204);z-index:200"><p class="body">But, as the poets remind us, the Gods relish our enjoyments, too. They honour human ways and attend to our appetites for wonderment through their amorous play. The Thirukalyanam is their Thiruvilayadal or sacred sport, for there the divine couple who are essentially one manifest as a perfectly matched and peerless two, only to unite once more. Witnessing the event of their union, celestially served with delightful arrangements suited for the festive celebration (Yaadavaabhyudaya 13.73), is to delight in their delight.</p></div>
+<div class="tx" data-s="3:1" style="left:calc(var(--W) * 0.03715);top:calc(var(--W) * 1.54428);width:calc(var(--W) * 0.41748);z-index:201"><p class="body">Temples will make their own local Thirukalyanam traditions, but the Thirukalyanam is by the nature of its timing already an enchanted celestial event. It is relatable because local temple ritual replicates and mirrors that of familiar human marriage, but its enchantment far exceeds the relish of human union.</p><p class="body" style="margin-top:calc(var(--W) * 0.01764)">For what is being united are aspects and forces: iccha shakti and kriya shakti with gnana shakti; the “Supreme Self endowed with the Supreme Knowledge (परविद्य), as Valor attended by Fortune (लक्ष्मी) devoted solely to it, and as the Supreme Deity Himself united with Compassion (दया ) (Yaadavaabhyudaya 13.71). The celestial elegance of Deivanai stands across from Valli who is the grace of the wild hills; the serene form of Gauri that is Uma beside the sovereign Mahavidya who is Lalita Tripurasundari, for Siva cannot manifest unless conjoined with Shakti in all Her forms: शिवः शक्त्या युक्तो यदि भवति शक्तः प्रभवितुं, says the beautiful opening line of Shankaracharya’s “Soundarya Lahiri.”</p></div>
+<figure class="pic" data-s="3:2" style="left:calc(var(--W) * 0.55991);top:calc(var(--W) * 1.27998);width:calc(var(--W) * 0.38951);height:calc(var(--W) * 0.25916);z-index:202"><img src="/thirukalyanam-cbqtle/img/image6.jpg" alt="" style="width:100.0295%;height:100.0000%;left:-0.0148%;top:0.0000%"></figure>
+<figure class="pic" data-s="4:0" style="left:calc(var(--W) * 0.09358);top:calc(var(--W) * 1.99570);width:calc(var(--W) * 0.60725);height:calc(var(--W) * 0.92556);z-index:300"><img src="/thirukalyanam-cbqtle/img/image7.jpg" alt="" style="width:101.4066%;height:100.0000%;left:-0.7033%;top:0.0000%"></figure>
+<div class="tx" data-s="4:1" style="left:calc(var(--W) * 0.73447);top:calc(var(--W) * 1.88794);width:calc(var(--W) * 0.23125);z-index:301"><p class="verse-ta">ஆரோ இவர் யாரோ-என்ன பேரோ? அறியேன்</p><p class="verse-ta" style="margin-top:calc(var(--W) * 0.01038)">கார் உலாவும் சீர் உலாவும் மிதிலையில்<br>கன்னி மாடந்தனில் முன்னே நின்றவர்</p><p class="verse-ta" style="margin-top:calc(var(--W) * 0.01038)">சந்திர விம்பமுக மலராலே-என்னைத் தானே<br>பார்க்கிறார் ஒருகாலே<br>அந்த நாளில் தொந்தம் போலே உருகிறார்<br>இந்த நாளில் வந்து சேவை தருகிறார்</p><p class="trans" style="margin-top:calc(var(--W) * 0.01141)">“Who, who is she? With what name? I know nothing” says Rama, noticing Sita for the first time at the front of the maidens’ balcony in Mithila. “With her moon-like, blossoming face, she herself looks at me, if only for a moment. / As in those days, she melts with the affection of our former bond. Today, she has come, she grants me her darshan.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Arunachala Kavi, Rama Nataka</p><p class="body" style="margin-top:calc(var(--W) * 0.02283)">In Arunachala Kavi’s “Rama Nataka,” the seeing is a recognition of the Eternal, the self-identification as the “eternal the bridegroom of the eternal bride”. The choosing then is a mere playful act, a worldly enactment of the ever-ordained union of They who are One.</p></div>
+<div class="tx tx-title" data-s="4:2" style="left:calc(var(--W) * 0.09848);top:calc(var(--W) * 1.88621);width:calc(var(--W) * 0.42644);z-index:302"><p class="title">The Eternal Bridegroom of the Eternal Bride</p></div>
+<figure class="pic framed" data-s="5:2" style="left:calc(var(--W) * 0.53337);top:calc(var(--W) * 2.61461);width:calc(var(--W) * 0.42484);height:calc(var(--W) * 0.63853);z-index:402;--fw:calc(var(--W) * 0.00389)"><div class="clip"><div class="ph"><img src="/thirukalyanam-cbqtle/img/image8.jpg" alt="" style="width:100.0000%;height:100.0034%;left:0.0000%;top:-0.0017%"></div></div></figure>
+<div class="tx" data-s="6:1" style="left:calc(var(--W) * 0.12436);top:calc(var(--W) * 3.14255);width:calc(var(--W) * 0.31753);z-index:501"><p class="body">The earth participates, prepares here the fertile soil so the auspicious heavenly union may here flower. It expresses the divine marriage, infusing it with its vibrant life-breath, sweetness and bliss.</p></div>
+<figure class="pic" data-s="6:2" style="left:calc(var(--W) * 0.03341);top:calc(var(--W) * 3.29662);width:calc(var(--W) * 0.92247);height:calc(var(--W) * 0.53445);z-index:502"><img src="/thirukalyanam-cbqtle/img/image9.jpg" alt="" style="width:100.2821%;height:115.1291%;left:-0.1410%;top:-3.9017%"></figure>
+<figure class="pic" data-s="7:0" style="left:calc(var(--W) * 0.04203);top:calc(var(--W) * 4.04561);width:calc(var(--W) * 0.90714);height:calc(var(--W) * 0.34152);z-index:600"><img src="/thirukalyanam-cbqtle/img/image10.jpg" alt="" style="width:100.0287%;height:176.7284%;left:-0.0143%;top:-37.3869%"></figure>
+<figure class="pic framed" data-s="7:1" style="left:calc(var(--W) * 0.04203);top:calc(var(--W) * 3.88534);width:calc(var(--W) * 0.28125);height:calc(var(--W) * 0.42250);z-index:601;--fw:calc(var(--W) * 0.00389)"><div class="clip"><div class="ph"><img src="/thirukalyanam-cbqtle/img/image11.jpg" alt="" style="width:100.1279%;height:100.0000%;left:-0.0640%;top:0.0000%"></div></div></figure>
+<div class="tx tx-title" data-s="7:3" style="left:calc(var(--W) * 0.49053);top:calc(var(--W) * 3.91129);width:calc(var(--W) * 0.36501);z-index:603"><p class="title">Mandapa Pravesa</p></div>
+<div class="tx" data-s="8:1" style="left:calc(var(--W) * 0.05456);top:calc(var(--W) * 4.44162);width:calc(var(--W) * 0.50489);z-index:701"><p class="verse-sa"><span class="pada">चित्तिरा उपबर्हणं</span> <span class="pada">चक्षुरा अभ्यञ्जनम् ।</span><br><span class="pada">द्यौर्भूमिः कोश</span> <span class="pada">आसीद्यदयात्सूर्या पतिम् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Awakening thought was her cushion; seeing vision was her anointing. Heaven and Earth became the casket when Surya went to the husband.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Vivaha Sukta, Mantra 7</p></div>
+<figure class="pic" data-s="8:2" style="left:calc(var(--W) * 0.58518);top:calc(var(--W) * 4.40415);width:calc(var(--W) * 0.36400);height:calc(var(--W) * 0.58826);z-index:702"><img src="/thirukalyanam-cbqtle/img/image12.jpg" alt="" style="width:101.3168%;height:100.0000%;left:-0.6584%;top:0.0000%"></figure>
+<figure class="pic" data-s="8:3" style="left:calc(var(--W) * 0.05561);top:calc(var(--W) * 4.56156);width:calc(var(--W) * 0.50757);height:calc(var(--W) * 0.34090);z-index:703"><img src="/thirukalyanam-cbqtle/img/image13.jpg" alt="" style="width:100.9466%;height:100.0000%;left:-0.4733%;top:0.0000%"></figure>
+<div class="tx" data-s="9:0" style="left:calc(var(--W) * 0.12561);top:calc(var(--W) * 4.92644);width:calc(var(--W) * 0.36753);z-index:800"><p class="body">The priests fall to the floor with makuti paattu, the snake-charmer’s sinuous piping. The air fills with falling flowers. The Thirukalyanam and its earthly celebrations eclipse those of the celestial heavens.</p></div>
+<div class="tx" data-s="9:1" style="left:calc(var(--W) * 0.12561);top:calc(var(--W) * 5.21096);width:calc(var(--W) * 0.31753);z-index:801"><p class="verse-sa"><span class="pada">विभावितं शिक्षितनाट्यवेदैः</span> <span class="pada">उद्वाहसंगीतमुदारक्लूप्तम् ।</span><br><span class="pada">प्रसादनं दृष्टिमनश्श्रुतीनाम्</span> <span class="pada">अदिव्यमास्कन्दितदिव्यमासीत् ॥</span></p></div>
+<div class="tx" data-s="9:2" style="left:calc(var(--W) * 0.55686);top:calc(var(--W) * 5.05450);width:calc(var(--W) * 0.31753);z-index:802"><p class="verse-sa"><span class="pada">त्वन्मौलिदामनि</span> <span class="pada">विभोः शिरसा गृहीते</span><br><span class="pada">स्वच्छन्दकल्पितसपीतिरसप्रमोदाः ।</span><br><span class="pada">मञ्जुस्वना मधुलिहो</span> <span class="pada">विदधुः स्वयं ते</span><br><span class="pada">स्वायंवरं कमपि</span> <span class="pada">मङ्गलतूर्यघोषम् ॥</span></p></div>
+<div class="tx" data-s="9:3" style="left:calc(var(--W) * 0.55686);top:calc(var(--W) * 5.17539);width:calc(var(--W) * 0.31753);z-index:803"><p class="trans">“When the garland of your crest is taken upon the head of the Lord, the sweet-sounding bees, delighted by the spontaneous joy of the shared honey-flavor, themselves create an indescribable sound of auspicious musical instruments as though for a svayamvara.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Godha Stuti 16</p></div>
+<div class="tx" data-s="9:4" style="left:calc(var(--W) * 0.12561);top:calc(var(--W) * 5.05450);width:calc(var(--W) * 0.31753);z-index:804"><p class="trans">“The wedding music and drama, splendidly arranged and enacted by artists accomplished in the Natyaveda (the science of dramaturgy), was a source of supreme delight to the eyes, the mind, and the ears; though earthly, it eclipsed the celestial performances of heaven.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Yaadavaabhyudaya 13.81</p></div>
+<figure class="pic" data-s="9:7" style="left:calc(var(--W) * 0.01725);top:calc(var(--W) * 5.34736);width:calc(var(--W) * 0.49326);height:calc(var(--W) * 0.60630);z-index:807"><img src="/thirukalyanam-cbqtle/img/image14.jpg" alt="" style="width:100.0000%;height:100.0001%;left:-0.0000%;top:-0.0000%"></figure>
+<figure class="pic" data-s="9:8" style="left:calc(var(--W) * 0.53031);top:calc(var(--W) * 5.34736);width:calc(var(--W) * 0.45179);height:calc(var(--W) * 0.30119);z-index:808"><img src="/thirukalyanam-cbqtle/img/image15.jpg" alt="" style="width:100.0000%;height:100.0001%;left:0.0000%;top:-0.0001%"></figure>
+<figure class="pic" data-s="10:1" style="left:calc(var(--W) * 0.52941);top:calc(var(--W) * 5.65247);width:calc(var(--W) * 0.45269);height:calc(var(--W) * 0.30119);z-index:901"><img src="/thirukalyanam-cbqtle/img/image16.jpg" alt="" style="width:100.0295%;height:100.0000%;left:-0.0148%;top:0.0000%"></figure>
+<figure class="pic" data-s="11:0" style="left:calc(var(--W) * 0.00817);top:calc(var(--W) * 6.03069);width:calc(var(--W) * 0.98366);height:calc(var(--W) * 0.55321);z-index:1000"><img src="/thirukalyanam-cbqtle/img/image17.jpg" alt="" style="width:100.0287%;height:118.3040%;left:-0.0143%;top:0.0000%"></figure>
+<div class="tx" data-s="11:1" style="left:calc(var(--W) * 0.17874);top:calc(var(--W) * 6.03282);width:calc(var(--W) * 0.64253);z-index:1001"><p class="pull">The Gods honour human ways and attend to our appetites for wonderment through their amorous play. Thirukalyanam is their Thiruvilayadal. Witnessing the event is to delight in their delight.</p></div>
+<div class="tx tx-title" data-s="12:0" style="left:calc(var(--W) * 0.07461);top:calc(var(--W) * 6.65282);width:calc(var(--W) * 0.41026);z-index:1100"><p class="title">The Blessing Radiance of a Thousand Eyes</p></div>
+<figure class="pic" data-s="12:1" style="left:calc(var(--W) * 0.07088);top:calc(var(--W) * 6.76425);width:calc(var(--W) * 0.37320);height:calc(var(--W) * 0.58826);z-index:1101"><img src="/thirukalyanam-cbqtle/img/image18.jpg" alt="" style="width:105.0635%;height:100.0000%;left:-2.5318%;top:0.0000%"></figure>
+<div class="tx" data-s="12:2" style="left:calc(var(--W) * 0.52286);top:calc(var(--W) * 6.66026);width:calc(var(--W) * 0.38470);z-index:1102"><p class="verse-sa"><span class="pada">क्षीरोदवेलेव सफेनपुञ्जा</span> <span class="pada">पर्याप्तचन्द्रेव शरत्त्रियामा ।</span><br><span class="pada">नवं नवक्षौमनिवासिनी सा</span> <span class="pada">भूयो बभौ दर्पणमादधाना ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Filled with the faces of those women—brimming with intense curiosity, fragrant with the scent of wine, and marked by restless, darting eyes like bees—the lattice windows looked as though adorned with thousand-petaled lotuses”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Kumarasambhava 7.62</p></div>
+<div class="tx" data-s="12:3" style="left:calc(var(--W) * 0.52286);top:calc(var(--W) * 6.93778);width:calc(var(--W) * 0.38470);z-index:1103"><p class="verse-sa"><span class="pada">वक्त्रैः सुधासोदरकान्तिपूरैः</span> <span class="pada">कस्तूरिकापत्रकलङ्कदृश्यैः।</span><br><span class="pada">अलक्ष्यदेहा विदधुर्मृगाक्ष्यः</span> <span class="pada">प्रत्युप्तपूर्णेन्दुशतान् गवाक्षान् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“With their bodies concealed from view, the fawn-eyed women made the latticed windows appear studded with hundreds of full moons, displaying their faces that overflowed with a nectar-like radiance and bore leaf-designs drawn in musk resembling lunar spots.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Yaadavaabhyudaya 13.66</p></div>
+<figure class="pic" data-s="12:4" style="left:calc(var(--W) * 0.48677);top:calc(var(--W) * 7.16224);width:calc(var(--W) * 0.44576);height:calc(var(--W) * 0.23750);z-index:1104"><img src="/thirukalyanam-cbqtle/img/image19.jpg" alt="" style="width:100.0000%;height:124.8402%;left:0.0000%;top:-12.4201%"></figure>
+<div class="tx tx-title" data-s="13:2" style="left:calc(var(--W) * 0.53291);top:calc(var(--W) * 7.43388);width:calc(var(--W) * 0.43209);z-index:1202"><p class="title">Who gave this to whom?</p></div>
+<figure class="pic" data-s="13:3" style="left:calc(var(--W) * 0.04645);top:calc(var(--W) * 7.50844);width:calc(var(--W) * 0.88062);height:calc(var(--W) * 0.31274);z-index:1203"><img src="/thirukalyanam-cbqtle/img/image20.jpg" alt="" style="width:100.0292%;height:187.3466%;left:-0.0146%;top:-74.3017%"></figure>
+<figure class="pic framed" data-s="14:1" style="left:calc(var(--W) * 0.68876);top:calc(var(--W) * 7.76297);width:calc(var(--W) * 0.23832);height:calc(var(--W) * 0.31536);z-index:1301;--fw:calc(var(--W) * 0.00389)"><div class="clip"><div class="ph"><img src="/thirukalyanam-cbqtle/img/image14.jpg" alt="" style="width:107.6532%;height:100.0000%;left:-7.6531%;top:0.0000%"></div></div></figure>
+<div class="tx" data-s="14:2" style="left:calc(var(--W) * 0.08706);top:calc(var(--W) * 7.88816);width:calc(var(--W) * 0.26721);z-index:1302"><p class="verse-sa"><span class="pada">क इदं कस्मा अदात् ।</span> <span class="pada">कामः कामायादात् ।</span><br><span class="pada">कामो दाता कामः प्रतिग्रहीता ।</span> <span class="pada">कामः समुद्रमा विवेश ।</span><br><span class="pada">कामेन त्वा प्रतिगृह्णामि ।</span> <span class="pada">कामैतत्ते ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Who gave this to whom? Desire gave it to Desire. Desire is the giver, Desire is the receiver. Desire has entered the ocean. With Desire I receive you. O Desire, this is yours.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Taittiriya Aranyaka 3.10.1.4 / Atharvaveda 3.29.7</p></div>
+<div class="tx" data-s="14:3" style="left:calc(var(--W) * 0.39265);top:calc(var(--W) * 7.88816);width:calc(var(--W) * 0.26721);z-index:1303"><p class="verse-sa"><span class="pada">सोमो वधूयुरभवदश्विनास्तामुभा वरा ।</span><br><span class="pada">सूर्यां यत्पत्ये</span> <span class="pada">शंसन्तीं मनसा सविताददात् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Soma became the wooer of the bride; the two Asvins stood as the chosen pair. When Surya, affirming her lord, Savitr gave her by the mind.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Vivaha Sukta, Mantra 9</p></div>
+<figure class="pic" data-s="14:4" style="left:calc(var(--W) * 0.04645);top:calc(var(--W) * 8.16234);width:calc(var(--W) * 0.88062);height:calc(var(--W) * 0.58592);z-index:1304"><img src="/thirukalyanam-cbqtle/img/image21.jpg" alt="" style="width:100.0166%;height:100.0000%;left:-0.0083%;top:0.0000%"></figure>
+<figure class="pic" data-s="15:0" style="left:calc(var(--W) * 0.42500);top:calc(var(--W) * 8.77275);width:calc(var(--W) * 0.50187);height:calc(var(--W) * 0.28351);z-index:1400"><img src="/thirukalyanam-cbqtle/img/image22.jpg" alt="" style="width:122.1814%;height:143.9222%;left:-11.0907%;top:-21.2544%"></figure>
+<div class="tx tx-title" data-s="15:2" style="left:calc(var(--W) * 0.05988);top:calc(var(--W) * 8.80161);width:calc(var(--W) * 0.21966);z-index:1402"><p class="title">Clothed<br>in a formed<br>beauty</p></div>
+<figure class="pic" data-s="16:0" style="left:calc(var(--W) * 0.07474);top:calc(var(--W) * 9.08773);width:calc(var(--W) * 0.85052);height:calc(var(--W) * 0.56589);z-index:1500"><img src="/thirukalyanam-cbqtle/img/image23.jpg" alt="" style="width:100.0295%;height:100.0000%;left:-0.0148%;top:0.0000%"></figure>
+<figure class="pic" data-s="17:0" style="left:calc(var(--W) * 0.53666);top:calc(var(--W) * 9.66481);width:calc(var(--W) * 0.39217);height:calc(var(--W) * 0.58826);z-index:1600"><img src="/thirukalyanam-cbqtle/img/image24.jpg" alt="" style="width:100.0000%;height:100.0202%;left:0.0000%;top:-0.0101%"></figure>
+<div class="tx" data-s="17:1" style="left:calc(var(--W) * 0.05999);top:calc(var(--W) * 8.54890);width:calc(var(--W) * 0.34253);z-index:1601"><p class="verse-sa"><span class="pada">रैभ्यासीदनुदेयी</span> <span class="pada">नाराशंसी न्योचनी ।</span><br><span class="pada">सूर्याया भद्रमिद्वासो</span> <span class="pada">गाथयैति परिष्कृतम् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Raibhi was the attendant giver; Narasamsi the settling adornment. For Surya, the auspicious garment—perfectly arranged—moves forward with the chant.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Vivaha Sukta, Mantra 6</p></div>
+<div class="tx tx-title" data-s="17:2" style="left:calc(var(--W) * 0.10242);top:calc(var(--W) * 9.98717);width:calc(var(--W) * 0.23974);z-index:1602"><p class="title">Agni Went Before</p></div>
+<div class="tx" data-s="17:3" style="left:calc(var(--W) * 0.10242);top:calc(var(--W) * 10.09992);width:calc(var(--W) * 0.30378);z-index:1603"><p class="verse-sa"><span class="pada">स्तोमा आसन्प्रतिधयः</span> <span class="pada">कुरीरं छन्द ओपशः ।</span><br><span class="pada">सूर्याया अश्विना</span> <span class="pada">वराग्निरासीत्पुरोगवः ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“The hymns became her counter-supports; the metrical powers her adornment and combing. For Surya, the Asvins were the chosen pair, and Agni went before.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Vivaha Sukta, Mantra 8</p></div>
+<div class="tx" data-s="17:9" style="left:calc(var(--W) * 0.10249);top:calc(var(--W) * 9.72542);width:calc(var(--W) * 0.30378);z-index:1609"><p class="body">Perumal in resplendent purple and gold, Draupadi Amman in her traditional red-white-checked koorai pudavai–these are not merely auspicious garments but the character-sheaths of the soul.</p></div>
+<figure class="pic" data-s="18:0" style="left:calc(var(--W) * 0.02862);top:calc(var(--W) * 10.26508);width:calc(var(--W) * 0.47138);height:calc(var(--W) * 0.31364);z-index:1700"><img src="/thirukalyanam-cbqtle/img/image25.jpg" alt="" style="width:100.0000%;height:100.0093%;left:-0.0000%;top:-0.0046%"></figure>
+<figure class="pic" data-s="18:1" style="left:calc(var(--W) * 0.51136);top:calc(var(--W) * 10.26508);width:calc(var(--W) * 0.47139);height:calc(var(--W) * 0.31364);z-index:1701"><img src="/thirukalyanam-cbqtle/img/image26.jpg" alt="" style="width:100.0295%;height:100.0000%;left:-0.0148%;top:0.0000%"></figure>
+<figure class="pic" data-s="18:2" style="left:calc(var(--W) * 0.10900);top:calc(var(--W) * 10.59118);width:calc(var(--W) * 0.77587);height:calc(var(--W) * 0.51624);z-index:1702"><img src="/thirukalyanam-cbqtle/img/image27.jpg" alt="" style="width:100.0209%;height:100.0000%;left:-0.0105%;top:0.0000%"></figure>
+<figure class="pic" data-s="19:1" style="left:calc(var(--W) * 0.02863);top:calc(var(--W) * 11.12152);width:calc(var(--W) * 0.94843);height:calc(var(--W) * 0.63482);z-index:1801"><img src="/thirukalyanam-cbqtle/img/image28.jpg" alt="" style="width:100.6297%;height:100.0000%;left:-0.3148%;top:0.0000%"></figure>
+<div class="tx tx-title" data-s="20:1" style="left:calc(var(--W) * 0.03822);top:calc(var(--W) * 11.79429);width:calc(var(--W) * 0.38528);z-index:1901"><p class="title">For the Enduring Hearth of the Soul</p></div>
+<div class="tx" data-s="20:2" style="left:calc(var(--W) * 0.03822);top:calc(var(--W) * 11.89273);width:calc(var(--W) * 0.35947);z-index:1902"><p class="body">The Mangalya dharanam or the tying of the sacred marriage pendant strung on yellow cord is the anticipated crescendo of any wedding, not less the Thirukalyanam. Other rituals of knotting and union such as the granthi-bandhanam (knotting of garments together) or panigrahanam (taking of the bride’s hand) may appear in the priests’ chants, but are less visible in ritual practice.</p></div>
+<figure class="pic framed" data-s="20:3" style="left:calc(var(--W) * 0.44670);top:calc(var(--W) * 11.67553);width:calc(var(--W) * 0.53605);height:calc(var(--W) * 0.35737);z-index:1903;--fw:calc(var(--W) * 0.00389)"><div class="clip"><div class="ph"><img src="/thirukalyanam-cbqtle/img/image29.jpg" alt="" style="width:100.0000%;height:100.0000%;left:0.0000%;top:-0.0000%"></div></div></figure>
+<div class="tx" data-s="21:0" style="left:calc(var(--W) * 0.03811);top:calc(var(--W) * 12.09632);width:calc(var(--W) * 0.44025);z-index:2000"><p class="verse-sa"><span class="pada">गृभ्णामि ते सौभगत्वाय हस्तं</span> <span class="pada">मया पत्या जरदष्टिर्यथासः ।</span><br><span class="pada">भगो अर्यमा सविता पुरंधिर्मह्यं</span> <span class="pada">त्वादुर्गार्हपत्याय देवाः ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“I take your hand for the attainment of inner good-fortune, so that with me as your husband you may grow old in strength. Bhaga, Aryaman, Savitr, and Purandhi [the gods] have given you to me for the steadfast fire of the home.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Vivaha Sukta, Mantra 36</p></div>
+<figure class="pic" data-s="21:1" style="left:calc(var(--W) * 0.11219);top:calc(var(--W) * 12.28220);width:calc(var(--W) * 0.77552);height:calc(var(--W) * 0.42206);z-index:2001"><img src="/thirukalyanam-cbqtle/img/image30.jpg" alt="" style="width:100.0002%;height:122.4995%;left:-0.0001%;top:-10.8645%"></figure>
+<figure class="pic framed" data-s="22:0" style="left:calc(var(--W) * 0.01562);top:calc(var(--W) * 12.15109);width:calc(var(--W) * 0.47672);height:calc(var(--W) * 0.31763);z-index:2100;--fw:calc(var(--W) * 0.00389)"><div class="clip"><div class="ph"><img src="/thirukalyanam-cbqtle/img/image31.jpg" alt="" style="width:100.0000%;height:100.0000%;left:-0.0000%;top:0.0000%"></div></div></figure>
+<figure class="pic framed" data-s="22:2" style="left:calc(var(--W) * 0.50437);top:calc(var(--W) * 12.15109);width:calc(var(--W) * 0.47737);height:calc(var(--W) * 0.31763);z-index:2102;--fw:calc(var(--W) * 0.00389)"><div class="clip"><div class="ph"><img src="/thirukalyanam-cbqtle/img/image32.jpg" alt="" style="width:100.0000%;height:100.0042%;left:0.0000%;top:-0.0021%"></div></div></figure>
+<div class="tx tx-title" data-s="22:3" style="left:calc(var(--W) * 0.11249);top:calc(var(--W) * 13.10579);width:calc(var(--W) * 0.32025);z-index:2103"><p class="title">Children Encircling the Sacrifice</p></div>
+<figure class="pic" data-s="22:4" style="left:calc(var(--W) * 0.48125);top:calc(var(--W) * 13.09247);width:calc(var(--W) * 0.50062);height:calc(var(--W) * 0.35390);z-index:2104"><img src="/thirukalyanam-cbqtle/img/image33.jpg" alt="" style="width:106.2492%;height:100.0000%;left:-3.1246%;top:0.0000%"></figure>
+<figure class="pic" data-s="23:1" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 14.08428);width:calc(var(--W) * 0.93375);height:calc(var(--W) * 0.62125);z-index:2201"><img src="/thirukalyanam-cbqtle/img/image34.jpg" alt="" style="width:100.0271%;height:100.0000%;left:-0.0136%;top:0.0000%"></figure>
+<div class="tx" data-s="23:2" style="left:calc(var(--W) * 0.03124);top:calc(var(--W) * 12.70867);width:calc(var(--W) * 0.43003);z-index:2202"><p class="verse-sa"><span class="pada">समन्त्रकं साक्षिणि हव्यवाहे</span> <span class="pada">सख्योचितां सप्तपदीं भजन्तौ।</span><br><span class="pada">स्वशासनेन स्वयमन्वयाताम्</span> <span class="pada">आचारमागन्तुकदम्पतीनाम् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Taking the Seven Steps (saptapadi) accompanied by sacred mantras in the presence of the sacrificial Fire as their witness—a rite that establishes eternal friendship—they themselves, by their own decree, upheld the sacred code of conduct ordained for future married couples.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Yaadavaabhyudaya 13.89</p></div>
+<div class="tx" data-s="23:3" style="left:calc(var(--W) * 0.27499);top:calc(var(--W) * 13.02161);width:calc(var(--W) * 0.43003);z-index:2203"><p class="verse-sa"><span class="pada">पूर्वापरं चरतो माययैतौ शिशू</span> <span class="pada">क्रीळन्तौ परि यातो अध्वरम् ।</span><br><span class="pada">विश्वान्यन्यो भुवनाभिचष्ट</span> <span class="pada">ऋतूँरन्यो विदधज्जायते पुनः ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“These two move, before and after, by a divine art, like two children playing as they circle the sacrifice. One beholds all the worlds; the other arranges the seasons—ever he is born again. Thus the twin powers reveal the cyclic law of renewal and the ordering intelligence of rta within time.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Vivaha Sukta, Mantra 18</p></div>
+<div class="tx inset" data-s="24:0" style="left:calc(var(--W) * 0.49061);top:calc(var(--W) * 13.87488);width:calc(var(--W) * 0.47626);z-index:2300"><p class="verse-sa"><span class="pada">अन्वेतु विष्णुः स्वयमित्युदीर्य</span> <span class="pada">प्रियां पराधीन इवानुगच्छन्।</span><br><span class="pada">जायापतीनां जगदुद्भवानां</span> <span class="pada">भव्यां दशां भावयति स्म नाथः ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Reciting Himself the Vedic formula ‘May Vishnu follow you’ (anvetu vishnuh), and stepping behind His beloved as though completely subservient to Her, the Lord of the Universe sanctified and elevated the noble state of wedded bliss for all couples born in this world.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Yaadavaabhyudaya 13.90</p></div>
+<figure class="pic" data-s="24:1" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 14.04357);width:calc(var(--W) * 0.93375);height:calc(var(--W) * 0.62125);z-index:2301"><img src="/thirukalyanam-cbqtle/img/image35.jpg" alt="" style="width:100.0331%;height:100.0060%;left:-0.0166%;top:0.0000%"></figure>
+<div class="tx tx-title" data-s="25:0" style="left:calc(var(--W) * 0.10234);top:calc(var(--W) * 14.50120);width:calc(var(--W) * 0.38430);z-index:2400"><p class="title">A Supreme Splendour</p></div>
+<div class="tx" data-s="25:1" style="left:calc(var(--W) * 0.46220);top:calc(var(--W) * 14.55338);width:calc(var(--W) * 0.48048);z-index:2401"><p class="verse-sa"><span class="pada">प्रयुक्तपाणिग्रहणं यदन्यद्</span> <span class="pada">वधूवरं पुष्यति कान्तिमग्र्याम् ।</span><br><span class="pada">मेरोरुपान्तेष्विव वर्तमानम्</span> <span class="pada">अन्योन्यसंसक्तमहस्त्रियामम् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“When another bride and groom, having performed the ritual clasping of hands, attain a supreme splendor, they appear like day and night joined together, revolving at the slopes of Mount Meru.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Kumarasambhava 7.78</p></div>
+<div class="tx" data-s="25:2" style="left:calc(var(--W) * 0.46220);top:calc(var(--W) * 14.72388);width:calc(var(--W) * 0.48048);z-index:2402"><p class="verse-sa"><span class="pada">शिखण्डकं निष्प्रतिमं श्रुतीनां</span> <span class="pada">शृङ्गारलीलोपमविश्वकृत्यम् ।</span><br><span class="pada">अधीयते तन्मिथुनं स्वभावात्</span> <span class="pada">अन्योन्यजीवातुमनन्यभोग्यम् ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“The wise declare that Divine Couple to be the matchless crest-jewel of the Vedas; all of their cosmic activities (creation, sustenance, and dissolution) are like amorous sports; by their very nature, each is the life-sustaining breath to the other, and each is enjoyed by none other [than each other].”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Yaadavaabhyudaya 12.3</p></div>
+<div class="tx" data-s="25:3" style="left:calc(var(--W) * 0.46220);top:calc(var(--W) * 14.91198);width:calc(var(--W) * 0.48048);z-index:2403"><p class="verse-sa"><span class="pada">न ते मनुष्या न च देवतास्ते</span> <span class="pada">प्रायेण तावेव तथाभवन्तौ।</span><br><span class="pada">यैरवमन्योन्यविभूषितं तत्</span> <span class="pada">द्रष्टादितं द्रष्टुमवेक्ष्य धन्याः ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“They are neither mere mortals nor are they [ordinary] gods; in truth, they are Those Two [the eternal Divine Pair, Sri and Narayana] manifesting in this manner. Thus was that couple, mutually adorning each other and transcending all worldly dualities (dvandva), beheld by the fortunate ones.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Yaadavaabhyudaya 13.107</p></div>
+<figure class="pic" data-s="25:4" style="left:calc(var(--W) * 0.06955);top:calc(var(--W) * 14.55151);width:calc(var(--W) * 0.35000);height:calc(var(--W) * 0.18438);z-index:2404"><img src="/thirukalyanam-cbqtle/img/image36.jpg" alt="" style="width:100.1155%;height:126.4111%;left:-0.0577%;top:-8.5960%"></figure>
+<figure class="pic" data-s="25:5" style="left:calc(var(--W) * 0.06955);top:calc(var(--W) * 14.73481);width:calc(var(--W) * 0.35000);height:calc(var(--W) * 0.20187);z-index:2405"><img src="/thirukalyanam-cbqtle/img/image37.jpg" alt="" style="width:100.1588%;height:115.5028%;left:-0.0794%;top:-7.6497%"></figure>
+<figure class="pic" data-s="25:6" style="left:calc(var(--W) * 0.06955);top:calc(var(--W) * 14.93536);width:calc(var(--W) * 0.35000);height:calc(var(--W) * 0.18875);z-index:2406"><img src="/thirukalyanam-cbqtle/img/image38.jpg" alt="" style="width:100.0000%;height:123.3386%;left:0.0000%;top:-11.9561%"></figure>
+<figure class="pic" data-s="26:0" style="left:calc(var(--W) * 0.06955);top:calc(var(--W) * 15.14685);width:calc(var(--W) * 0.87686);height:calc(var(--W) * 0.58419);z-index:2500"><img src="/thirukalyanam-cbqtle/img/image39.jpg" alt="" style="width:100.0000%;height:100.0122%;left:0.0000%;top:-0.0061%"></figure>
+<figure class="pic" data-s="27:1" style="left:calc(var(--W) * 0.06938);top:calc(var(--W) * 15.80933);width:calc(var(--W) * 0.87688);height:calc(var(--W) * 0.58375);z-index:2601"><img src="/thirukalyanam-cbqtle/img/image40.jpg" alt="" style="width:100.0000%;height:100.0426%;left:0.0000%;top:-0.0213%"></figure>
+<div class="tx inset" data-s="27:2" style="left:calc(var(--W) * 0.26624);top:calc(var(--W) * 15.74870);width:calc(var(--W) * 0.47126);z-index:2602"><p class="verse-sa"><span class="pada">अथ शैलः सुरान्सर्वानन्यानपि</span> <span class="pada">च सेश्वरान् ।</span><br><span class="pada">भोजनायाह्वयामास</span> <span class="pada">पुत्रैः शैलैः परैरपि ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Thereafter, the Mountain invited all the gods and the others, together with the Lord, to partake of the meal, sending his sons and the other mountains to invite them.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Shiva Purana, Rudra Samhita, Parvati Khanda 52.3</p></div>
+<div class="band" style="top:calc(var(--W) * 0.00000);height:calc(var(--W) * 0.58826)"><span>1</span></div><div class="band" style="top:calc(var(--W) * 0.58826);height:calc(var(--W) * 0.58826)"><span>2</span></div><div class="band" style="top:calc(var(--W) * 1.26447);height:calc(var(--W) * 0.58826)"><span>3</span></div><div class="band" style="top:calc(var(--W) * 1.85273);height:calc(var(--W) * 0.58826)"><span>4</span></div><div class="band" style="top:calc(var(--W) * 2.44732);height:calc(var(--W) * 0.58826)"><span>5</span></div><div class="band" style="top:calc(var(--W) * 3.05717);height:calc(var(--W) * 0.58826)"><span>6</span></div><div class="band" style="top:calc(var(--W) * 3.64749);height:calc(var(--W) * 0.58826)"><span>7</span></div><div class="band" style="top:calc(var(--W) * 4.25665);height:calc(var(--W) * 0.58826)"><span>8</span></div><div class="band" style="top:calc(var(--W) * 4.82053);height:calc(var(--W) * 0.58826)"><span>9</span></div><div class="band" style="top:calc(var(--W) * 5.42394);height:calc(var(--W) * 0.58826)"><span>10</span></div><div class="band" style="top:calc(var(--W) * 6.01220);height:calc(var(--W) * 0.58826)"><span>11</span></div><div class="band" style="top:calc(var(--W) * 6.60046);height:calc(var(--W) * 0.58826)"><span>12</span></div><div class="band" style="top:calc(var(--W) * 7.15790);height:calc(var(--W) * 0.58826)"><span>13</span></div><div class="band" style="top:calc(var(--W) * 7.75461);height:calc(var(--W) * 0.58826)"><span>14</span></div><div class="band" style="top:calc(var(--W) * 8.48828);height:calc(var(--W) * 0.58826)"><span>15</span></div><div class="band" style="top:calc(var(--W) * 9.07654);height:calc(var(--W) * 0.58826)"><span>16</span></div><div class="band" style="top:calc(var(--W) * 9.66481);height:calc(var(--W) * 0.58826)"><span>17</span></div><div class="band" style="top:calc(var(--W) * 10.25307);height:calc(var(--W) * 0.58826)"><span>18</span></div><div class="band" style="top:calc(var(--W) * 10.95418);height:calc(var(--W) * 0.58826)"><span>19</span></div><div class="band" style="top:calc(var(--W) * 11.47235);height:calc(var(--W) * 0.58826)"><span>20</span></div><div class="band" style="top:calc(var(--W) * 12.06061);height:calc(var(--W) * 0.58826)"><span>21</span></div><div class="band" style="top:calc(var(--W) * 12.63241);height:calc(var(--W) * 0.58826)"><span>22</span></div><div class="band" style="top:calc(var(--W) * 13.26854);height:calc(var(--W) * 0.58826)"><span>23</span></div><div class="band" style="top:calc(var(--W) * 13.85680);height:calc(var(--W) * 0.58826)"><span>24</span></div><div class="band" style="top:calc(var(--W) * 14.44470);height:calc(var(--W) * 0.58826)"><span>25</span></div><div class="band" style="top:calc(var(--W) * 15.03757);height:calc(var(--W) * 0.58826)"><span>26</span></div><div class="band" style="top:calc(var(--W) * 15.62183);height:calc(var(--W) * 0.58826)"><span>27</span></div>
+</main></div>
+<script>
+const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","band":0,"y":0,"h":0.62125,"joined":false,"c":{"below":[["1:9"],0.043750000000000004]}},{"id":"1:1","band":0,"y":0.026867704280155644},{"id":"1:2","band":0,"y":0.05637721743925978,"c":{"below":[["1:1"],0.0025]}},{"id":"1:3","band":0,"y":0.1117419855591981,"c":{"topTo":[["1:0"],0.14375000000000002]}},{"id":"1:4","band":0,"y":0.30763238252805947,"h":0.443125,"joined":false,"c":{"topTo":[["1:6"],0]}},{"id":"1:5","band":0,"y":0.30950012765913987,"c":{"below":[["1:11"],0.06875]}},{"id":"1:6","band":0,"y":0.30763238252805947,"h":0.443125,"joined":false,"c":{"below":[["1:0","1:3"],0.0075]}},{"id":"1:9","band":0,"y":0.18936770428015565,"c":{"below":[["1:2"],0.01625]}},{"id":"1:11","band":0,"y":0,"c":{"below":[["1:6","1:4"],0.06]}},{"id":"1:10","band":0,"y":0,"h":0.3125,"joined":false,"c":{"topTo":[["1:5"],0.005]}},{"id":"2:0","band":1,"y":0.317948589111186,"c":{"below":[["2:1"],0.01875]}},{"id":"2:1","band":1,"y":0.04635321752096163,"c":{"topTo":[["2:3"],0]}},{"id":"2:2","band":1,"y":0.2715446755925937,"h":0.6562472297966646,"joined":true,"c":{"below":[["2:3"],0.035]}},{"id":"2:3","band":1,"y":0.017749073194644444,"h":0.2525,"joined":false},{"id":"3:0","band":2,"y":0.27981625254041687,"c":{"below":[["3:2"],0.035]}},{"id":"3:1","band":2,"y":0.27981625254041687,"c":{"below":[["2:2"],0.035]}},{"id":"3:2","band":2,"y":0.015511014430589172,"h":0.2591556522360775,"joined":false,"c":{"below":[["2:0"],0.035]}},{"id":"4:0","band":3,"y":0.14296722734560896,"h":0.9255557770634311,"joined":true},{"id":"4:1","band":3,"y":0.035214600120510225,"c":{"lineUp":[["4:2"],0]}},{"id":"4:2","band":3,"y":0.033476515824626976},{"id":"5:2","band":4,"y":0.16728682455549088,"h":0.6385343096704355,"joined":true,"c":{"below":[["4:1"],0.035]}},{"id":"6:1","band":5,"y":0.08538362082171636},{"id":"6:2","band":5,"y":0.23944928868327256,"h":0.534450769529295,"joined":true},{"id":"7:0","band":6,"y":0.39811881491467266,"h":0.3415171216452846,"joined":true},{"id":"7:1","band":6,"y":0.2378511596556267,"h":0.4225,"joined":false},{"id":"7:3","band":6,"y":0.2637981147298222},{"id":"8:1","band":7,"y":0.18497118988531103},{"id":"8:2","band":7,"y":0.14750071999754893,"h":0.5882620178314282,"joined":true},{"id":"8:3","band":7,"y":0.3049079118028534,"h":0.34089737226426475,"joined":true,"c":{"below":[["8:1"],0.035]}},{"id":"9:0","band":8,"y":0.1059130079557176,"c":{"below":[["8:3"],0.035]}},{"id":"9:1","band":8,"y":0.3904368393639511,"c":{"below":[["9:4"],0.0225]}},{"id":"9:2","band":8,"y":0.23397093456703127,"c":{"topTo":[["9:4"],0]}},{"id":"9:3","band":8,"y":0.35486079026113954,"c":{"below":[["9:2"],0.0075]}},{"id":"9:4","band":8,"y":0.23397093456703127,"c":{"below":[["9:0"],0.0625]}},{"id":"9:7","band":8,"y":0.5268299478129436,"h":0.6063044823509696,"joined":true,"c":{"below":[["9:1","9:3"],0.05625]}},{"id":"9:8","band":8,"y":0.5268299478129436,"h":0.3011943993214654,"joined":true,"c":{"topTo":[["9:7"],0]}},{"id":"10:1","band":9,"y":0.22852726288591357,"h":0.3011948486983874,"joined":false},{"id":"11:0","band":10,"y":0.01848581962274171,"h":0.5532061644045467,"joined":false,"c":{"below":[["11:1"],0.09375]}},{"id":"11:1","band":10,"y":0.020617704280155642,"c":{"below":[["9:7","10:1"],0.09375]}},{"id":"12:0","band":11,"y":0.05236001919993464},{"id":"12:1","band":11,"y":0.1637832858441333,"h":0.5882620178314282,"joined":true},{"id":"12:2","band":11,"y":0.05979897259924221,"c":{"lineUp":[["12:0"],0]}},{"id":"12:3","band":11,"y":0.33731760572729963,"c":{"between":["12:2","12:4"]}},{"id":"12:4","band":11,"y":0.5617786492641728,"h":0.23750000000000002,"joined":true,"c":{"bottomTo":[["12:1"],0]}},{"id":"13:2","band":12,"y":0.2759802779394794},{"id":"13:3","band":12,"y":0.35053753689349143,"h":0.31274454895472736,"joined":true},{"id":"14:1","band":13,"y":0.008359978349009875,"h":0.31535925324509534,"joined":false},{"id":"14:2","band":13,"y":0.13354694281891807},{"id":"14:3","band":13,"y":0.13354694281891807},{"id":"14:4","band":13,"y":0.40773226303910454,"h":0.5859164802843218,"joined":true,"c":{"below":[["14:2","14:3"],0.035]}},{"id":"15:0","band":14,"y":0.2844657413932208,"h":0.28350795061123196,"joined":false},{"id":"15:2","band":14,"y":0.31332630697427416,"c":{"below":[["14:4"],0.08125]}},{"id":"17:1","band":14,"y":0.06061292727514119,"c":{"below":[["15:2"],0.0225]}},{"id":"16:0","band":15,"y":0.011185595963928633,"h":0.5658907850526467,"joined":false},{"id":"17:0","band":16,"y":-4.085092476280932e-8,"h":0.5882620178314286,"joined":false},{"id":"17:2","band":16,"y":0.32236555450024,"c":{"below":[["17:9"],0.08125]}},{"id":"17:3","band":16,"y":0.43511165579010797,"c":{"below":[["17:2"],0.0375]}},{"id":"17:9","band":16,"y":0.06061770428015564},{"id":"18:0","band":17,"y":0.012014583780140323,"h":0.31363640634414863,"joined":false},{"id":"18:1","band":17,"y":0.01201454292921556,"h":0.3136363654932239,"joined":false},{"id":"18:2","band":17,"y":0.33811415790924965,"h":0.516240816201476,"joined":true},{"id":"19:1","band":18,"y":0.16734311712981403,"h":0.6348187138086345,"joined":true},{"id":"20:1","band":19,"y":0.3219465057140231,"c":{"below":[["19:1"],0.08125]}},{"id":"20:2","band":19,"y":0.4203825689104037,"c":{"below":[["20:1"],0.01875]}},{"id":"20:3","band":19,"y":0.2031797134307628,"h":0.3573655647129712,"joined":false},{"id":"21:0","band":20,"y":0.03571036694343168},{"id":"21:1","band":20,"y":0.22159355372407244,"h":0.4220563947016327,"joined":true,"c":{"below":[["22:0","22:2"],0.01875]}},{"id":"22:0","band":20,"y":0.09048259239968545,"h":0.31763460890345907,"joined":false,"c":{"below":[["21:0"],0.035]}},{"id":"22:2","band":20,"y":0.09048255154876068,"h":0.31763460890345907,"joined":false,"c":{"topTo":[["22:0"],0]}},{"id":"22:3","band":21,"y":0.47337369404699897,"c":{"above":[["23:2"],0.05]}},{"id":"22:4","band":21,"y":0.46005870277888417,"h":0.3539016513986333,"joined":true,"c":{"below":[["21:1"],0.08125]}},{"id":"23:3","band":21,"y":0.38919746315757225,"c":{"below":[["22:4"],0.025]}},{"id":"23:2","band":21,"y":0.07625335743537895,"c":{"above":[["23:3"],0.0375]}},{"id":"24:0","band":23,"y":0.018082253337009916,"c":{"below":[["23:3"],0.015625]}},{"id":"24:1","band":23,"y":0.18677038716463945,"h":0.62125,"joined":true,"c":{"below":[["23:1"],0.035]}},{"id":"23:1","band":23,"y":0.22747784347968178,"h":0.62125,"joined":false,"c":{"below":[["24:0"],-0.08125]}},{"id":"25:0","band":24,"y":0.056500097020946306,"c":{"below":[["24:1"],0.08125]}},{"id":"25:1","band":24,"y":0.1086820061889151,"c":{"topTo":[["25:4"],0]}},{"id":"25:2","band":24,"y":0.27918208278439904,"c":{"topTo":[["25:5"],0]}},{"id":"25:3","band":24,"y":0.46728433264908037,"c":{"topTo":[["25:6"],0]}},{"id":"25:4","band":24,"y":0.10681430190875946,"h":0.184375,"joined":false,"c":{"below":[["25:0"],0.025]}},{"id":"25:5","band":24,"y":0.2901178753434031,"h":0.201875,"joined":false,"c":{"below":[["25:4","25:1"],0.035]}},{"id":"25:6","band":24,"y":0.49066932197677626,"h":0.18875,"joined":true,"c":{"below":[["25:5","25:2"],0.035]}},{"id":"26:0","band":25,"y":0.1092761420386654,"h":0.5841898750982981,"joined":true,"c":{"below":[["25:6","25:3"],0.035]}},{"id":"27:1","band":26,"y":0.1875,"h":0.58375,"joined":false,"c":{"below":[["26:0"],0.035]}},{"id":"27:2","band":26,"y":0.12686770428015565,"c":{"between":["26:0","27:1"]}}],"bounds":[null,{"anchor":null,"off":0.5882620178314286},{"anchor":"2:2","off":0.6762058069589549},{"anchor":null,"off":0.5882620178314286},{"anchor":"4:0","off":0.5945929616176964},{"anchor":"5:2","off":0.6098465435011287},{"anchor":"6:2","off":0.590322129967217},{"anchor":"7:0","off":0.6091590224388144},{"anchor":"8:2","off":0.5638761399961192},{"anchor":"9:7","off":0.603412318579613},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":"12:1","off":0.5574379117007258},{"anchor":"13:3","off":0.5967076197187415},{"anchor":"14:4","off":0.7336743977041786},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":"18:2","off":0.7011077545267934},{"anchor":"19:1","off":0.5181686938938075},{"anchor":null,"off":0.5882620178314291},{"anchor":"21:1","off":0.5718055087472038},{"anchor":"22:4","off":0.6361224302215138},{"anchor":null,"off":0.5882620178314291},{"anchor":"24:1","off":0.5878976966594163},{"anchor":"25:6","off":0.5928762114852368},{"anchor":"26:0","off":0.5842567889130592}],"sec":0.08125,"flowAfter":{"9:1":"9:0"},"sectionIds":["4:2","7:3","12:0","13:2","15:2","17:2","20:1","22:3","25:0"],"sections":{"3":0.033476515824626976,"6":0.2637981147298222,"11":0.05236001919993464,"12":0.2759802779394794,"14":0.31332630697427416,"16":0.32236555450024,"19":0.3219465057140231,"21":0.47337369404699897,"24":0.056500097020946306}};
+// Places every block on the canvas once the fonts are in, by the rules build.cjs wrote
+// into SPEC (all lengths in page widths). Runs again when the page width changes.
+(() => {
+  const canvas = document.querySelector('.canvas');
+  const els = {};
+  for (const e of canvas.querySelectorAll('[data-s]')) els[e.dataset.s] = e;
+  const byBand = [];
+  for (const it of SPEC.items) (byBand[it.band] ||= []).push(it);
+  const item = Object.fromEntries(SPEC.items.map((i) => [i.id, i]));
+
+  function layout() {
+    const W = canvas.clientWidth;
+    const pos = {}; // id → { top, h } in page widths
+    const set = (it, top) => {
+      els[it.id].style.top = `${top * W}px`;
+      pos[it.id] = { top, h: it.h != null ? it.h : els[it.id].offsetHeight / W };
+    };
+    const foot = (id) => pos[id].top + pos[id].h;
+    // a baseline in page widths: a marker at the start of the first line or the end of the last
+    const baseline = (id, last) => {
+      const e = els[id];
+      const host = last ? e.lastElementChild : e.firstElementChild;
+      const m = document.createElement('span');
+      m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+      last ? host.append(m) : host.prepend(m);
+      const y = (m.getBoundingClientRect().top - e.getBoundingClientRect().top) / W;
+      m.remove();
+      return y;
+    };
+    const bandTop = [];
+    let end = 0;
+    byBand.forEach((list, s) => {
+      if (!s) bandTop[s] = 0;
+      else {
+        const b = SPEC.bounds[s];
+        if (b.anchor) {
+          bandTop[s] = bandTop[s - 1] + b.off + (pos[b.anchor].top - bandTop[s - 1] - item[b.anchor].y);
+        } else {
+          const prev = (byBand[s - 1] || []).filter((i) => !i.joined && pos[i.id]);
+          const lowest = Math.max(...prev.map((i) => foot(i.id)));
+          const first = Math.min(...list.map((i) => i.y));
+          bandTop[s] = Math.max(bandTop[s - 1] + SPEC.H, lowest + SPEC.G - first);
+          // a section starting here: its title the section's space below what came before
+          if (SPEC.sections[s] != null) bandTop[s] = Math.max(bandTop[s], lowest + SPEC.sec - SPEC.sections[s]);
+        }
+      }
+      let todo = list.slice();
+      for (let pass = 0; todo.length && pass < 8; pass++) {
+        todo = todo.filter((it) => {
+          const c = it.c;
+          let top = bandTop[s] + it.y;
+          if (c) {
+            const refs = c.below?.[0] || c.above?.[0] || c.topTo?.[0] || c.bottomTo?.[0] || c.lineUp?.[0] || c.between || [];
+            if (refs.some((r) => !pos[r]) && pass < 7) return true;
+            if (c.below) top = Math.max(...c.below[0].map(foot)) + c.below[1];
+            else if (c.above) {
+              set(it, 0);
+              top = pos[c.above[0][0]].top - c.above[1] - pos[it.id].h;
+            } else if (c.topTo) top = pos[c.topTo[0][0]].top + c.topTo[1];
+            else if (c.bottomTo) top = foot(c.bottomTo[0][0]) + c.bottomTo[1] - it.h;
+            else if (c.lineUp) {
+              set(it, 0);
+              top = pos[c.lineUp[0][0]].top + baseline(c.lineUp[0][0], true) - baseline(it.id, false) + c.lineUp[1];
+            } else if (c.between) {
+              set(it, 0);
+              top = (foot(c.between[0]) + pos[c.between[1]].top - pos[it.id].h) / 2;
+            }
+          }
+          set(it, top);
+          return false;
+        });
+      }
+      for (const it of list) end = Math.max(end, foot(it.id));
+    });
+    canvas.style.height = `${(end + SPEC.END) * W}px`;
+    canvas.querySelectorAll('.band').forEach((b, i) => { b.style.top = `${bandTop[i] * W}px`; });
+  }
+
+  // Below a computer's width (tablets, phones) the page is read as one column: the blocks
+  // in the order they come on the computer's page (top to bottom, left to right), text at
+  // a reading width, and pictures in groups as they sit beside one another there, each
+  // group scaled to the column's width so their crops, gaps and overlaps stay as designed.
+  const page = document.querySelector('.page');
+  const FLOW_BELOW = 1000;
+  let desk = null; // each block's place on the computer's page, in page widths
+  function measure() {
+    page.style.cssText = 'width:1240px;max-width:none';
+    pullLines();
+    layout();
+    desk = {};
+    for (const [id, e] of Object.entries(els)) {
+      desk[id] = { l: e.offsetLeft / 1240, t: e.offsetTop / 1240, w: e.offsetWidth / 1240, h: e.offsetHeight / 1240, pic: e.classList.contains('pic') };
+    }
+    page.style.cssText = '';
+    window.DESK = desk; // for checking
+  }
+  const overlapV = (a, b) => Math.min(a.t + a.h, b.t + b.h) - Math.max(a.t, b.t) > 0.004;
+  const overlapH = (a, b) => Math.min(a.l + a.w, b.l + b.w) - Math.max(a.l, b.l) > 0;
+  const filled = (ids) => {
+    const l = Math.min(...ids.map((i) => desk[i].l)), t = Math.min(...ids.map((i) => desk[i].t));
+    const r = Math.max(...ids.map((i) => desk[i].l + desk[i].w)), b = Math.max(...ids.map((i) => desk[i].t + desk[i].h));
+    return ids.reduce((s, i) => s + desk[i].w * desk[i].h, 0) / ((r - l) * (b - t));
+  };
+  function toFlow() {
+    if (!desk) measure();
+    canvas.classList.add('flow');
+    const ids = Object.keys(desk).sort((a, b) => (Math.abs(desk[a].t - desk[b].t) < 0.003 ? desk[a].l - desk[b].l : desk[a].t - desk[b].t));
+    for (const [id, after] of Object.entries(SPEC.flowAfter)) {
+      ids.splice(ids.indexOf(id), 1);
+      ids.splice(ids.indexOf(after) + 1, 0, id);
+    }
+    // a section's own pictures, beside its title on the computer, follow the title and
+    // the words that hang from it, so they don't end the section before
+    const band = Object.fromEntries(SPEC.items.map((i) => [i.id, i.band]));
+    for (const sid of SPEC.sectionIds) {
+      const mine = [];
+      for (let k = ids.indexOf(sid) - 1; k >= 0 && desk[ids[k]].pic && band[ids[k]] === band[sid]; k--) mine.unshift(ids[k]);
+      if (!mine.length) continue;
+      for (const m of mine) ids.splice(ids.indexOf(m), 1);
+      let at = ids.indexOf(sid);
+      while (ids[at + 1] && !desk[ids[at + 1]].pic && desk[ids[at + 1]].t - (desk[ids[at]].t + desk[ids[at]].h) < 0.05) at++;
+      ids.splice(at + 1, 0, ...mine);
+    }
+    // pictures beside one another stay together where they fill their shared box (a pair,
+    // a tall one beside two); a small one set lower beside a tall one goes on its own
+    const groups = [];
+    for (const id of ids) {
+      const g = groups[groups.length - 1];
+      if (desk[id].pic && g && g.pic && g.ids.some((o) => overlapV(desk[o], desk[id]))) g.ids.push(id);
+      else groups.push({ pic: desk[id].pic, ids: [id] });
+    }
+    for (let k = groups.length - 1; k >= 0; k--) {
+      const g = groups[k];
+      if (g.ids.length > 1 && filled(g.ids) < 0.85) groups.splice(k, 1, ...g.ids.map((id) => ({ pic: true, ids: [id] })));
+    }
+    let prev = null;
+    for (const g of groups) {
+      let node = els[g.ids[0]];
+      if (g.pic) {
+        const l = Math.min(...g.ids.map((i) => desk[i].l)), t = Math.min(...g.ids.map((i) => desk[i].t));
+        const r = Math.max(...g.ids.map((i) => desk[i].l + desk[i].w)), b = Math.max(...g.ids.map((i) => desk[i].t + desk[i].h));
+        node = document.createElement('div');
+        node.className = 'cluster';
+        node.style.aspectRatio = `${r - l} / ${b - t}`;
+        const inner = document.createElement('div');
+        inner.className = 'inner';
+        inner.style.setProperty('--bw', (r - l).toFixed(5));
+        for (const id of g.ids) {
+          els[id].style.setProperty('--cl', `calc(var(--W) * ${(desk[id].l - l).toFixed(5)})`);
+          els[id].style.setProperty('--ct', `calc(var(--W) * ${(desk[id].t - t).toFixed(5)})`);
+          inner.append(els[id]);
+        }
+        node.append(inner);
+      }
+      const id = g.ids[0];
+      const p = prev && prev.ids[prev.ids.length - 1];
+      node.dataset.gap = !prev ? 'first'
+        : SPEC.sectionIds.includes(id) ? 'sec'
+        : els[id].querySelector('.pull') || (p && els[p].querySelector('.pull')) ? 'pull'
+        : !g.pic && !prev.pic && desk[id].t - (desk[p].t + desk[p].h) < 0.035 && overlapH(desk[id], desk[p]) ? (SPEC.sectionIds.includes(p) ? 'title' : 'tight')
+        : 'norm';
+      canvas.append(node);
+      prev = g;
+    }
+  }
+  function toCanvas() {
+    for (const e of Object.values(els)) if (e.parentElement !== canvas) canvas.append(e);
+    canvas.querySelectorAll('.cluster').forEach((c) => c.remove());
+    canvas.classList.remove('flow');
+  }
+  const narrow = () => page.clientWidth < FLOW_BELOW;
+  // the contents: a knot for each section, named by the section's own title, a mango leaf
+  // hanging from it; the cord itself is drawn once the knots are in place (cord())
+  // a loop knot tied in the cord (as on a natural jute rope): the cord comes in, loops
+  // over itself and runs on; drawn as part of the cord, so its strands run through it.
+  // In the knot's own units: the cord along x, the loop above it.
+  const LOOP = [[-13, 1], [-6, 1, 5, -1, 4, -7], [3, -12, -4, -12, -4, -7], [-4, -2, 5, 1, 13, 1]];
+  const KNOT = '<span class="knot" aria-hidden="true"></span>';
+  const LEAF = '<svg class="leaf" viewBox="-17 0 34 92" aria-hidden="true">'
+    + '<path d="M0 0 V10" stroke="#3F5A16" stroke-width="2.4" stroke-linecap="round"/>'
+    + '<path d="M0 8 C 15 18, 17 56, 0 90 C -17 56, -15 18, 0 8 Z" fill="#2E8B3E" stroke="#1F6B2D" stroke-width="0.8"/>'
+    + '<path d="M0 10 V86" stroke="#B5E07A" stroke-width="1.2"/>'
+    + '<path d="M0 22 L9 30 M0 32 L11 41 M0 43 L11 52 M0 54 L10 62 M0 65 L7 71 M0 22 L-9 30 M0 32 L-11 41 M0 43 L-11 52 M0 54 L-10 62 M0 65 L-7 71" stroke="#86C35A" stroke-width="0.75" fill="none"/></svg>';
+  function threadNav() {
+    const ol = canvas.querySelector('.thread ol');
+    if (!ol) return;
+    ol.innerHTML = SPEC.sectionIds.map((sid, k) => {
+      els[sid].id = `section-${k + 1}`;
+      const name = els[sid].innerText.replace(/\s+/g, ' ').trim();
+      return `<li><a href="#section-${k + 1}">${KNOT}${LEAF}<span class="name">${name}</span></a></li>`;
+    }).join('');
+  }
+  // the cord: through every knot, sagging between them on the computer (with a short
+  // loose end past the first and last), straight down on tablets and phones; drawn as a
+  // twisted rope, its strands slanting across it
+  window.CORD = () => cord(); // for checking
+  function cord() {
+    const nav = canvas.querySelector('.thread');
+    if (!nav) return;
+    nav.querySelector('.cord')?.remove();
+    const box = nav.getBoundingClientRect();
+    const pts = [...nav.querySelectorAll('.knot')].map((k) => { const r = k.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
+    const flow = canvas.classList.contains('flow');
+    // a knot's points at a knot centre: as drawn across the page, or turned a quarter for
+    // the cord hanging down (its loop then to the right)
+    const K = 0.8; // the loop's size
+    const at = ([x, y]) => (q) => { const out = []; for (let i = 0; i < q.length; i += 2) out.push(flow ? `${(x - K * q[i + 1]).toFixed(1)} ${(y + K * q[i]).toFixed(1)}` : `${(x + K * q[i]).toFixed(1)} ${(y + K * q[i + 1]).toFixed(1)}`); return out.join(' '); };
+    const knot = (pt) => { const f = at(pt); return ` C${f(LOOP[1])} C${f(LOOP[2])} C${f(LOOP[3])}`; };
+    const [x0, y0] = pts[0], [xn, yn] = pts[pts.length - 1];
+    let d = flow ? `M${at(pts[0])([-13, 1])}` : `M${x0 - 40} ${y0 + 18} Q${x0 - 22} ${y0 + 7} ${at(pts[0])([-13, 1])}`;
+    d += knot(pts[0]);
+    for (let i = 1; i < pts.length; i++) {
+      const s = at(pts[i])([-13, 1]);
+      d += flow ? ` L${s}` : ` Q${(pts[i - 1][0] + pts[i][0]) / 2} ${pts[i][1] + 30} ${s}`;
+      d += knot(pts[i]);
+    }
+    if (!flow) d += ` Q${xn + 22} ${yn + 7} ${xn + 40} ${yn + 18}`;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'cord');
+    svg.setAttribute('width', box.width);
+    svg.setAttribute('height', box.height);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<path d="${d}" stroke="#7E552A" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#C4955C" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    nav.prepend(svg);
+    const p = svg.lastChild, len = p.getTotalLength();
+    let dark = '', light = '';
+    for (let s = 1.5; s < len - 1.5; s += 2.5) {
+      const a = p.getPointAtLength(s), b = p.getPointAtLength(Math.min(len, s + 0.5));
+      let tx = b.x - a.x, ty = b.y - a.y;
+      const n = Math.hypot(tx, ty) || 1; tx /= n; ty /= n;
+      const nx = -ty, ny = tx; // across the cord
+      dark += `M${(a.x + nx * 1.6 - tx * 1.1).toFixed(1)} ${(a.y + ny * 1.6 - ty * 1.1).toFixed(1)}L${(a.x - nx * 1.6 + tx * 1.1).toFixed(1)} ${(a.y - ny * 1.6 + ty * 1.1).toFixed(1)}`;
+      light += `M${(a.x + nx * 1.4 - tx * 0.1).toFixed(1)} ${(a.y + ny * 1.4 - ty * 0.1).toFixed(1)}L${(a.x + nx * 0.4 + tx * 0.7).toFixed(1)} ${(a.y + ny * 0.4 + ty * 0.7).toFixed(1)}`;
+    }
+    svg.insertAdjacentHTML('beforeend', `<path d="${dark}" stroke="#8A5D2E" stroke-width="0.8" stroke-linecap="round"/><path d="${light}" stroke="#ECD3A4" stroke-width="0.7" stroke-linecap="round"/>`);
+  }
+  document.fonts.ready.then(() => {
+    threadNav();
+    if (narrow()) toFlow();
+    pullLines();
+    if (!narrow()) layout();
+    cord();
+    reveal();
+    let w = page.clientWidth;
+    new ResizeObserver(() => {
+      if (page.clientWidth === w) return;
+      const was = w < FLOW_BELOW;
+      w = page.clientWidth;
+      if (narrow() && !was) toFlow();
+      if (!narrow() && was) toCanvas();
+      pullLines();
+      if (!narrow()) layout();
+      cord();
+    }).observe(page);
+  });
+  // the site's fade-up (components/RevealManager): the blocks already on screen show at
+  // once; the rest fade in and rise as they come into view. Only after the blocks are placed.
+  // a pull quote rises line by line: its words grouped into the lines they fall on, each
+  // line a block of its own (the quote mark the first), revealed a little after the last
+  function pullLines() {
+    for (const p of canvas.querySelectorAll('.pull')) {
+      p.dataset.words ||= p.textContent.trim();
+      const shown = p.closest('.tx').classList.contains('visible');
+      p.innerHTML = p.dataset.words.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+      const lines = [];
+      let top = null;
+      for (const s of p.querySelectorAll('.w')) {
+        if (s.offsetTop !== top) { lines.push([]); top = s.offsetTop; }
+        lines[lines.length - 1].push(s.textContent);
+      }
+      p.innerHTML = ['\u201C', ...lines.map((l) => l.join(' '))]
+        .map((h, i) => `<span class="line${i ? '' : ' mark'} reveal${shown ? ' visible' : ''}" style="transition-delay:${(i * 0.22).toFixed(2)}s">${h}</span>`).join('');
+    }
+  }
+  function reveal() {
+    // a pull quote's lines rise in turn when the quote comes into view
+    const pulls = [...canvas.querySelectorAll('.tx')].filter((t) => t.querySelector('.pull'));
+    const els = [...canvas.querySelectorAll('.tx, .pic')].filter((e) => !pulls.includes(e));
+    const pio = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.line').forEach((l) => l.classList.add('visible'));
+        pio.unobserve(e.target);
+      }
+    }, { threshold: 0.3 });
+    pulls.forEach((p) => pio.observe(p));
+    els.forEach((el) => el.classList.add('reveal'));
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }, { threshold: 0.08 });
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add('visible');
+      else io.observe(el);
+    }
+    document.documentElement.classList.add('reveal-ready');
+  }
+  // press G: the slides' edges, to compare with the deck
+  addEventListener('keydown', (e) => { if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('show-bands'); });
+})();
+</script>
+</body>
+</html>
