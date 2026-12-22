@@ -94,11 +94,14 @@ html { scroll-behavior: smooth; }
 
 /* tablets and phones (layout.js, below 1000px): one column; type at the computer page's
    size (--W fixed), text at a reading width, pictures in their groups across the column */
+.canvas:not(.flow) .flow-only, .flow .wide-only { display: none; }
 .canvas.flow { --W: 1240px; height: auto !important; padding: 48px 0 112px; }
 .flow > .tx { position: relative !important; left: auto !important; top: auto !important; width: auto !important; min-height: 0 !important; max-width: 680px; margin: 0 auto; padding: 0 40px; text-align: left !important; }
 .flow > .tx.inset { padding: 0 40px; background: none; }
 .flow > .tx .pull { text-align: center; }
-.flow > .cluster { position: relative; container-type: inline-size; margin: 0 40px; }
+/* pictures run from one edge of the screen to the other, without their white frames */
+.flow > .cluster { position: relative; container-type: inline-size; margin: 0; }
+.flow .pic.framed { --fw: 0px !important; box-shadow: none; }
 .flow .cluster .inner { position: absolute; inset: 0; --W: calc(100cqw / var(--bw)); }
 .flow .cluster .pic { left: var(--cl) !important; top: var(--ct) !important; }
 .flow [data-s="1:1"] > div { zoom: 1 !important; }
@@ -106,22 +109,48 @@ html { scroll-behavior: smooth; }
 .flow > [data-gap=norm] { margin-top: 36px; }
 .flow > [data-gap=tight] { margin-top: 14px; }
 .flow > [data-gap=title] { margin-top: 24px; }
+.flow > [data-gap=para] { margin-top: calc(var(--W) * 0.01764); } /* as between two paragraphs */
 .flow > [data-gap=sec] { margin-top: 104px; }
 .flow > [data-gap=pull] { margin-top: 80px; }
+/* the opening, in the slide's proportions; the verse's four lines set the panel's width */
+.flow > .opening { position: relative; --edge: calc(max(0px, (100cqw - 680px) / 2) + 40px); }
+.flow .opening .pic { position: relative; left: auto !important; top: auto !important; width: 70.6% !important; height: auto !important; aspect-ratio: 3630 / 3114; margin-left: auto; }
+.flow .opening .pic img { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: cover; object-position: 0 50%; }
+.flow .opening .tx { position: relative !important; left: auto !important; top: auto !important; width: min-content !important; min-height: 0 !important; margin-top: -20.5%; padding: 12px 12px 0 var(--edge); }
+.flow .opening .verse-sa { white-space: nowrap; font-size: min(3.75cqw, 22px); line-height: 1.32; }
+.flow .opening .trans { font-size: clamp(13px, 3.75cqw, 17px); line-height: 1.36; margin-top: 12px !important; }
+.flow .opening .cite { font-size: 12.5px; margin-top: 8px !important; }
+/* the closing verse's panel, centred on the space between the last two pictures */
+.flow > .meet { position: relative; z-index: 9000; height: 28px; display: flex; align-items: center; justify-content: center; }
+.flow .meet .tx { position: relative !important; left: auto !important; top: auto !important; width: max-content !important; flex: none; padding: 9px 14px 6px; }
+/* its translation and citation, in a panel of their own over the foot of the last picture */
+.flow > .tx.inset[data-after] { width: 82% !important; max-width: 480px; margin-top: -30px; padding: 16px 21px 0; background: #fff; z-index: 9000; }
+.flow > .tx[data-after] p:first-child { margin-top: 0 !important; }
+/* the fade-up, paragraph by paragraph: a longer rise, as a phone is scrolled by the flick */
+.flow .reveal { transition-duration: 0.9s; }
+.reveal-ready .flow .reveal:not(.visible):not(.pic) { transform: translateY(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .flow .reveal { transition: none; }
+  .reveal-ready .flow .reveal:not(.visible):not(.pic) { transform: none; }
+}
 .flow .band { display: none !important; }
-/* the cord hangs down the page: knots on the left, the titles beside them, each leaf
-   drooping to the right behind its title */
-.flow .thread ol { display: block; }
-.flow .thread li { padding: 0 0 22px; }
-.flow .thread a { flex-direction: row; align-items: center; gap: 18px; text-align: left; }
-.flow .thread .name { max-width: none; }
-.flow .thread .leaf { left: 12px; top: 50%; margin: 0; width: 30px; height: 84px; transform-origin: 50% 0; }
-.flow .thread li:nth-child(odd) .leaf, .flow .thread li:nth-child(even) .leaf { transform: rotate(-62deg); }
-.flow .thread li:nth-child(even) .leaf { transform: rotate(-54deg); }
+/* the torana (the user's drawing, 22 Dec): the cord uncoils from a spiral, runs back and
+   forth down the page in three rows, three leaves hanging from each, and coils up again;
+   a section's title on every leaf. The room for the coils is the list's padding. */
+.flow > [data-s="1:11"] { padding: 0; }
+.flow .thread { width: min(312px, 88%); margin: 0 auto; }
+.flow .thread ol { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; padding: 80px 20px 58px; }
+.flow .thread li { min-height: 104px; }
+.flow .thread a { gap: 5px; }
+.flow .thread .leaf { width: 31px; height: 84px; margin-left: -15.5px; }
+.flow .thread .name { font-size: 10.5px; line-height: 1.2; max-width: 90px; }
+@media (min-width: 600px) { .flow .thread { width: 440px; } }
 @media (max-width: 599px) {
   .canvas.flow { --W: 1170px; padding-top: 32px; }
   .flow > .tx, .flow > .tx.inset { padding: 0 22px; }
-  .flow > .cluster { margin: 0; }
+  .flow > .opening { --edge: 22px; }
+  .flow .opening .cite { font-size: 10.5px; white-space: nowrap; }
+  .flow .title-ta { font-size: min(calc(var(--W) * 0.02594), 7.6vw); } /* whole on the narrowest phones */
   .flow > [data-gap=norm] { margin-top: 28px; }
   .flow > [data-gap=sec] { margin-top: 80px; }
   .flow > [data-gap=pull] { margin-top: 64px; }
@@ -139,7 +168,7 @@ html { scroll-behavior: smooth; }
 <figure class="pic" data-s="1:0" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 0.00000);width:calc(var(--W) * 0.93375);height:calc(var(--W) * 0.62125);z-index:0"><img src="/thirukalyanam-cbqtle/img/image1.jpg" alt="" style="width:108.6957%;height:108.6656%;left:-8.6957%;top:-4.3328%"></figure>
 <div class="tx tx-title" data-s="1:1" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.02687);width:calc(var(--W) * 0.92628);z-index:1"><div style="zoom:1.55"><p class="title-main">Thirukalyanam</p></div></div>
 <div class="tx tx-title" data-s="1:2" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.05638);width:calc(var(--W) * 0.92628);z-index:2"><div style="zoom:1.25"><p class="title-ta">திருக்கல்யாணம்</p></div></div>
-<div class="tx inset" data-s="1:3" style="left:calc(var(--W) * 0.73311);top:calc(var(--W) * 0.11174);width:calc(var(--W) * 0.23376);min-height:calc(var(--W) * 0.50250);z-index:3"><p class="verse-sa"><span class="pada">न वा अरे पत्युः कामाय पतिः प्रियो</span> <span class="pada">भवत्य् आत्मनस् तु कामाय पतिः प्रियो भवति ।</span><br><span class="pada">न वा अरे जायायै कामाय जाया प्रिया</span> <span class="pada">भवत्य् आत्मनस् तु कामाय जाया प्रिया भवति ।</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Not for the sake of the husband, but for the sake of the Self is the husband dear to us. Not for the sake of the wife, but for the sake of the Self is the wife dear to us.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Brihadaranyaka Upanishad 2.4.5</p></div>
+<div class="tx inset" data-s="1:3" style="left:calc(var(--W) * 0.73311);top:calc(var(--W) * 0.11174);width:calc(var(--W) * 0.23376);min-height:calc(var(--W) * 0.50250);z-index:3"><p class="verse-sa flow-only">न वा अरे पत्युः कामाय पतिः प्रियो भवत्य्<br>आत्मनस् तु कामाय पतिः प्रियो भवति ।<br>न वा अरे जायायै कामाय जाया प्रिया भवत्य्<br>आत्मनस् तु कामाय जाया प्रिया भवति ।</p><p class="wide-only verse-sa"><span class="pada">न वा अरे पत्युः कामाय पतिः प्रियो</span> <span class="pada">भवत्य् आत्मनस् तु कामाय पतिः प्रियो भवति ।</span><br><span class="pada">न वा अरे जायायै कामाय जाया प्रिया</span> <span class="pada">भवत्य् आत्मनस् तु कामाय जाया प्रिया भवति ।</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Not for the sake of the husband, but for the sake of the Self is the husband dear to us. Not for the sake of the wife, but for the sake of the Self is the wife dear to us.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Brihadaranyaka Upanishad 2.4.5</p></div>
 <figure class="pic" data-s="1:4" style="left:calc(var(--W) * 0.42188);top:calc(var(--W) * 0.30763);width:calc(var(--W) * 0.54500);height:calc(var(--W) * 0.44312);z-index:4"><img src="/thirukalyanam-cbqtle/img/image2.jpg" alt="" style="width:122.3751%;height:100.1304%;left:-15.6151%;top:-0.0652%"></figure>
 <div class="tx" data-s="1:5" style="left:calc(var(--W) * 0.03686);top:calc(var(--W) * 0.30950);width:calc(var(--W) * 0.39253);z-index:5"><p class="body">Everybody loves a good wedding.</p><p class="body" style="margin-top:calc(var(--W) * 0.01764)">Is it the nostalgia for the vivacities of eternal youth, or the dream of it? Visions of beauty and opulence? The joy that now loses all inhibition, the boundless merriment, so much lavished auspiciousness?</p><p class="body" style="margin-top:calc(var(--W) * 0.01764)">Whatever the draw, the Thirukalyana Utsavam or the Divine Wedding ceremony is among the temple’s more popular ritual sequences. Crowds come quickly and in a crush, particularly women who can be convinced to wait patiently only until it is time to claim some token of this auspicious union for themselves–yellow sacred thread, usually, or glass bangles.</p></div>
 <figure class="pic" data-s="1:6" style="left:calc(var(--W) * 0.03313);top:calc(var(--W) * 0.30763);width:calc(var(--W) * 0.38125);height:calc(var(--W) * 0.44312);z-index:6"><img src="/thirukalyanam-cbqtle/img/image3.jpg" alt="" style="width:100.0000%;height:100.0352%;left:0.0000%;top:-0.0176%"></figure>
@@ -221,11 +250,12 @@ html { scroll-behavior: smooth; }
 <figure class="pic" data-s="25:6" style="left:calc(var(--W) * 0.06955);top:calc(var(--W) * 14.93536);width:calc(var(--W) * 0.35000);height:calc(var(--W) * 0.18875);z-index:2406"><img src="/thirukalyanam-cbqtle/img/image38.jpg" alt="" style="width:100.0000%;height:123.3386%;left:0.0000%;top:-11.9561%"></figure>
 <figure class="pic" data-s="26:0" style="left:calc(var(--W) * 0.06955);top:calc(var(--W) * 15.14685);width:calc(var(--W) * 0.87686);height:calc(var(--W) * 0.58419);z-index:2500"><img src="/thirukalyanam-cbqtle/img/image39.jpg" alt="" style="width:100.0000%;height:100.0122%;left:0.0000%;top:-0.0061%"></figure>
 <figure class="pic" data-s="27:1" style="left:calc(var(--W) * 0.06938);top:calc(var(--W) * 15.80933);width:calc(var(--W) * 0.87688);height:calc(var(--W) * 0.58375);z-index:2601"><img src="/thirukalyanam-cbqtle/img/image40.jpg" alt="" style="width:100.0000%;height:100.0426%;left:0.0000%;top:-0.0213%"></figure>
-<div class="tx inset" data-s="27:2" style="left:calc(var(--W) * 0.26624);top:calc(var(--W) * 15.74870);width:calc(var(--W) * 0.47126);z-index:2602"><p class="verse-sa"><span class="pada">अथ शैलः सुरान्सर्वानन्यानपि</span> <span class="pada">च सेश्वरान् ।</span><br><span class="pada">भोजनायाह्वयामास</span> <span class="pada">पुत्रैः शैलैः परैरपि ॥</span></p><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Thereafter, the Mountain invited all the gods and the others, together with the Lord, to partake of the meal, sending his sons and the other mountains to invite them.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Shiva Purana, Rudra Samhita, Parvati Khanda 52.3</p></div>
+<div class="tx inset" data-s="27:2" style="left:calc(var(--W) * 0.26624);top:calc(var(--W) * 15.74870);width:calc(var(--W) * 0.47126);z-index:2602"><p class="verse-sa flow-only">अथ शैलः सुरान्सर्वान्<br>अन्यानपि च सेश्वरान् ।<br>भोजनायाह्वयामास<br>पुत्रैः शैलैः परैरपि ॥</p><p class="wide-only verse-sa"><span class="pada">अथ शैलः सुरान्सर्वानन्यानपि</span> <span class="pada">च सेश्वरान् ।</span><br><span class="pada">भोजनायाह्वयामास</span> <span class="pada">पुत्रैः शैलैः परैरपि ॥</span></p><p class="wide-only trans" style="margin-top:calc(var(--W) * 0.00726)">“Thereafter, the Mountain invited all the gods and the others, together with the Lord, to partake of the meal, sending his sons and the other mountains to invite them.”</p><p class="wide-only cite" style="margin-top:calc(var(--W) * 0.00519)">Shiva Purana, Rudra Samhita, Parvati Khanda 52.3</p></div>
+<div class="tx inset flow-only" data-after="27:2"><p class="trans" style="margin-top:calc(var(--W) * 0.00726)">“Thereafter, the Mountain invited all the gods and the others, together with the Lord, to partake of the meal, sending his sons and the other mountains to invite them.”</p><p class="cite" style="margin-top:calc(var(--W) * 0.00519)">Shiva Purana, Rudra Samhita, Parvati Khanda 52.3</p></div>
 <div class="band" style="top:calc(var(--W) * 0.00000);height:calc(var(--W) * 0.58826)"><span>1</span></div><div class="band" style="top:calc(var(--W) * 0.58826);height:calc(var(--W) * 0.58826)"><span>2</span></div><div class="band" style="top:calc(var(--W) * 1.26447);height:calc(var(--W) * 0.58826)"><span>3</span></div><div class="band" style="top:calc(var(--W) * 1.85273);height:calc(var(--W) * 0.58826)"><span>4</span></div><div class="band" style="top:calc(var(--W) * 2.44732);height:calc(var(--W) * 0.58826)"><span>5</span></div><div class="band" style="top:calc(var(--W) * 3.05717);height:calc(var(--W) * 0.58826)"><span>6</span></div><div class="band" style="top:calc(var(--W) * 3.64749);height:calc(var(--W) * 0.58826)"><span>7</span></div><div class="band" style="top:calc(var(--W) * 4.25665);height:calc(var(--W) * 0.58826)"><span>8</span></div><div class="band" style="top:calc(var(--W) * 4.82053);height:calc(var(--W) * 0.58826)"><span>9</span></div><div class="band" style="top:calc(var(--W) * 5.42394);height:calc(var(--W) * 0.58826)"><span>10</span></div><div class="band" style="top:calc(var(--W) * 6.01220);height:calc(var(--W) * 0.58826)"><span>11</span></div><div class="band" style="top:calc(var(--W) * 6.60046);height:calc(var(--W) * 0.58826)"><span>12</span></div><div class="band" style="top:calc(var(--W) * 7.15790);height:calc(var(--W) * 0.58826)"><span>13</span></div><div class="band" style="top:calc(var(--W) * 7.75461);height:calc(var(--W) * 0.58826)"><span>14</span></div><div class="band" style="top:calc(var(--W) * 8.48828);height:calc(var(--W) * 0.58826)"><span>15</span></div><div class="band" style="top:calc(var(--W) * 9.07654);height:calc(var(--W) * 0.58826)"><span>16</span></div><div class="band" style="top:calc(var(--W) * 9.66481);height:calc(var(--W) * 0.58826)"><span>17</span></div><div class="band" style="top:calc(var(--W) * 10.25307);height:calc(var(--W) * 0.58826)"><span>18</span></div><div class="band" style="top:calc(var(--W) * 10.95418);height:calc(var(--W) * 0.58826)"><span>19</span></div><div class="band" style="top:calc(var(--W) * 11.47235);height:calc(var(--W) * 0.58826)"><span>20</span></div><div class="band" style="top:calc(var(--W) * 12.06061);height:calc(var(--W) * 0.58826)"><span>21</span></div><div class="band" style="top:calc(var(--W) * 12.63241);height:calc(var(--W) * 0.58826)"><span>22</span></div><div class="band" style="top:calc(var(--W) * 13.26854);height:calc(var(--W) * 0.58826)"><span>23</span></div><div class="band" style="top:calc(var(--W) * 13.85680);height:calc(var(--W) * 0.58826)"><span>24</span></div><div class="band" style="top:calc(var(--W) * 14.44470);height:calc(var(--W) * 0.58826)"><span>25</span></div><div class="band" style="top:calc(var(--W) * 15.03757);height:calc(var(--W) * 0.58826)"><span>26</span></div><div class="band" style="top:calc(var(--W) * 15.62183);height:calc(var(--W) * 0.58826)"><span>27</span></div>
 </main></div>
 <script>
-const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","band":0,"y":0,"h":0.62125,"joined":false,"c":{"below":[["1:9"],0.043750000000000004]}},{"id":"1:1","band":0,"y":0.026867704280155644},{"id":"1:2","band":0,"y":0.05637721743925978,"c":{"below":[["1:1"],0.0025]}},{"id":"1:3","band":0,"y":0.1117419855591981,"c":{"topTo":[["1:0"],0.14375000000000002]}},{"id":"1:4","band":0,"y":0.30763238252805947,"h":0.443125,"joined":false,"c":{"topTo":[["1:6"],0]}},{"id":"1:5","band":0,"y":0.30950012765913987,"c":{"below":[["1:11"],0.06875]}},{"id":"1:6","band":0,"y":0.30763238252805947,"h":0.443125,"joined":false,"c":{"below":[["1:0","1:3"],0.0075]}},{"id":"1:9","band":0,"y":0.18936770428015565,"c":{"below":[["1:2"],0.01625]}},{"id":"1:11","band":0,"y":0,"c":{"below":[["1:6","1:4"],0.06]}},{"id":"1:10","band":0,"y":0,"h":0.3125,"joined":false,"c":{"topTo":[["1:5"],0.005]}},{"id":"2:0","band":1,"y":0.317948589111186,"c":{"below":[["2:1"],0.01875]}},{"id":"2:1","band":1,"y":0.04635321752096163,"c":{"topTo":[["2:3"],0]}},{"id":"2:2","band":1,"y":0.2715446755925937,"h":0.6562472297966646,"joined":true,"c":{"below":[["2:3"],0.035]}},{"id":"2:3","band":1,"y":0.017749073194644444,"h":0.2525,"joined":false},{"id":"3:0","band":2,"y":0.27981625254041687,"c":{"below":[["3:2"],0.035]}},{"id":"3:1","band":2,"y":0.27981625254041687,"c":{"below":[["2:2"],0.035]}},{"id":"3:2","band":2,"y":0.015511014430589172,"h":0.2591556522360775,"joined":false,"c":{"below":[["2:0"],0.035]}},{"id":"4:0","band":3,"y":0.14296722734560896,"h":0.9255557770634311,"joined":true},{"id":"4:1","band":3,"y":0.035214600120510225,"c":{"lineUp":[["4:2"],0]}},{"id":"4:2","band":3,"y":0.033476515824626976},{"id":"5:2","band":4,"y":0.16728682455549088,"h":0.6385343096704355,"joined":true,"c":{"below":[["4:1"],0.035]}},{"id":"6:1","band":5,"y":0.08538362082171636},{"id":"6:2","band":5,"y":0.23944928868327256,"h":0.534450769529295,"joined":true},{"id":"7:0","band":6,"y":0.39811881491467266,"h":0.3415171216452846,"joined":true},{"id":"7:1","band":6,"y":0.2378511596556267,"h":0.4225,"joined":false},{"id":"7:3","band":6,"y":0.2637981147298222},{"id":"8:1","band":7,"y":0.18497118988531103},{"id":"8:2","band":7,"y":0.14750071999754893,"h":0.5882620178314282,"joined":true},{"id":"8:3","band":7,"y":0.3049079118028534,"h":0.34089737226426475,"joined":true,"c":{"below":[["8:1"],0.035]}},{"id":"9:0","band":8,"y":0.1059130079557176,"c":{"below":[["8:3"],0.035]}},{"id":"9:1","band":8,"y":0.3904368393639511,"c":{"below":[["9:4"],0.0225]}},{"id":"9:2","band":8,"y":0.23397093456703127,"c":{"topTo":[["9:4"],0]}},{"id":"9:3","band":8,"y":0.35486079026113954,"c":{"below":[["9:2"],0.0075]}},{"id":"9:4","band":8,"y":0.23397093456703127,"c":{"below":[["9:0"],0.0625]}},{"id":"9:7","band":8,"y":0.5268299478129436,"h":0.6063044823509696,"joined":true,"c":{"below":[["9:1","9:3"],0.05625]}},{"id":"9:8","band":8,"y":0.5268299478129436,"h":0.3011943993214654,"joined":true,"c":{"topTo":[["9:7"],0]}},{"id":"10:1","band":9,"y":0.22852726288591357,"h":0.3011948486983874,"joined":false},{"id":"11:0","band":10,"y":0.01848581962274171,"h":0.5532061644045467,"joined":false,"c":{"below":[["11:1"],0.09375]}},{"id":"11:1","band":10,"y":0.020617704280155642,"c":{"below":[["9:7","10:1"],0.09375]}},{"id":"12:0","band":11,"y":0.05236001919993464},{"id":"12:1","band":11,"y":0.1637832858441333,"h":0.5882620178314282,"joined":true},{"id":"12:2","band":11,"y":0.05979897259924221,"c":{"lineUp":[["12:0"],0]}},{"id":"12:3","band":11,"y":0.33731760572729963,"c":{"between":["12:2","12:4"]}},{"id":"12:4","band":11,"y":0.5617786492641728,"h":0.23750000000000002,"joined":true,"c":{"bottomTo":[["12:1"],0]}},{"id":"13:2","band":12,"y":0.2759802779394794},{"id":"13:3","band":12,"y":0.35053753689349143,"h":0.31274454895472736,"joined":true},{"id":"14:1","band":13,"y":0.008359978349009875,"h":0.31535925324509534,"joined":false},{"id":"14:2","band":13,"y":0.13354694281891807},{"id":"14:3","band":13,"y":0.13354694281891807},{"id":"14:4","band":13,"y":0.40773226303910454,"h":0.5859164802843218,"joined":true,"c":{"below":[["14:2","14:3"],0.035]}},{"id":"15:0","band":14,"y":0.2844657413932208,"h":0.28350795061123196,"joined":false},{"id":"15:2","band":14,"y":0.31332630697427416,"c":{"below":[["14:4"],0.08125]}},{"id":"17:1","band":14,"y":0.06061292727514119,"c":{"below":[["15:2"],0.0225]}},{"id":"16:0","band":15,"y":0.011185595963928633,"h":0.5658907850526467,"joined":false},{"id":"17:0","band":16,"y":-4.085092476280932e-8,"h":0.5882620178314286,"joined":false},{"id":"17:2","band":16,"y":0.32236555450024,"c":{"below":[["17:9"],0.08125]}},{"id":"17:3","band":16,"y":0.43511165579010797,"c":{"below":[["17:2"],0.0375]}},{"id":"17:9","band":16,"y":0.06061770428015564},{"id":"18:0","band":17,"y":0.012014583780140323,"h":0.31363640634414863,"joined":false},{"id":"18:1","band":17,"y":0.01201454292921556,"h":0.3136363654932239,"joined":false},{"id":"18:2","band":17,"y":0.33811415790924965,"h":0.516240816201476,"joined":true},{"id":"19:1","band":18,"y":0.16734311712981403,"h":0.6348187138086345,"joined":true},{"id":"20:1","band":19,"y":0.3219465057140231,"c":{"below":[["19:1"],0.08125]}},{"id":"20:2","band":19,"y":0.4203825689104037,"c":{"below":[["20:1"],0.01875]}},{"id":"20:3","band":19,"y":0.2031797134307628,"h":0.3573655647129712,"joined":false},{"id":"21:0","band":20,"y":0.03571036694343168},{"id":"21:1","band":20,"y":0.22159355372407244,"h":0.4220563947016327,"joined":true,"c":{"below":[["22:0","22:2"],0.01875]}},{"id":"22:0","band":20,"y":0.09048259239968545,"h":0.31763460890345907,"joined":false,"c":{"below":[["21:0"],0.035]}},{"id":"22:2","band":20,"y":0.09048255154876068,"h":0.31763460890345907,"joined":false,"c":{"topTo":[["22:0"],0]}},{"id":"22:3","band":21,"y":0.47337369404699897,"c":{"above":[["23:2"],0.05]}},{"id":"22:4","band":21,"y":0.46005870277888417,"h":0.3539016513986333,"joined":true,"c":{"below":[["21:1"],0.08125]}},{"id":"23:3","band":21,"y":0.38919746315757225,"c":{"below":[["22:4"],0.025]}},{"id":"23:2","band":21,"y":0.07625335743537895,"c":{"above":[["23:3"],0.0375]}},{"id":"24:0","band":23,"y":0.018082253337009916,"c":{"below":[["23:3"],0.015625]}},{"id":"24:1","band":23,"y":0.18677038716463945,"h":0.62125,"joined":true,"c":{"below":[["23:1"],0.035]}},{"id":"23:1","band":23,"y":0.22747784347968178,"h":0.62125,"joined":false,"c":{"below":[["24:0"],-0.08125]}},{"id":"25:0","band":24,"y":0.056500097020946306,"c":{"below":[["24:1"],0.08125]}},{"id":"25:1","band":24,"y":0.1086820061889151,"c":{"topTo":[["25:4"],0]}},{"id":"25:2","band":24,"y":0.27918208278439904,"c":{"topTo":[["25:5"],0]}},{"id":"25:3","band":24,"y":0.46728433264908037,"c":{"topTo":[["25:6"],0]}},{"id":"25:4","band":24,"y":0.10681430190875946,"h":0.184375,"joined":false,"c":{"below":[["25:0"],0.025]}},{"id":"25:5","band":24,"y":0.2901178753434031,"h":0.201875,"joined":false,"c":{"below":[["25:4","25:1"],0.035]}},{"id":"25:6","band":24,"y":0.49066932197677626,"h":0.18875,"joined":true,"c":{"below":[["25:5","25:2"],0.035]}},{"id":"26:0","band":25,"y":0.1092761420386654,"h":0.5841898750982981,"joined":true,"c":{"below":[["25:6","25:3"],0.035]}},{"id":"27:1","band":26,"y":0.1875,"h":0.58375,"joined":false,"c":{"below":[["26:0"],0.035]}},{"id":"27:2","band":26,"y":0.12686770428015565,"c":{"between":["26:0","27:1"]}}],"bounds":[null,{"anchor":null,"off":0.5882620178314286},{"anchor":"2:2","off":0.6762058069589549},{"anchor":null,"off":0.5882620178314286},{"anchor":"4:0","off":0.5945929616176964},{"anchor":"5:2","off":0.6098465435011287},{"anchor":"6:2","off":0.590322129967217},{"anchor":"7:0","off":0.6091590224388144},{"anchor":"8:2","off":0.5638761399961192},{"anchor":"9:7","off":0.603412318579613},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":"12:1","off":0.5574379117007258},{"anchor":"13:3","off":0.5967076197187415},{"anchor":"14:4","off":0.7336743977041786},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":"18:2","off":0.7011077545267934},{"anchor":"19:1","off":0.5181686938938075},{"anchor":null,"off":0.5882620178314291},{"anchor":"21:1","off":0.5718055087472038},{"anchor":"22:4","off":0.6361224302215138},{"anchor":null,"off":0.5882620178314291},{"anchor":"24:1","off":0.5878976966594163},{"anchor":"25:6","off":0.5928762114852368},{"anchor":"26:0","off":0.5842567889130592}],"sec":0.08125,"flowAfter":{"9:1":"9:0"},"sectionIds":["4:2","7:3","12:0","13:2","15:2","17:2","20:1","22:3","25:0"],"sections":{"3":0.033476515824626976,"6":0.2637981147298222,"11":0.05236001919993464,"12":0.2759802779394794,"14":0.31332630697427416,"16":0.32236555450024,"19":0.3219465057140231,"21":0.47337369404699897,"24":0.056500097020946306}};
+const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","band":0,"y":0,"h":0.62125,"joined":false,"c":{"below":[["1:9"],0.043750000000000004]}},{"id":"1:1","band":0,"y":0.026867704280155644},{"id":"1:2","band":0,"y":0.05637721743925978,"c":{"below":[["1:1"],0.0025]}},{"id":"1:3","band":0,"y":0.1117419855591981,"c":{"topTo":[["1:0"],0.14375000000000002]}},{"id":"1:4","band":0,"y":0.30763238252805947,"h":0.443125,"joined":false,"c":{"topTo":[["1:6"],0]}},{"id":"1:5","band":0,"y":0.30950012765913987,"c":{"below":[["1:11"],0.06875]}},{"id":"1:6","band":0,"y":0.30763238252805947,"h":0.443125,"joined":false,"c":{"below":[["1:0","1:3"],0.0075]}},{"id":"1:9","band":0,"y":0.18936770428015565,"c":{"below":[["1:2"],0.01625]}},{"id":"1:11","band":0,"y":0,"c":{"below":[["1:6","1:4"],0.06]}},{"id":"1:10","band":0,"y":0,"h":0.3125,"joined":false,"c":{"topTo":[["1:5"],0.005]}},{"id":"2:0","band":1,"y":0.317948589111186,"c":{"below":[["2:1"],0.01875]}},{"id":"2:1","band":1,"y":0.04635321752096163,"c":{"topTo":[["2:3"],0]}},{"id":"2:2","band":1,"y":0.2715446755925937,"h":0.6562472297966646,"joined":true,"c":{"below":[["2:3"],0.035]}},{"id":"2:3","band":1,"y":0.017749073194644444,"h":0.2525,"joined":false},{"id":"3:0","band":2,"y":0.27981625254041687,"c":{"below":[["3:2"],0.035]}},{"id":"3:1","band":2,"y":0.27981625254041687,"c":{"below":[["2:2"],0.035]}},{"id":"3:2","band":2,"y":0.015511014430589172,"h":0.2591556522360775,"joined":false,"c":{"below":[["2:0"],0.035]}},{"id":"4:0","band":3,"y":0.14296722734560896,"h":0.9255557770634311,"joined":true},{"id":"4:1","band":3,"y":0.035214600120510225,"c":{"lineUp":[["4:2"],0]}},{"id":"4:2","band":3,"y":0.033476515824626976},{"id":"5:2","band":4,"y":0.16728682455549088,"h":0.6385343096704355,"joined":true,"c":{"below":[["4:1"],0.035]}},{"id":"6:1","band":5,"y":0.08538362082171636},{"id":"6:2","band":5,"y":0.23944928868327256,"h":0.534450769529295,"joined":true},{"id":"7:0","band":6,"y":0.39811881491467266,"h":0.3415171216452846,"joined":true},{"id":"7:1","band":6,"y":0.2378511596556267,"h":0.4225,"joined":false},{"id":"7:3","band":6,"y":0.2637981147298222},{"id":"8:1","band":7,"y":0.18497118988531103},{"id":"8:2","band":7,"y":0.14750071999754893,"h":0.5882620178314282,"joined":true},{"id":"8:3","band":7,"y":0.3049079118028534,"h":0.34089737226426475,"joined":true,"c":{"below":[["8:1"],0.035]}},{"id":"9:0","band":8,"y":0.1059130079557176,"c":{"below":[["8:3"],0.035]}},{"id":"9:1","band":8,"y":0.3904368393639511,"c":{"below":[["9:4"],0.0225]}},{"id":"9:2","band":8,"y":0.23397093456703127,"c":{"topTo":[["9:4"],0]}},{"id":"9:3","band":8,"y":0.35486079026113954,"c":{"below":[["9:2"],0.0075]}},{"id":"9:4","band":8,"y":0.23397093456703127,"c":{"below":[["9:0"],0.0625]}},{"id":"9:7","band":8,"y":0.5268299478129436,"h":0.6063044823509696,"joined":true,"c":{"below":[["9:1","9:3"],0.05625]}},{"id":"9:8","band":8,"y":0.5268299478129436,"h":0.3011943993214654,"joined":true,"c":{"topTo":[["9:7"],0]}},{"id":"10:1","band":9,"y":0.22852726288591357,"h":0.3011948486983874,"joined":false},{"id":"11:0","band":10,"y":0.01848581962274171,"h":0.5532061644045467,"joined":false,"c":{"below":[["11:1"],0.09375]}},{"id":"11:1","band":10,"y":0.020617704280155642,"c":{"below":[["9:7","10:1"],0.09375]}},{"id":"12:0","band":11,"y":0.05236001919993464},{"id":"12:1","band":11,"y":0.1637832858441333,"h":0.5882620178314282,"joined":true},{"id":"12:2","band":11,"y":0.05979897259924221,"c":{"lineUp":[["12:0"],0]}},{"id":"12:3","band":11,"y":0.33731760572729963,"c":{"between":["12:2","12:4"]}},{"id":"12:4","band":11,"y":0.5617786492641728,"h":0.23750000000000002,"joined":true,"c":{"bottomTo":[["12:1"],0]}},{"id":"13:2","band":12,"y":0.2759802779394794},{"id":"13:3","band":12,"y":0.35053753689349143,"h":0.31274454895472736,"joined":true},{"id":"14:1","band":13,"y":0.008359978349009875,"h":0.31535925324509534,"joined":false},{"id":"14:2","band":13,"y":0.13354694281891807},{"id":"14:3","band":13,"y":0.13354694281891807},{"id":"14:4","band":13,"y":0.40773226303910454,"h":0.5859164802843218,"joined":true,"c":{"below":[["14:2","14:3"],0.035]}},{"id":"15:0","band":14,"y":0.2844657413932208,"h":0.28350795061123196,"joined":false},{"id":"15:2","band":14,"y":0.31332630697427416,"c":{"below":[["14:4"],0.08125]}},{"id":"17:1","band":14,"y":0.06061292727514119,"c":{"below":[["15:2"],0.0225]}},{"id":"16:0","band":15,"y":0.011185595963928633,"h":0.5658907850526467,"joined":false},{"id":"17:0","band":16,"y":-4.085092476280932e-8,"h":0.5882620178314286,"joined":false},{"id":"17:2","band":16,"y":0.32236555450024,"c":{"below":[["17:9"],0.08125]}},{"id":"17:3","band":16,"y":0.43511165579010797,"c":{"below":[["17:2"],0.0375]}},{"id":"17:9","band":16,"y":0.06061770428015564},{"id":"18:0","band":17,"y":0.012014583780140323,"h":0.31363640634414863,"joined":false},{"id":"18:1","band":17,"y":0.01201454292921556,"h":0.3136363654932239,"joined":false},{"id":"18:2","band":17,"y":0.33811415790924965,"h":0.516240816201476,"joined":true},{"id":"19:1","band":18,"y":0.16734311712981403,"h":0.6348187138086345,"joined":true},{"id":"20:1","band":19,"y":0.3219465057140231,"c":{"below":[["19:1"],0.08125]}},{"id":"20:2","band":19,"y":0.4203825689104037,"c":{"below":[["20:1"],0.01875]}},{"id":"20:3","band":19,"y":0.2031797134307628,"h":0.3573655647129712,"joined":false},{"id":"21:0","band":20,"y":0.03571036694343168},{"id":"21:1","band":20,"y":0.22159355372407244,"h":0.4220563947016327,"joined":true,"c":{"below":[["22:0","22:2"],0.01875]}},{"id":"22:0","band":20,"y":0.09048259239968545,"h":0.31763460890345907,"joined":false,"c":{"below":[["21:0"],0.035]}},{"id":"22:2","band":20,"y":0.09048255154876068,"h":0.31763460890345907,"joined":false,"c":{"topTo":[["22:0"],0]}},{"id":"22:3","band":21,"y":0.47337369404699897,"c":{"above":[["23:2"],0.05]}},{"id":"22:4","band":21,"y":0.46005870277888417,"h":0.3539016513986333,"joined":true,"c":{"below":[["21:1"],0.08125]}},{"id":"23:3","band":21,"y":0.38919746315757225,"c":{"below":[["22:4"],0.025]}},{"id":"23:2","band":21,"y":0.07625335743537895,"c":{"above":[["23:3"],0.0375]}},{"id":"24:0","band":23,"y":0.018082253337009916,"c":{"below":[["23:3"],0.015625]}},{"id":"24:1","band":23,"y":0.18677038716463945,"h":0.62125,"joined":true,"c":{"below":[["23:1"],0.035]}},{"id":"23:1","band":23,"y":0.22747784347968178,"h":0.62125,"joined":false,"c":{"below":[["24:0"],-0.08125]}},{"id":"25:0","band":24,"y":0.056500097020946306,"c":{"below":[["24:1"],0.08125]}},{"id":"25:1","band":24,"y":0.1086820061889151,"c":{"topTo":[["25:4"],0]}},{"id":"25:2","band":24,"y":0.27918208278439904,"c":{"topTo":[["25:5"],0]}},{"id":"25:3","band":24,"y":0.46728433264908037,"c":{"topTo":[["25:6"],0]}},{"id":"25:4","band":24,"y":0.10681430190875946,"h":0.184375,"joined":false,"c":{"below":[["25:0"],0.025]}},{"id":"25:5","band":24,"y":0.2901178753434031,"h":0.201875,"joined":false,"c":{"below":[["25:4","25:1"],0.035]}},{"id":"25:6","band":24,"y":0.49066932197677626,"h":0.18875,"joined":true,"c":{"below":[["25:5","25:2"],0.035]}},{"id":"26:0","band":25,"y":0.1092761420386654,"h":0.5841898750982981,"joined":true,"c":{"below":[["25:6","25:3"],0.035]}},{"id":"27:1","band":26,"y":0.1875,"h":0.58375,"joined":false,"c":{"below":[["26:0"],0.035]}},{"id":"27:2","band":26,"y":0.12686770428015565,"c":{"between":["26:0","27:1"]}}],"bounds":[null,{"anchor":null,"off":0.5882620178314286},{"anchor":"2:2","off":0.6762058069589549},{"anchor":null,"off":0.5882620178314286},{"anchor":"4:0","off":0.5945929616176964},{"anchor":"5:2","off":0.6098465435011287},{"anchor":"6:2","off":0.590322129967217},{"anchor":"7:0","off":0.6091590224388144},{"anchor":"8:2","off":0.5638761399961192},{"anchor":"9:7","off":0.603412318579613},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":"12:1","off":0.5574379117007258},{"anchor":"13:3","off":0.5967076197187415},{"anchor":"14:4","off":0.7336743977041786},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":null,"off":0.5882620178314291},{"anchor":"18:2","off":0.7011077545267934},{"anchor":"19:1","off":0.5181686938938075},{"anchor":null,"off":0.5882620178314291},{"anchor":"21:1","off":0.5718055087472038},{"anchor":"22:4","off":0.6361224302215138},{"anchor":null,"off":0.5882620178314291},{"anchor":"24:1","off":0.5878976966594163},{"anchor":"25:6","off":0.5928762114852368},{"anchor":"26:0","off":0.5842567889130592}],"sec":0.08125,"flowAfter":{"9:1":"9:0","3:0":"3:1"},"flowRows":[[["7:1","8:2"],"7:0"]],"flowMeet":"27:2","flowOpen":["1:0","1:3"],"sectionIds":["4:2","7:3","12:0","13:2","15:2","17:2","20:1","22:3","25:0"],"sections":{"3":0.033476515824626976,"6":0.2637981147298222,"11":0.05236001919993464,"12":0.2759802779394794,"14":0.31332630697427416,"16":0.32236555450024,"19":0.3219465057140231,"21":0.47337369404699897,"24":0.056500097020946306}};
 // Places every block on the canvas once the fonts are in, by the rules build.cjs wrote
 // into SPEC (all lengths in page widths). Runs again when the page width changes.
 (() => {
@@ -361,12 +391,29 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
       const g = groups[k];
       if (g.ids.length > 1 && filled(g.ids) < 0.85) groups.splice(k, 1, ...g.ids.map((id) => ({ pic: true, ids: [id] })));
     }
+    // the rows of pictures asked for (SPEC.flowRows): side by side at one height
+    for (const [row, after] of SPEC.flowRows) {
+      for (let k = groups.length - 1; k >= 0; k--) {
+        groups[k].ids = groups[k].ids.filter((i) => !row.includes(i));
+        if (!groups[k].ids.length) groups.splice(k, 1);
+      }
+      const gap = 0.013;
+      const h = (1 - gap * (row.length - 1)) / row.reduce((s, i) => s + desk[i].w / desk[i].h, 0);
+      const place = {};
+      let x = 0;
+      for (const i of row) {
+        place[i] = { l: x, t: 0, w: h * desk[i].w / desk[i].h, h };
+        x += place[i].w + gap;
+      }
+      groups.splice(groups.findIndex((g) => g.ids.includes(after)) + 1, 0, { pic: true, ids: row, place });
+    }
     let prev = null;
     for (const g of groups) {
+      const at = g.place || desk; // where each picture sits in its group
       let node = els[g.ids[0]];
       if (g.pic) {
-        const l = Math.min(...g.ids.map((i) => desk[i].l)), t = Math.min(...g.ids.map((i) => desk[i].t));
-        const r = Math.max(...g.ids.map((i) => desk[i].l + desk[i].w)), b = Math.max(...g.ids.map((i) => desk[i].t + desk[i].h));
+        const l = Math.min(...g.ids.map((i) => at[i].l)), t = Math.min(...g.ids.map((i) => at[i].t));
+        const r = Math.max(...g.ids.map((i) => at[i].l + at[i].w)), b = Math.max(...g.ids.map((i) => at[i].t + at[i].h));
         node = document.createElement('div');
         node.className = 'cluster';
         node.style.aspectRatio = `${r - l} / ${b - t}`;
@@ -374,26 +421,53 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
         inner.className = 'inner';
         inner.style.setProperty('--bw', (r - l).toFixed(5));
         for (const id of g.ids) {
-          els[id].style.setProperty('--cl', `calc(var(--W) * ${(desk[id].l - l).toFixed(5)})`);
-          els[id].style.setProperty('--ct', `calc(var(--W) * ${(desk[id].t - t).toFixed(5)})`);
+          els[id].style.setProperty('--cl', `calc(var(--W) * ${(at[id].l - l).toFixed(5)})`);
+          els[id].style.setProperty('--ct', `calc(var(--W) * ${(at[id].t - t).toFixed(5)})`);
+          if (g.place) {
+            els[id].dataset.size ||= `${els[id].style.width}|${els[id].style.height}`;
+            els[id].style.width = `calc(var(--W) * ${at[id].w.toFixed(5)})`;
+            els[id].style.height = `calc(var(--W) * ${at[id].h.toFixed(5)})`;
+          }
           inner.append(els[id]);
         }
         node.append(inner);
       }
       const id = g.ids[0];
+      if (id === SPEC.flowMeet) {
+        node = document.createElement('div');
+        node.className = 'meet';
+        node.append(els[id]);
+        canvas.append(node);
+        prev = null;
+        continue;
+      }
+      if (id === SPEC.flowOpen[0]) {
+        node = document.createElement('div');
+        node.className = 'opening';
+        node.dataset.gap = 'norm';
+        node.append(els[id], els[SPEC.flowOpen[1]]);
+        canvas.append(node);
+        prev = { pic: false, ids: [SPEC.flowOpen[1]] };
+        continue;
+      }
+      if (id === SPEC.flowOpen[1]) continue;
       const p = prev && prev.ids[prev.ids.length - 1];
-      node.dataset.gap = !prev ? 'first'
+      node.dataset.gap = !prev ? (groups[0] === g ? 'first' : 'none')
         : SPEC.sectionIds.includes(id) ? 'sec'
         : els[id].querySelector('.pull') || (p && els[p].querySelector('.pull')) ? 'pull'
         : !g.pic && !prev.pic && desk[id].t - (desk[p].t + desk[p].h) < 0.035 && overlapH(desk[id], desk[p]) ? (SPEC.sectionIds.includes(p) ? 'title' : 'tight')
+        : SPEC.flowAfter[id] === p ? 'para'
         : 'norm';
       canvas.append(node);
       prev = g;
     }
+    const rest = canvas.querySelector('[data-after]');
+    if (rest) { rest.dataset.gap = 'norm'; canvas.append(rest); }
   }
   function toCanvas() {
     for (const e of Object.values(els)) if (e.parentElement !== canvas) canvas.append(e);
-    canvas.querySelectorAll('.cluster').forEach((c) => c.remove());
+    for (const e of Object.values(els)) if (e.dataset.size) [e.style.width, e.style.height] = e.dataset.size.split('|');
+    canvas.querySelectorAll('.cluster, .meet, .opening').forEach((c) => c.remove());
     canvas.classList.remove('flow');
   }
   const narrow = () => page.clientWidth < FLOW_BELOW;
@@ -419,8 +493,8 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
     }).join('');
   }
   // the cord: through every knot, sagging between them on the computer (with a short
-  // loose end past the first and last), straight down on tablets and phones; drawn as a
-  // twisted rope, its strands slanting across it
+  // loose end past the first and last), back and forth in rows between two
+  // spirals on tablets and phones; drawn as a twisted rope, its strands slanting across it
   window.CORD = () => cord(); // for checking
   function cord() {
     const nav = canvas.querySelector('.thread');
@@ -429,27 +503,68 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
     const box = nav.getBoundingClientRect();
     const pts = [...nav.querySelectorAll('.knot')].map((k) => { const r = k.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
     const flow = canvas.classList.contains('flow');
-    // a knot's points at a knot centre: as drawn across the page, or turned a quarter for
-    // the cord hanging down (its loop then to the right)
+    // a knot's points at a knot centre, for the cord running right, or left (dir -1)
     const K = 0.8; // the loop's size
-    const at = ([x, y]) => (q) => { const out = []; for (let i = 0; i < q.length; i += 2) out.push(flow ? `${(x - K * q[i + 1]).toFixed(1)} ${(y + K * q[i]).toFixed(1)}` : `${(x + K * q[i]).toFixed(1)} ${(y + K * q[i + 1]).toFixed(1)}`); return out.join(' '); };
-    const knot = (pt) => { const f = at(pt); return ` C${f(LOOP[1])} C${f(LOOP[2])} C${f(LOOP[3])}`; };
-    const [x0, y0] = pts[0], [xn, yn] = pts[pts.length - 1];
-    let d = flow ? `M${at(pts[0])([-13, 1])}` : `M${x0 - 40} ${y0 + 18} Q${x0 - 22} ${y0 + 7} ${at(pts[0])([-13, 1])}`;
-    d += knot(pts[0]);
-    for (let i = 1; i < pts.length; i++) {
-      const s = at(pts[i])([-13, 1]);
-      d += flow ? ` L${s}` : ` Q${(pts[i - 1][0] + pts[i][0]) / 2} ${pts[i][1] + 30} ${s}`;
-      d += knot(pts[i]);
+    const f = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+    const at = ([x, y], dir = 1) => (q) => { const out = []; for (let i = 0; i < q.length; i += 2) out.push(f(x + dir * K * q[i], y + K * q[i + 1])); return out.join(' '); };
+    const knot = (pt, dir) => { const g = at(pt, dir); return ` C${g(LOOP[1])} C${g(LOOP[2])} C${g(LOOP[3])}`; };
+    let d = '';
+    if (flow) d = torana();
+    else {
+      const [x0, y0] = pts[0], [xn, yn] = pts[pts.length - 1];
+      d = `M${x0 - 40} ${y0 + 18} Q${x0 - 22} ${y0 + 7} ${at(pts[0])([-13, 1])}` + knot(pts[0]);
+      for (let i = 1; i < pts.length; i++) d += ` Q${(pts[i - 1][0] + pts[i][0]) / 2} ${pts[i][1] + 30} ${at(pts[i])([-13, 1])}` + knot(pts[i]);
+      d += ` Q${xn + 22} ${yn + 7} ${xn + 40} ${yn + 18}`;
     }
-    if (!flow) d += ` Q${xn + 22} ${yn + 7} ${xn + 40} ${yn + 18}`;
+    // the user's drawing: out of a spiral at the top, left and round into the first row,
+    // back and forth through the rows, then left again into a spiral at the foot
+    function torana() {
+      const w = box.width, mid = w / 2;
+      const edge = 3; // from the sides to the turns
+      const xl = pts[0][0] - 18, xr = pts[2][0] + 18; // where the rows end and the turns start
+      const RX = 34, RY = 26, TURNS = 1.7;
+      const spiral = (cx, cy, from, dir) => { // from the outside in
+        const p = [];
+        for (let k = 0; k <= 90; k++) {
+          const s = k / 90, r = 1 - 0.93 * s, th = from + dir * s * TURNS * 2 * Math.PI;
+          p.push([cx + RX * r * Math.cos(th), cy + RY * r * Math.sin(th)]);
+        }
+        return p;
+      };
+      // a turn at a side: x the row's end, X the side
+      const turn = (x, X, y, y2) => {
+        const m = (y + y2) / 2, k = Math.abs(y2 - y) * 0.27;
+        return ` C${f(x + (X - x) * 0.75, y)} ${f(X, m - k)} ${f(X, m)} C${f(X, m + k)} ${f(x + (X - x) * 0.75, y2)} ${f(x, y2)}`;
+      };
+      const y1 = pts[0][1] + 1, y2 = pts[3][1] + 1, y3 = pts[6][1] + 1;
+      const yTop = y1 - 38, yEnd = y3 + (y3 - y2) - 6;
+      const top = spiral(mid + 14, yTop - RY, Math.PI / 2, -1).reverse();
+      let out = 'M' + top.map((p) => f(...p)).join(' L');
+      out += ` C${f(mid - 30, yTop + 1)} ${f(xl + 40, yTop - 3)} ${f(xl, yTop)}` + turn(xl, edge, yTop, y1);
+      const row = (list, dir) => {
+        let s = '';
+        list.forEach((pt, i) => {
+          const g = at(pt, dir)([-13, 1]);
+          s += i ? ` Q${f((list[i - 1][0] + pt[0]) / 2, pt[1] + 8)} ${g}` : ` L${g}`;
+          s += knot(pt, dir);
+        });
+        return s;
+      };
+      out += row(pts.slice(0, 3), 1) + ` L${f(xr, y1)}` + turn(xr, w - edge, y1, y2);
+      out += row(pts.slice(3, 6).reverse(), -1) + ` L${f(xl, y2)}` + turn(xl, edge, y2, y3);
+      out += row(pts.slice(6, 9), 1) + ` L${f(xr, y3)}` + turn(xr, w - edge, y3, yEnd);
+      out += ` C${f(xr - 40, yEnd)} ${f(mid + 30, yEnd - 3)} ` + spiral(mid - 14, yEnd + RY, -Math.PI / 2, -1).map((p) => f(...p)).join(' L');
+      return out;
+    }
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'cord');
     svg.setAttribute('width', box.width);
     svg.setAttribute('height', box.height);
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = `<path d="${d}" stroke="#7E552A" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#C4955C" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+    // jute on the computer; yellow on tablets and phones (the user, 22 Dec)
+    const [rim, rope, shade, shine] = flow ? ['#CC7F00', '#FFA511', '#D98A06', '#FFDB94'] : ['#7E552A', '#C4955C', '#8A5D2E', '#ECD3A4'];
+    svg.innerHTML = `<path d="${d}" stroke="${rim}" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${rope}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
     nav.prepend(svg);
     const p = svg.lastChild, len = p.getTotalLength();
     let dark = '', light = '';
@@ -461,7 +576,7 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
       dark += `M${(a.x + nx * 1.6 - tx * 1.1).toFixed(1)} ${(a.y + ny * 1.6 - ty * 1.1).toFixed(1)}L${(a.x - nx * 1.6 + tx * 1.1).toFixed(1)} ${(a.y - ny * 1.6 + ty * 1.1).toFixed(1)}`;
       light += `M${(a.x + nx * 1.4 - tx * 0.1).toFixed(1)} ${(a.y + ny * 1.4 - ty * 0.1).toFixed(1)}L${(a.x + nx * 0.4 + tx * 0.7).toFixed(1)} ${(a.y + ny * 0.4 + ty * 0.7).toFixed(1)}`;
     }
-    svg.insertAdjacentHTML('beforeend', `<path d="${dark}" stroke="#8A5D2E" stroke-width="0.8" stroke-linecap="round"/><path d="${light}" stroke="#ECD3A4" stroke-width="0.7" stroke-linecap="round"/>`);
+    svg.insertAdjacentHTML('beforeend', `<path d="${dark}" stroke="${shade}" stroke-width="0.8" stroke-linecap="round"/><path d="${light}" stroke="${shine}" stroke-width="0.7" stroke-linecap="round"/>`);
   }
   document.fonts.ready.then(() => {
     threadNav();
@@ -504,7 +619,17 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
   function reveal() {
     // a pull quote's lines rise in turn when the quote comes into view
     const pulls = [...canvas.querySelectorAll('.tx')].filter((t) => t.querySelector('.pull'));
-    const els = [...canvas.querySelectorAll('.tx, .pic')].filter((e) => !pulls.includes(e));
+    // on tablets and phones a text box can be taller than the screen, so its paragraphs
+    // rise one by one, and only once they are a little way up from the screen's foot
+    const flow = canvas.classList.contains('flow');
+    const els = [...canvas.querySelectorAll('.tx, .pic')].filter((e) => !pulls.includes(e))
+      .flatMap((e) => (flow && e.matches('.tx:not(.inset):not(.tx-title)') && e.querySelector('p') ? [...e.querySelectorAll('p')] : [e]));
+    // a picture shows once it has loaded, so that its fade is seen
+    const show = (el) => {
+      const img = el.matches('.pic') && el.querySelector('img');
+      if (img) img.decode().catch(() => {}).then(() => el.classList.add('visible'));
+      else el.classList.add('visible');
+    };
     const pio = new IntersectionObserver((es) => {
       for (const e of es) if (e.isIntersecting) {
         e.target.classList.add('visible');
@@ -515,11 +640,11 @@ const SPEC = {"H":0.5882620178314286,"G":0.035,"END":0.04,"items":[{"id":"1:0","
     pulls.forEach((p) => pio.observe(p));
     els.forEach((el) => el.classList.add('reveal'));
     const io = new IntersectionObserver((es) => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    }, { threshold: 0.08 });
+      for (const e of es) if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }, flow ? { threshold: 0, rootMargin: `0px 0px -${Math.min(84, Math.round(innerHeight * 0.12))}px 0px` } : { threshold: 0.08 });
     for (const el of els) {
       const r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) el.classList.add('visible');
+      if (r.top < innerHeight && r.bottom > 0) show(el);
       else io.observe(el);
     }
     document.documentElement.classList.add('reveal-ready');
