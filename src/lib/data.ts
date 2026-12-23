@@ -1405,8 +1405,10 @@ export async function getIllustrationsForTemple(regionId: string, templeId: stri
 const STAND_IN = { src: "/placeholders/temple-layout.png", width: 1200, height: 1500, comingSoon: { x: 600, y: 750 } } as const;
 const PLACEHOLDER = { east: STAND_IN, north: STAND_IN, south: STAND_IN, west: STAND_IN } as const;
 export function withPlaceholderLayouts(templeId: string, regionId: RegionId, own: Illustration[], faces: Temple["faces"] = "east"): Illustration[] {
-  const n = Math.max(own.length, 1 + Math.floor(seeded(`layouts-${templeId}`)() * 3));
-  const stand = Array.from({ length: n - own.length }, (_, k): Illustration => ({
+  // (a cover is a view of the layout after it, not counted as one of its own)
+  const drawn = own.filter((d) => !d.coverOnly).length;
+  const n = Math.max(drawn, 1 + Math.floor(seeded(`layouts-${templeId}`)() * 3));
+  const stand = Array.from({ length: n - drawn }, (_, k): Illustration => ({
     id: `placeholder-${templeId}-${k + 1}`,
     ...PLACEHOLDER[faces],
     alt: "Illustration coming soon: a generic temple plan, until this temple's layout is drawn",

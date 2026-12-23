@@ -80,7 +80,10 @@ export function TempleLayout({ layouts, words }: { layouts: Illustration[]; word
   const touch = useRef<number | null>(null);
   const [at, setAt] = useState(0);
   const d = layouts[0];
-  const under = layouts.slice(1, 1 + LAYOUT_UNDER);
+  // a cover is a view of the layout after it (the same drawing, without its
+  // legend), not a card of its own: that layout is not shown under it
+  const next = d.coverOnly ? 2 : 1;
+  const under = layouts.slice(next, next + LAYOUT_UNDER);
   // in the pop-up: all but a cover (Drawings: "Cover only"), so a stack whose
   // top is one opens onto the layout after it
   const inPopUp = layouts.filter((l) => !l.coverOnly);
